@@ -4,10 +4,12 @@ Every number in the text written as <<key>> comes from V. TABLES holds the resul
 results\\07_figures_tables. CLAIMS lists statements made in the prose with a check that they still
 hold; build_docx.py prints any that fail.
 """
+from math import ceil
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import beta
 
 RES = Path(__file__).resolve().parents[2] / "results"
 BLOOM = ["Re", "Un", "Ap", "An", "Ev"]
@@ -28,6 +30,16 @@ def p_txt(p):
 
 def p_num(p):
     return "< .001" if p < 0.001 else f"{p:.3f}".replace("0.", ".", 1)
+
+
+def p_ceil(p):
+    """Upper bound at three decimals, for statements of the form "p ≤ x"."""
+    return f"{ceil(p * 1000 - 1e-9) / 1000:.3f}".replace("0.", ".", 1)
+
+
+def clopper_pearson(k, n, level=0.95):
+    a = (1 - level) / 2
+    return (beta.ppf(a, k, n - k + 1) if k > 0 else 0.0), (beta.ppf(1 - a, k + 1, n - k) if k < n else 1.0)
 
 
 V, CLAIMS = {}, []
@@ -119,10 +131,10 @@ V["m2t.beats.m1.levels"] = ", ".join(names[b] for b in best_lv[:-1]) + (" and " 
 CLAIMS.append(("M2-T matches or beats M1 at exactly three levels", len(best_lv) == 3))
 
 
-def contrast(o, name, key):
-    c = con.loc[(o, name)]
-    V[f"{key}"] = f"{c.RMSE_A_minus_B:.3f}" if abs(c.RMSE_A_minus_B) < 0.1 else f2(c.RMSE_A_minus_B)
-    V[f"{key}.pct"] = f"{c.Pct_of_A:.1f}%"
+def contrast(o, name, key, frame=None):
+    c = (con if frame is None else frame).loc[(o, name)]
+    V[f"{key}"] = neg(c.RMSE_A_minus_B, 3 if abs(c.RMSE_A_minus_B) < 0.1 else 2)
+    V[f"{key}.pct"] = neg(c.Pct_of_A, 1) + "%"
     d = 3 if abs(c.RMSE_A_minus_B) < 0.1 else 2  # interval from the corrected t statistic (amendment 3)
     V[f"{key}.ci"] = f"{neg(c.CI_t_lo, d)} to {neg(c.CI_t_hi, d)}"
     V[f"{key}.p"] = p_txt(c.p)
@@ -274,13 +286,113 @@ CLAIMS += [("reweighting EN improves on M1 in every scenario but never significa
             srv("frac_0.5", "M5-T") < min(srv("frac_0.5", m) for m in ("M1", "M2-T", "M3-T", "M5-U"))),
            ("augmentation gain at most 0.5% of M1 in every scenario",
             all(skv(s, "Delta_data") / srv(s, "M1") < 0.005 for s in skt.Scenario.unique() if not s.startswith("loo_")))]
-CLAIMS += [("teacher weights improve kNN in every sensitivity scenario (p <= .001)",
-            (allm2.Value > 0).all() and (allm2.p <= 0.001).all()),
+V["sens.d.m2.pmax"] = p_ceil(allm2.p.max())
+for fr, tag in (("frac_0.5", "frac50"), ("frac_0.75", "frac75")):
+    V[f"{tag}.d.m2.p"] = p_txt(skv(fr, "M2U_minus_M2T", "p"))
+    V[f"{tag}.d.m5.ci"] = f"{neg(skv(fr, 'M1_minus_M5T', 'CI_t_lo'))} to {neg(skv(fr, 'M1_minus_M5T', 'CI_t_hi'))}"
+    V[f"{tag}.d.route.p"] = p_txt(skv(fr, "M3T_minus_M5T", "p"))
+CLAIMS += [("teacher weights improve kNN in every sensitivity scenario (p < .01)",
+            (allm2.Value > 0).all() and (allm2.p < 0.01).all()),
+           ("frac scenarios use n_test/n_train of 1/2 and 1/3 (05 fixed 27 Nov 2026)",
+            np.allclose(skt[skt.Scenario == "frac_0.5"].Ratio_test_train.dropna(), 0.5)
+            and np.allclose(skt[skt.Scenario == "frac_0.75"].Ratio_test_train.dropna(), 1 / 3)),
            ("synthetic records never significant in any scenario", (alld.p > 0.05).all()),
            ("XGBoost M1 is the most accurate model", srv("xgboost", "M1") < summ.loc[("Total", "M1"), "RMSE_mean"]),
            ("M2-T within 0.05 of M1 at 50% training data", srv("frac_0.5", "M2-T") - srv("frac_0.5", "M1") < 0.05),
            ("core teachers' weights give a better M2-T than the wider group's",
             summ.loc[("Total", "M2-T"), "RMSE_mean"] < srv("weights_wider (n=75)", "M2-T"))]
+# amendment 4 (27 Nov 2026): practical threshold, interval conflicts, bias, label permutation, unit outcomes,
+# teacher increment within each route
+m1_rmse = summ.loc[("Total", "M1"), "RMSE_mean"]
+V["thr5"] = f2(0.05 * m1_rmse)
+V["d.route.ci.hi"] = f"{croute.CI_t_hi:.3f}"
+V["d.m5.ci.hi"] = f"{cm5.CI_t_hi:.3f}"
+CLAIMS.append(("upper 95% limits of M1-M5T, M3T-M5T, Delta_data, Delta_teacher, M5U-M5T below 5% of M1",
+               all(con.loc[("Total", k), "CI_t_hi"] < 0.05 * m1_rmse
+                   for k in ("M1_minus_M5T", "M3T_minus_M5T", "Delta_data", "Delta_teacher", "M5U_minus_M5T"))))
+tot_con = con.loc["Total"]
+conf_tot = tot_con[((tot_con.Boot_lo > 0) | (tot_con.Boot_hi < 0)) != (tot_con.p < 0.05)]
+V["n.ci.conflict.total"] = str(len(conf_tot))
+CLAIMS.append(("total-score interval conflicts are exactly M1-M3T, M3U-M3T and M1-M5T, all below 0.1 points",
+               set(conf_tot.index) == {"Delta_data", "Delta_teacher", "M1_minus_M5T"}
+               and (conf_tot.RMSE_A_minus_B.abs() < 0.1).all()))
+bias = summ.loc["Total"].Bias_mean
+knn_b = bias[["M2-U", "M2-T", "M2-S", "M2-L"]]
+lin_b = bias[["B1", "M1", "M3-U", "M3-T", "M5-U", "M5-T"]]
+V["bias.knn"] = f"{knn_b.min():.2f} to {knn_b.max():.2f}"
+V["bias.lin.max"] = f"{lin_b.abs().max():.2f}"
+CLAIMS.append(("kNN models over-predict by about half a point; linear models within 0.05",
+               (knn_b > 0.5).all() and (lin_b.abs() < 0.05).all()))
+for key, null in (("uni", "uniform"), ("fix", "fixed_G1")):
+    lo_, hi_ = clopper_pearson(int(ns.loc[null, "n_at_or_below_teacher"]), int(ns.loc[null, "n_draws"]))
+    V[f"null.{key}.ci"] = f"{lo_ * 100:.1f}–{hi_ * 100:.1f}%"
+    V[f"null.{key}.pct"] = f"{ns.loc[null, 'share_at_or_below_teacher'] * 100:.1f}%"
+
+perm = _csv("09_label_permutation/permutation_summary.csv").set_index("Set")
+V["perm.n"] = f"{int(perm.loc['all_orders', 'n_orders']):,}"
+V["perm.le"] = str(int(perm.loc["all_orders", "n_at_or_below_teacher"]))
+V["perm.p"] = p_num(perm.loc["all_orders", "p_exact"])
+V["perm.g1.n"] = str(int(perm.loc["G1_fixed", "n_orders"]))
+V["perm.g1.le"] = str(int(perm.loc["G1_fixed", "n_at_or_below_teacher"]))
+V["perm.g1.p"] = p_num(perm.loc["G1_fixed", "p_exact"])
+V["perm.median"] = f2(perm.loc["all_orders", "RMSE_median"])
+CLAIMS += [("teachers' assignment of weights beats all but a few of the 5,040 orders (p < .01)",
+            perm.loc["all_orders", "p_exact"] < 0.01),
+           ("every order at least as good as the teachers' keeps G1 at the teachers' weight",
+            perm.loc["all_orders", "n_at_or_below_teacher"] == perm.loc["G1_fixed", "n_at_or_below_teacher"]),
+           ("with G1 fixed, the teachers' assignment of the rest is in the best 5% of orders",
+            perm.loc["G1_fixed", "p_exact"] < 0.05),
+           ("identity order reproduces M2-T", abs(perm.loc["all_orders", "RMSE_teacher"] - rm["M2-T"]) < 1e-9)]
+
+us = _csv("10_unit_outcomes/summary.csv").set_index(["Outcome", "Model"])
+uc = _csv("10_unit_outcomes/contrasts.csv").set_index(["Outcome", "Contrast"])
+uo = _csv("10_unit_outcomes/outcomes.csv").set_index("Outcome")
+UNIT = {"u4": "Unit4", "u123": "Units1to3"}
+for tag, o in UNIT.items():
+    V[f"{tag}.mean"], V[f"{tag}.sd"] = f"{uo.loc[o, 'Mean']:.1f}", f"{uo.loc[o, 'SD']:.1f}"
+    for m in ["M1", "M2-U", "M2-T", "M2-S", "M2-L", "M3-T", "M5-U", "M5-T"]:
+        V[f"{tag}.rmse.{lab.get(m, m)}"] = f2(us.loc[(o, m), "RMSE_mean"])
+    V[f"{tag}.r2.M1"] = f2(us.loc[(o, "M1"), "R2_mean"])
+    V[f"{tag}.r2.M2T"] = f2(us.loc[(o, "M2-T"), "R2_mean"])
+    for name, key in (("M2U_minus_M2T", "d.m2"), ("M1_minus_M5T", "d.m5"), ("M5U_minus_M5T", "d.m5ut"),
+                      ("Delta_data", "d.data"), ("M3T_minus_M5T", "d.route"), ("M2S_minus_M2T", "d.m2s"),
+                      ("M2L_minus_M2T", "d.m2l"), ("M2G1_minus_M2T", "d.m2g1")):
+        contrast(o, name, f"{tag}.{key}", uc)
+u4m2, u123m2 = uc.loc[("Unit4", "M2U_minus_M2T")], uc.loc[("Units1to3", "M2U_minus_M2T")]
+V["u4.d.m2s.abs"] = f2(abs(uc.loc[("Unit4", "M2S_minus_M2T"), "RMSE_A_minus_B"]))
+V["u4.d.m2l.abs"] = f2(abs(uc.loc[("Unit4", "M2L_minus_M2T"), "RMSE_A_minus_B"]))
+V["u4.d.m5.abs"] = f2(abs(uc.loc[("Unit4", "M1_minus_M5T"), "RMSE_A_minus_B"]))
+V["u4.d.m5ut.abs"] = f2(abs(uc.loc[("Unit4", "M5U_minus_M5T"), "RMSE_A_minus_B"]))
+unit_tot = {u: data[[f"Pos{b}{u}" for b in BLOOM]].sum(axis=1) for u in range(1, 5)}
+V["r.u4.u123"] = f2(np.corrcoef(unit_tot[4], unit_tot[1] + unit_tot[2] + unit_tot[3])[0, 1])
+CLAIMS += [("unit 4 alone: teacher weights still improve kNN, by less than 5% (p < .05)",
+            u4m2.RMSE_A_minus_B > 0 and u4m2.Pct_of_A < 5 and u4m2.p < 0.05),
+           ("units 1-3: teacher weights improve kNN by more than 10% (p < .001)",
+            u123m2.RMSE_A_minus_B > 0 and u123m2.Pct_of_A > 10 and u123m2.p < 0.001),
+           ("unit 4 alone: M5-T is worse than M1 and than M5-U, not significantly",
+            uc.loc[("Unit4", "M1_minus_M5T"), "RMSE_A_minus_B"] < 0 and uc.loc[("Unit4", "M5U_minus_M5T"), "RMSE_A_minus_B"] < 0
+            and uc.loc[("Unit4", "M1_minus_M5T"), "p"] > 0.05 and uc.loc[("Unit4", "M5U_minus_M5T"), "p"] > 0.05),
+           ("unit 4 alone: data-derived kNN weights better than teachers', not significantly",
+            uc.loc[("Unit4", "M2S_minus_M2T"), "RMSE_A_minus_B"] < 0 and uc.loc[("Unit4", "M2L_minus_M2T"), "RMSE_A_minus_B"] < 0
+            and uc.loc[("Unit4", "M2S_minus_M2T"), "p"] > 0.05 and uc.loc[("Unit4", "M2L_minus_M2T"), "p"] > 0.05),
+           ("augmentation not significant for either unit outcome",
+            all(uc.loc[(o, "Delta_data"), "p"] > 0.05 for o in UNIT.values())),
+           ("units 1-3: M5-T vs M1 not significant", uc.loc[("Units1to3", "M1_minus_M5T"), "p"] > 0.05),
+           ("unit 4 R2 of M1 below 0.30", us.loc[("Unit4", "M1"), "R2_mean"] < 0.30)]
+
+inc = _csv("11_route_increment/teacher_increment.csv").set_index(["Source", "Outcome"])
+im = inc.loc[("main", "Total")]
+V["inc.rw"], V["inc.aug"], V["inc.diff"] = (f"{im[c]:.3f}" for c in ("Teacher_increment_reweighting",
+                                                                        "Teacher_increment_augmentation", "Difference"))
+V["inc.diff.ci"] = f"{neg(im.CI_t_lo, 3)} to {neg(im.CI_t_hi, 3)}"
+V["inc.diff.p"] = p_txt(im.p)
+i50 = inc.loc[("frac_0.5", "Total")]
+V["frac50.inc.diff"], V["frac50.inc.diff.p"] = f2(i50.Difference), p_txt(i50.p)
+ilv = inc.loc["main"].loc[BLOOM]
+V["inc.diff.levels.pmin"] = p_num(ilv.p.min())
+CLAIMS.append(("teacher increment of reweighting not reliably larger than that of augmentation, anywhere",
+               (inc.p > 0.05).all()))
+
 s3r = _csv("03_teacher_weights/section3_rule_a.csv").set_index("Group")
 CLAIMS.append(("section 3 ranks prior achievement first and ethnicity second in both groups",
                all(list(s3r.loc[g, [f"Score_{x}" for x in G]].sort_values(ascending=False).index[:2])
@@ -317,7 +429,8 @@ CLAIMS += [("teachers give prior achievement less weight than the model (total)"
 
 # tables from results/07
 def _t(name):
-    return _csv(f"07_figures_tables/{name}.csv")
+    """Tables as written by script 07, as text (numbers read as floats would lose trailing zeros: 0.50 -> 0.5)."""
+    return pd.read_csv(RES / f"07_figures_tables/{name}.csv", encoding="utf-8-sig", dtype=str, keep_default_na=False)
 
 
 def table_rows(df):
@@ -340,12 +453,15 @@ TABLES["TABLE4"] = {"caption": "Weights given by the Grade 6 mathematics teacher
                             "levels. Intervals from 2,000 bootstrap resamples of teachers."}
 mp = _t("table_model_performance")
 TABLES["TABLE5"] = {"caption": "Cross-validated accuracy of the fourteen models.",
-                    "widths": [3.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.4, 1.4],
-                    "header": ["Model", "Total", "Rem.", "Und.", "App.", "Ana.", "Eval.", "MAE total", "R² total"],
-                    "rows": table_rows(mp), "size": 8,
-                    "note": "RMSE on a 0–100 scale, mean (SD) over 25 outer folds (5 folds × 5 repeats). Rem. = "
-                            "Remembering; Und. = Understanding; App. = Applying; Ana. = Analyzing; Eval. = Evaluating; "
-                            "EN = elastic net."}
+                    "widths": [3.4, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.3, 1.3, 1.3],
+                    "header": ["Model", "Total", "Rem.", "Und.", "App.", "Ana.", "Eval.", "MAE", "R²", "Bias"],
+                    "rows": [[r[0], *[c.replace("-", "−") for c in r[1:]]] for r in table_rows(mp)], "size": 8,
+                    "note": "Columns Total to Eval.: RMSE on a 0–100 scale, mean (SD) over 25 outer folds (5 folds × 5 "
+                            "repeats). MAE, R², and bias are for the total score; bias is the mean signed error, "
+                            "prediction minus observed score. For M3, the RMSE is the mean of the "
+                            "RMSEs of the 10 sets of synthetic records; MAE, R², and bias use their averaged prediction. "
+                            "Rem. = Remembering; Und. = Understanding; App. = Applying; Ana. = Analyzing; Eval. = "
+                            "Evaluating; EN = elastic net."}
 def minus(rows):
     """Typographic minus in every cell except the first (the contrast label)."""
     return [[r[0], *[c.replace("-", "−") for c in r[1:]]] for r in rows]
@@ -360,9 +476,10 @@ TABLES["TABLE6"] = {"caption": "Differences in RMSE between models.",
                     "note": "Positive values mean that the second model of the pair has the lower RMSE. The interval and "
                             "the p value come from the corrected resampled t statistic over the 25 outer folds (Nadeau & "
                             "Bengio, 2003), so the interval excludes zero exactly when p < .05; intervals from resampling "
-                            "students are given in Table A1. Holm's correction is applied across the five Bloom levels. "
-                            "Contrasts involving M5, M2-G1, M2-S, and M2-L were added after the main results were known "
-                            "(Section 3.6)."}
+                            "students are given in Table A1. Holm's correction is applied across the five Bloom levels "
+                            "within each contrast; the p values for the total score are not adjusted for the number of "
+                            "contrasts. Contrasts involving M5, M2-G1, M2-S, and M2-L were added after the main results "
+                            "were known (Section 3.6)."}
 ca = ct_all[["Contrast (positive = second model better)", "Delta RMSE total", "95% CI (students)",
              "95% CI (corrected t)", "p (corrected t)"]]
 TABLES["TABLEA1"] = {"caption": "Intervals for the differences in RMSE of the total score from resampling students and "
@@ -389,10 +506,12 @@ CLAIMS += [("corrected-t interval excludes zero exactly when p < .05, for every 
 se = _t("table_sensitivity")
 TABLES["TABLE7"] = {"caption": "Sensitivity analyses, total score (RMSE).",
                     "widths": [3.6, 1.1, 1.1, 1.6, 1.6, 1.6, 1.9, 1.9, 1.9], "header": list(se.columns),
-                    "rows": table_rows(se), "size": 8,
+                    "rows": minus(table_rows(se)), "size": 8,
                     "note": "Each row changes one element of the main analysis. Differences are RMSE of the first model "
-                            "minus RMSE of the second, with p from the corrected resampled t-test. M4 is omitted, and M5 is "
-                            "not defined with XGBoost, because trees do not depend on the scale of the columns."}
+                            "minus RMSE of the second, with p from the corrected resampled t-test; for the rows with 75% "
+                            "and 50% of each training fold, the correction uses the ratio of test to training students of "
+                            "those analyses (1/3 and 1/2). M4 is omitted, and M5 is not defined with XGBoost, because "
+                            "trees do not depend on the scale of the columns."}
 ae = _t("table_agreement")
 TABLES["TABLE8"] = {"caption": "Agreement between teachers' weights and the importance of factor groups in M1.",
                     "widths": [2.3, 3.0, 1.8, 1.8, 3.4, 3.7], "header": list(ae.columns),
@@ -401,3 +520,59 @@ TABLES["TABLE8"] = {"caption": "Agreement between teachers' weights and the impo
                             f"rows use the {V['n.core.weights']} Grade 6 mathematics teachers; the permutation test compares "
                             "the median correlation with random orderings of each teacher's weights; Kendall's W is "
                             "corrected for ties."}
+
+
+# amendment 4 (27 Nov 2026): unit outcomes and M5 column multipliers, used by the Data (MDPI) version
+def _cell(frame, o, name):
+    c = frame.loc[(o, name)]
+    d = 3 if abs(c.RMSE_A_minus_B) < 0.1 else 2
+    return f"{c.RMSE_A_minus_B:.{d}f} ({p_txt(c.p).replace('*', '')})".replace("-", "−")
+
+
+def _rmse(frame, o, m, r2=False):
+    s = f"{frame.loc[(o, m), 'RMSE_mean']:.2f}"
+    return s + (f" ({frame.loc[(o, m), 'R2_mean']:.2f})" if r2 else "")
+
+
+_cols = [(summ, con, "Total"), (us, uc, "Unit4"), (us, uc, "Units1to3")]
+_rows = [["Items", "100", "25", "75"],
+         ["Mean (SD)", f"{V['post.total.mean']} ({V['post.total.sd']})", f"{V['u4.mean']} ({V['u4.sd']})",
+          f"{V['u123.mean']} ({V['u123.sd']})"],
+         ["M1, RMSE (R²)", *[_rmse(s_, o, "M1", True) for s_, _, o in _cols]]]
+_rows += [[f"{m}, RMSE", *[_rmse(s_, o, m) for s_, _, o in _cols]]
+          for m in ("M2-U", "M2-T", "M2-S", "M5-U", "M5-T", "M3-T")]
+_rows += [[label, *[_cell(c_, o, name) for _, c_, o in _cols]]
+          for label, name in (("M2-U minus M2-T", "M2U_minus_M2T"), ("M2-S minus M2-T", "M2S_minus_M2T"),
+                              ("M1 minus M5-T", "M1_minus_M5T"), ("M5-U minus M5-T", "M5U_minus_M5T"),
+                              ("M1 minus M3-T", "Delta_data"), ("M3-T minus M5-T", "M3T_minus_M5T"))]
+TABLES["TABLE_UNITS"] = {"caption": "Main comparisons for the total score and for two outcomes that separate the fourth "
+                                    "unit from the first three.",
+                         "widths": [4.6, 3.8, 3.8, 3.8], "header": ["Quantity", "Total score", "Unit 4 only", "Units 1–3"],
+                         "rows": _rows, "size": 8,
+                         "note": "Percentages correct on a 0–100 scale; RMSE is the mean over the same 25 outer folds, "
+                                 "and differences are RMSE of the first model minus RMSE of the second, with p from the "
+                                 "corrected resampled t-test. All models use the teachers' weights for the total score. "
+                                 "The post-test of the fourth unit is the only test whose records behaved like "
+                                 "independent answers (Section 3.2). These analyses were added after the main results "
+                                 "were known."}
+cmg = _csv("11_route_increment/column_multipliers_by_group.csv").set_index("Group")
+G_NAME = {"G1": "Prior achievement", "G2": "Sex", "G3": "Household SES", "G4": "Housing and travel",
+          "G5": "Family structure", "G6": "Ethnicity and language", "G7": "School"}
+TABLES["TABLE_COLW"] = {"caption": "Column multipliers of the reweighted elastic net M5 for the total score.",
+                        "widths": [3.6, 1.6, 1.8, 2.0, 2.4, 2.4, 2.4],
+                        "header": ["Group", "p_{g}", "Columns", "w_{g}", "w_{g}/p_{g}", "Sum, M5-T", "Sum, M5-U"],
+                        "rows": [[f"{g} {G_NAME[g]}", str(int(r.p_g)), str(int(r.Columns)), f"{r.Weight_teacher:.3f}",
+                                  f"{r.Weight_teacher / r.p_g:.4f}", f"{r.Sum_teacher:.3f}", f"{r.Sum_equal:.3f}"]
+                                 for g, r in cmg.iterrows()],
+                        "size": 8,
+                        "note": "p_{g}, number of variables in the group; Columns, encoded columns; w_{g}, teachers' "
+                                "weight; w_{g}/p_{g}, multiplier of every column of the group in M5-T; Sum, multipliers "
+                                "summed over the group's columns. Numeric, ordinal, and binary variables are "
+                                "standardized in each training fold before the multiplication; nominal variables enter as 0/1 indicator columns (first category "
+                                "dropped). Because p_{g} counts variables rather than encoded columns, every indicator "
+                                "column of a nominal variable receives the full multiplier, so groups with nominal "
+                                "variables (housing and travel, family structure, ethnicity and language) carry more "
+                                "total column weight than w_{g}. Column counts are for the full data; a training fold "
+                                "can have fewer if a category is absent from it. M5-U uses w_{g} = 1/7."}
+CLAIMS.append(("one-hot columns make the summed multipliers of G4, G5, G6 exceed their teacher weights",
+               all(cmg.loc[g, "Sum_teacher"] > cmg.loc[g, "Weight_teacher"] + 1e-9 for g in ("G4", "G5", "G6"))))

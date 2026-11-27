@@ -1,0 +1,10 @@
+teacher weights (n = 12) RMSE 6.2025 and equal weights 7.3007 reproduce 04_models
+    Null  n_draws  RMSE_teacher  n_at_or_below_teacher  share_at_or_below_teacher  p_empirical  RMSE_min  RMSE_p05  RMSE_median  RMSE_p95  n_at_or_below_M2S  n_at_or_below_M2L
+ uniform     1000        6.2025                      5                      0.005        0.006    6.0541    6.5344       7.7537    8.9326                  1                  1
+fixed_G1     1000        6.2025                     46                      0.046        0.047    6.0692    6.2044       6.5899    7.2628                  3                  6
+
+best draw of each distribution:
+     Null  Draw    G1    G2    G3    G4    G5    G6    G7  RMSE
+fixed_G1   175 0.397 0.032 0.234 0.060 0.012 0.171 0.094 6.069
+ uniform   501 0.499 0.054 0.049 0.098 0.018 0.192 0.090 6.054
+written: ['fig_weight_null.png', 'null_draws.csv', 'null_summary.csv']

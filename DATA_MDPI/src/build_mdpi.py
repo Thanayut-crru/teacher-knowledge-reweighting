@@ -73,6 +73,16 @@ FIGS = {k: (p, fix_text(c)) for k, (p, c) in FIGS.items()}
 # Table 1: name each section once, on its first row
 TABLES["TABLE1"]["rows"] = [[("" if i and row[0] == TABLES["TABLE1"]["rows"][i - 1][0] else row[0]), *row[1:]]
                             for i, row in enumerate(TABLES["TABLE1"]["rows"])]
+# amendment 4 (27 Nov 2026): Table 8 is the unit-level outcomes, so the agreement table becomes Table 9; in
+# Appendix A, Table A1 is the column multipliers of M5 (cited first, in Section 3.5) and Table A2 the two kinds
+# of interval
+TABLES["TABLE9"] = TABLES.pop("TABLE8")
+TABLES["TABLE8"] = TABLES.pop("TABLE_UNITS")
+TABLES["TABLEA2"] = TABLES.pop("TABLEA1")
+TABLES["TABLEA1"] = TABLES.pop("TABLE_COLW")
+TABLES["TABLE6"]["note"] = TABLES["TABLE6"]["note"].replace("Table A1", "Table A2")
+TABLES["TABLE2"]["note"] += (" Ethnicity and language is the name used in the survey; its language part is represented "
+                             "only by after-school Chinese lessons, because the students' home language was not recorded.")
 
 
 class Citations:

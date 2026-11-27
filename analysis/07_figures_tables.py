@@ -2,7 +2,7 @@
 
 usage: python -I 07_figures_tables.py <results_dir> <teacher_survey.xlsx> <out_dir>
 
-Figures (PNG, 300 dpi): fig_teacher_vs_model (teacher weights with 95% bootstrap CI and M1 grouped
+Figures (PNG, 600 dpi since 27 Nov 2026; 300 dpi before): fig_teacher_vs_model (teacher weights with 95% bootstrap CI and M1 grouped
 SHAP share, six outcomes), fig_model_rmse (total score, mean and SD over 25 outer folds, eleven
 models including M5 added on 11 Nov 2026), fig_synthetic_and_size (RMSE by synthetic ratio and by
 share of training data).
@@ -77,7 +77,7 @@ def fig_teacher_vs_model(res, out):
     fig.legend([h[i] for i in order], [lab[i] for i in order], loc="upper center", ncol=3, fontsize=7.5,
                bbox_to_anchor=(0.5, 1.0), handletextpad=0.3, columnspacing=1.2)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
-    fig.savefig(out / "fig_teacher_vs_model.png", dpi=300)
+    fig.savefig(out / "fig_teacher_vs_model.png", dpi=600)
     plt.close(fig)
 
 
@@ -105,7 +105,7 @@ def fig_model_rmse(res, out):
                ["Data only", "Equal group weights", "Teacher weights"], loc="upper center", ncol=3, fontsize=7.5,
                bbox_to_anchor=(0.6, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.92))
-    fig.savefig(out / "fig_model_rmse.png", dpi=300)
+    fig.savefig(out / "fig_model_rmse.png", dpi=600)
     plt.close(fig)
 
 
@@ -143,7 +143,7 @@ def fig_synthetic_and_size(res, out):
         ax.grid(axis="y", color=GRID, linewidth=0.6)
         ax.set_axisbelow(True)
     fig.tight_layout()
-    fig.savefig(out / "fig_synthetic_and_size.png", dpi=300)
+    fig.savefig(out / "fig_synthetic_and_size.png", dpi=600)
     plt.close(fig)
 
 
@@ -169,16 +169,20 @@ def tables(res, survey, out):
     sv = pd.read_excel(survey, sheet_name=0)
     c = list(sv.columns)
     A = sv[c[10:45]].apply(pd.to_numeric, errors="coerce").to_numpy().reshape(len(sv), 5, 7)
-    exact = (((A >= 0) & (A <= 100)).all((1, 2))) & (A.sum(2) == 100).all(1)
+    in_range = ((A >= 0) & (A <= 100)).all((1, 2))
+    exact = in_range & (A.sum(2) == 100).all(1)
+    near = in_range & ((A.sum(2) >= 90) & (A.sum(2) <= 110)).all(1)
     excl = sv[c[8]].eq("เคย") | sv[c[9]].eq("ใช่") | ~sv[c[1]].eq("ยินยอม")
     uns = sv[c[8]].eq("ไม่แน่ใจ") & ~excl
     core = sv[c[2]].eq("ใช่") & ~excl & ~uns
     wider = ~sv[c[2]].eq("ใช่") & ~excl & ~uns
     rows += [["Teachers", "Responses (of 160 teachers in the 11 schools)", str(len(sv))],
              ["Teachers", "Excluded: research team or had seen results", str(int(excl.sum()))],
-             ["Teachers", "Unsure whether they had seen results (analysed apart)", str(int(uns.sum()))],
+             ["Teachers", "Excluded: unsure whether they had seen results", str(int(uns.sum()))],
              ["Teachers", "Grade 6 mathematics teachers: eligible / complete section 2",
               f"{int(core.sum())} / {int((core & exact).sum())}"],
+             ["Teachers", "Grade 6 mathematics teachers, incomplete: totals 90–110 / outside 90–110 at one level",
+              f"{int((core & near & ~exact).sum())} / {int((core & ~near).sum())}"],
              ["Teachers", "Other teachers: eligible / complete section 2", f"{int(wider.sum())} / {int((wider & exact).sum())}"]]
     T["table_sample"] = pd.DataFrame(rows, columns=["Section", "Item", "Value"])
 
@@ -199,10 +203,10 @@ def tables(res, survey, out):
             x = s[(s.Outcome == o) & (s.Model == m)].iloc[0]
             r.append(f"{x.RMSE_mean:.2f} ({x.RMSE_std:.2f})")
         x = s[(s.Outcome == "Total") & (s.Model == m)].iloc[0]
-        r += [f"{x.MAE_mean:.2f}", f"{x.R2_mean:.2f}"]
+        r += [f"{x.MAE_mean:.2f}", f"{x.R2_mean:.2f}", f"{x.Bias_mean:.2f}".replace("-0.00", "0.00")]
         rows.append(r)
     T["table_model_performance"] = pd.DataFrame(rows, columns=["Model", *[f"RMSE {OUT_LAB[o]}" for o in ["Total"] + BLOOM],
-                                                              "MAE total", "R2 total"])
+                                                              "MAE total", "R2 total", "Bias total"])
 
     cm = pd.read_csv(res / "04_models" / "contrasts.csv", encoding="utf-8-sig")
     lab = {"Delta_data": "M1 minus M3-T (synthetic records, teacher)", "Delta_teacher": "M3-U minus M3-T",
@@ -242,7 +246,8 @@ def tables(res, survey, out):
     def qv(q, name, d):
         if name not in q.index:
             return "–"
-        return f"{q.loc[name, 'Value']:.{d}f} (p {pfmt(q.loc[name, 'p'])})"
+        p = q.loc[name, 'p']
+        return f"{q.loc[name, 'Value']:.{d}f} (p {'<' if p < 0.001 else '='} {pfmt(p).replace('< ', '')})"
 
     def rng(frame, col, d):
         return f"{frame[col].min():.{d}f} to {frame[col].max():.{d}f}"

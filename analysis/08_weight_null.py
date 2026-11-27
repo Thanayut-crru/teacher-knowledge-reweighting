@@ -117,7 +117,7 @@ def main():
                ["Equal weights (M2-U)", "Teachers' weights (M2-T)", "Elastic-net shares (M2-S)", "Learned from data (M2-L)"],
                loc="upper center", ncol=4, fontsize=7.5, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.9))
-    fig.savefig(out / "fig_weight_null.png", dpi=300)
+    fig.savefig(out / "fig_weight_null.png", dpi=600)
     plt.close(fig)
     print("written:", sorted(p.name for p in out.iterdir()))
 

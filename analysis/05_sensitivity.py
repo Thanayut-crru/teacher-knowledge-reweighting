@@ -10,6 +10,11 @@ Scenarios (total score unless stated; everything else as in the main analysis):
   xgboost                   XGBoost instead of Elastic Net in M1 and M3 (M4 and M5 need a linear model, so none)
   no_G6                     ethnicity and language removed from every model and from the weights
   frac_0.5 / _0.75          only this share of each training fold used (test folds unchanged)
+
+Corrected resampled t (27 Nov 2026): the variance correction uses n_test / n_train of the scenario,
+1 / (4 x frac), i.e. 1/4 with the full training folds, 1/3 with 75% and 1/2 with 50%. Until then every
+scenario used 1/4, which made the p values of the frac_ scenarios too small. The per-fold RMSE of every
+scenario is now written to scenario_fold_rmse.csv, so contrasts can be recomputed without refitting.
 """
 import importlib.util
 import sys
@@ -29,7 +34,8 @@ KEY = [("Delta_data", "M1", "M3-T"), ("Delta_teacher", "M3-U", "M3-T"),
        ("M2G1_minus_M2T", "M2-G1", "M2-T"), ("M2S_minus_M2T", "M2-S", "M2-T"), ("M2L_minus_M2T", "M2-L", "M2-T")]
 
 
-def summarise(name, R, C, rows, crows):
+def summarise(name, R, C, rows, crows, frac=1.0):
+    ratio = 1 / ((M.N_SPLITS - 1) * frac)  # n_test / n_train of this scenario
     for o in R.Outcome.unique():
         s = R[R.Outcome == o].groupby("Model").RMSE.mean()
         for m in M.MODELS:
@@ -39,11 +45,13 @@ def summarise(name, R, C, rows, crows):
             if a in s and b in s:
                 ra = R[(R.Outcome == o) & (R.Model == a)].sort_values("Fold").RMSE.to_numpy()
                 rb = R[(R.Outcome == o) & (R.Model == b)].sort_values("Fold").RMSE.to_numpy()
-                t, p = M.corrected_t(ra - rb)
-                crows.append([name, o, cname, (ra - rb).mean(), (ra - rb).mean() / ra.mean() * 100, p])
+                t, p = M.corrected_t(ra - rb, ratio=ratio)
+                lo, hi = M.corrected_ci(ra - rb, ratio=ratio)
+                crows.append([name, o, cname, (ra - rb).mean(), (ra - rb).mean() / ra.mean() * 100, p, lo, hi, ratio])
         ct = C[(C.Outcome == o) & (C.Variant == "T")]
         if len(ct):
-            crows.append([name, o, "M3-T share choosing r>0", np.mean(ct.Chosen_r > 0), np.nan, np.nan])
+            crows.append([name, o, "M3-T share choosing r>0", np.mean(ct.Chosen_r > 0), np.nan, np.nan, np.nan,
+                          np.nan, np.nan])
 
 
 def main():
@@ -54,11 +62,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     df, X, Y, w_core, _ = M.load(data, wdir / "weights.csv", "core")
     total = {"Total": Y["Total"]}
-    rows, crows = [], []
+    rows, crows, folds = [], [], []
 
     def go(name, Yd, weights, cfg=None):
         R, C, oof, *_ = M.run(X, Yd, weights, cfg, n_jobs)
-        summarise(name, R, C, rows, crows)
+        summarise(name, R, C, rows, crows, (cfg or {}).get("frac", 1.0))
+        folds.append(R[R.Model.isin(M.MODELS)][["Outcome", "Fold", "Model", "RMSE"]].assign(Scenario=name))
         print(f"done {name}", flush=True)
         return R
 
@@ -81,9 +90,12 @@ def main():
     go("xgboost", total, w_core, {"downstream": "xgb"})
 
     S = pd.DataFrame(rows, columns=["Scenario", "Outcome", "Model", "RMSE", "R2"])
-    K = pd.DataFrame(crows, columns=["Scenario", "Outcome", "Quantity", "Value", "Pct_of_A", "p"])
+    K = pd.DataFrame(crows, columns=["Scenario", "Outcome", "Quantity", "Value", "Pct_of_A", "p", "CI_t_lo", "CI_t_hi",
+                                     "Ratio_test_train"])
     S.to_csv(out / "scenario_rmse.csv", index=False, encoding="utf-8-sig")
     K.to_csv(out / "scenario_contrasts.csv", index=False, encoding="utf-8-sig")
+    F = pd.concat(folds)[["Scenario", "Outcome", "Fold", "Model", "RMSE"]]
+    F.to_csv(out / "scenario_fold_rmse.csv", index=False, encoding="utf-8-sig")
 
     print("\nRMSE by scenario, total score")
     st = S[(S.Outcome == "Total") & ~S.Scenario.str.startswith("loo_")]

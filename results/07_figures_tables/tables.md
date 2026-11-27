@@ -33,8 +33,9 @@
 | Correlation of post-test chapter totals | Chapter 3 - chapter 4 | 0.25 |
 | Teachers | Responses (of 160 teachers in the 11 schools) | 133 |
 | Teachers | Excluded: research team or had seen results | 5 |
-| Teachers | Unsure whether they had seen results (analysed apart) | 12 |
+| Teachers | Excluded: unsure whether they had seen results | 12 |
 | Teachers | Grade 6 mathematics teachers: eligible / complete section 2 | 19 / 12 |
+| Teachers | Grade 6 mathematics teachers, incomplete: totals 90–110 / outside 90–110 at one level | 5 / 2 |
 | Teachers | Other teachers: eligible / complete section 2 | 97 / 75 |
 
 ## table_teacher_weights
@@ -50,22 +51,22 @@
 
 ## table_model_performance
 
-| Model | RMSE Total score | RMSE Remembering | RMSE Understanding | RMSE Applying | RMSE Analyzing | RMSE Evaluating | MAE total | R2 total |
-|---|---|---|---|---|---|---|---|---|
-| B0 training mean | 10.18 (0.63) | 12.78 (0.85) | 12.39 (0.67) | 13.00 (0.74) | 11.79 (0.79) | 9.79 (0.49) | 8.37 | -0.01 |
-| B1 prior achievement, EN | 7.10 (0.65) | 9.95 (0.65) | 9.92 (0.69) | 10.07 (0.69) | 9.41 (0.71) | 8.12 (0.50) | 5.57 | 0.50 |
-| M1 all factors, EN | 6.02 (0.53) | 9.07 (0.69) | 9.36 (0.72) | 9.56 (0.74) | 8.73 (0.59) | 7.61 (0.48) | 4.64 | 0.64 |
-| M2-U kNN, reweighted, equal | 7.30 (0.66) | 9.93 (0.86) | 10.41 (0.67) | 10.52 (0.90) | 9.79 (0.60) | 8.23 (0.67) | 5.67 | 0.48 |
-| M2-T kNN, reweighted, teacher | 6.20 (0.50) | 8.99 (0.67) | 9.59 (0.52) | 9.55 (0.59) | 8.93 (0.66) | 7.61 (0.52) | 4.88 | 0.62 |
-| M2-G1 kNN, prior achievement only | 7.06 (0.72) | 9.75 (0.77) | 10.42 (0.87) | 10.10 (0.78) | 9.47 (0.77) | 8.09 (0.58) | 5.47 | 0.51 |
-| M2-S kNN, elastic-net shares | 6.11 (0.42) | 8.86 (0.71) | 9.65 (0.68) | 9.56 (0.62) | 8.85 (0.67) | 7.62 (0.54) | 4.73 | 0.63 |
-| M2-L kNN, weights learned from data | 6.13 (0.46) | 8.88 (0.67) | 9.61 (0.51) | 9.78 (0.67) | 9.01 (0.60) | 7.66 (0.55) | 4.78 | 0.63 |
-| M5-U EN, reweighted, equal | 5.96 (0.53) | 9.05 (0.66) | 9.23 (0.66) | 9.43 (0.71) | 8.66 (0.60) | 7.56 (0.50) | 4.59 | 0.65 |
-| M5-T EN, reweighted, teacher | 5.94 (0.49) | 8.92 (0.64) | 9.13 (0.62) | 9.34 (0.64) | 8.61 (0.61) | 7.53 (0.49) | 4.58 | 0.65 |
-| M3-U EN, augmented, equal | 6.02 (0.53) | 9.08 (0.68) | 9.36 (0.71) | 9.56 (0.74) | 8.73 (0.59) | 7.61 (0.48) | 4.64 | 0.64 |
-| M3-T EN, augmented, teacher | 6.01 (0.53) | 9.07 (0.68) | 9.34 (0.71) | 9.54 (0.74) | 8.71 (0.60) | 7.60 (0.48) | 4.63 | 0.64 |
-| M4-U EN, rescaled output, equal | 8.89 (0.83) | 11.22 (0.83) | 11.51 (0.68) | 12.03 (1.25) | 11.15 (0.61) | 8.85 (0.46) | 7.02 | 0.23 |
-| M4-T EN, rescaled output, teacher | 6.43 (0.54) | 9.38 (0.68) | 9.58 (0.75) | 9.65 (0.81) | 9.07 (0.55) | 7.63 (0.51) | 4.96 | 0.59 |
+| Model | RMSE Total score | RMSE Remembering | RMSE Understanding | RMSE Applying | RMSE Analyzing | RMSE Evaluating | MAE total | R2 total | Bias total |
+|---|---|---|---|---|---|---|---|---|---|
+| B0 training mean | 10.18 (0.63) | 12.78 (0.85) | 12.39 (0.67) | 13.00 (0.74) | 11.79 (0.79) | 9.79 (0.49) | 8.37 | -0.01 | 0.00 |
+| B1 prior achievement, EN | 7.10 (0.65) | 9.95 (0.65) | 9.92 (0.69) | 10.07 (0.69) | 9.41 (0.71) | 8.12 (0.50) | 5.57 | 0.50 | 0.00 |
+| M1 all factors, EN | 6.02 (0.53) | 9.07 (0.69) | 9.36 (0.72) | 9.56 (0.74) | 8.73 (0.59) | 7.61 (0.48) | 4.64 | 0.64 | 0.01 |
+| M2-U kNN, reweighted, equal | 7.30 (0.66) | 9.93 (0.86) | 10.41 (0.67) | 10.52 (0.90) | 9.79 (0.60) | 8.23 (0.67) | 5.67 | 0.48 | 0.64 |
+| M2-T kNN, reweighted, teacher | 6.20 (0.50) | 8.99 (0.67) | 9.59 (0.52) | 9.55 (0.59) | 8.93 (0.66) | 7.61 (0.52) | 4.88 | 0.62 | 0.61 |
+| M2-G1 kNN, prior achievement only | 7.06 (0.72) | 9.75 (0.77) | 10.42 (0.87) | 10.10 (0.78) | 9.47 (0.77) | 8.09 (0.58) | 5.47 | 0.51 | -0.05 |
+| M2-S kNN, elastic-net shares | 6.11 (0.42) | 8.86 (0.71) | 9.65 (0.68) | 9.56 (0.62) | 8.85 (0.67) | 7.62 (0.54) | 4.73 | 0.63 | 0.55 |
+| M2-L kNN, weights learned from data | 6.13 (0.46) | 8.88 (0.67) | 9.61 (0.51) | 9.78 (0.67) | 9.01 (0.60) | 7.66 (0.55) | 4.78 | 0.63 | 0.57 |
+| M5-U EN, reweighted, equal | 5.96 (0.53) | 9.05 (0.66) | 9.23 (0.66) | 9.43 (0.71) | 8.66 (0.60) | 7.56 (0.50) | 4.59 | 0.65 | 0.01 |
+| M5-T EN, reweighted, teacher | 5.94 (0.49) | 8.92 (0.64) | 9.13 (0.62) | 9.34 (0.64) | 8.61 (0.61) | 7.53 (0.49) | 4.58 | 0.65 | -0.02 |
+| M3-U EN, augmented, equal | 6.02 (0.53) | 9.08 (0.68) | 9.36 (0.71) | 9.56 (0.74) | 8.73 (0.59) | 7.61 (0.48) | 4.64 | 0.64 | 0.01 |
+| M3-T EN, augmented, teacher | 6.01 (0.53) | 9.07 (0.68) | 9.34 (0.71) | 9.54 (0.74) | 8.71 (0.60) | 7.60 (0.48) | 4.63 | 0.64 | 0.02 |
+| M4-U EN, rescaled output, equal | 8.89 (0.83) | 11.22 (0.83) | 11.51 (0.68) | 12.03 (1.25) | 11.15 (0.61) | 8.85 (0.46) | 7.02 | 0.23 | 0.00 |
+| M4-T EN, rescaled output, teacher | 6.43 (0.54) | 9.38 (0.68) | 9.58 (0.75) | 9.65 (0.81) | 9.07 (0.55) | 7.63 (0.51) | 4.96 | 0.59 | 0.04 |
 
 ## table_contrasts
 
@@ -89,16 +90,16 @@
 
 | Scenario | M1 | M2-U | M2-T | M5-T | M3-T | M2-U minus M2-T | M1 minus M5-T | M1 minus M3-T |
 |---|---|---|---|---|---|---|---|---|
-| Main analysis | 6.02 | 7.30 | 6.20 | 5.94 | 6.01 | 1.10 (p < .001) | 0.084 (p .094) | 0.011 (p .101) |
-| Weights of other teachers (n = 75) | 6.02 | 7.30 | 6.29 | 5.94 | 6.02 | 1.01 (p < .001) | 0.082 (p .085) | 0.009 (p .201) |
-| Weights of all teachers (n = 87) | 6.02 | 7.30 | 6.28 | 5.94 | 6.02 | 1.02 (p < .001) | 0.082 (p .085) | 0.009 (p .230) |
-| Core weights, sums 90-110 rescaled (n = 17) | 6.02 | 7.30 | 6.22 | 5.94 | 6.01 | 1.08 (p < .001) | 0.085 (p .096) | 0.012 (p .092) |
-| Synthetic record weight 0.25 | 6.02 | 7.30 | 6.20 | 5.94 | 6.02 | 1.10 (p < .001) | 0.084 (p .094) | 0.008 (p .081) |
-| Synthetic record weight 1.0 | 6.02 | 7.30 | 6.20 | 5.94 | 6.01 | 1.10 (p < .001) | 0.084 (p .094) | 0.013 (p .242) |
-| XGBoost as downstream learner | 5.55 | 7.30 | 6.20 | – | 5.53 | 1.10 (p < .001) | – | 0.014 (p .626) |
-| Without ethnicity and language | 7.04 | 7.97 | 7.01 | 6.97 | 7.04 | 0.96 (p < .001) | 0.073 (p .308) | -0.003 (p .729) |
-| 75% of each training fold | 6.15 | 7.43 | 6.31 | 6.00 | 6.14 | 1.12 (p < .001) | 0.148 (p .260) | 0.010 (p .270) |
-| 50% of each training fold | 6.41 | 7.91 | 6.46 | 6.10 | 6.39 | 1.45 (p < .001) | 0.313 (p .085) | 0.027 (p .298) |
+| Main analysis | 6.02 | 7.30 | 6.20 | 5.94 | 6.01 | 1.10 (p < .001) | 0.084 (p = .094) | 0.011 (p = .101) |
+| Weights of other teachers (n = 75) | 6.02 | 7.30 | 6.29 | 5.94 | 6.02 | 1.01 (p < .001) | 0.082 (p = .085) | 0.009 (p = .201) |
+| Weights of all teachers (n = 87) | 6.02 | 7.30 | 6.28 | 5.94 | 6.02 | 1.02 (p < .001) | 0.082 (p = .085) | 0.009 (p = .230) |
+| Core weights, sums 90-110 rescaled (n = 17) | 6.02 | 7.30 | 6.22 | 5.94 | 6.01 | 1.08 (p < .001) | 0.085 (p = .096) | 0.012 (p = .092) |
+| Synthetic record weight 0.25 | 6.02 | 7.30 | 6.20 | 5.94 | 6.02 | 1.10 (p < .001) | 0.084 (p = .094) | 0.008 (p = .081) |
+| Synthetic record weight 1.0 | 6.02 | 7.30 | 6.20 | 5.94 | 6.01 | 1.10 (p < .001) | 0.084 (p = .094) | 0.013 (p = .242) |
+| XGBoost as downstream learner | 5.55 | 7.30 | 6.20 | – | 5.53 | 1.10 (p < .001) | – | 0.014 (p = .626) |
+| Without ethnicity and language | 7.04 | 7.97 | 7.01 | 6.97 | 7.04 | 0.96 (p < .001) | 0.073 (p = .308) | -0.003 (p = .729) |
+| 75% of each training fold | 6.15 | 7.43 | 6.31 | 6.00 | 6.14 | 1.12 (p = .001) | 0.148 (p = .319) | 0.010 (p = .329) |
+| 50% of each training fold | 6.41 | 7.91 | 6.46 | 6.10 | 6.39 | 1.45 (p < .001) | 0.313 (p = .201) | 0.027 (p = .443) |
 | Leave one core teacher out (12 runs, range) | 6.02 | 7.30 | 6.19 to 6.23 | 5.93 to 5.94 | 6.01 to 6.01 | 1.07 to 1.11 | 0.082 to 0.095 | 0.011 to 0.012 |
 
 ## table_agreement
