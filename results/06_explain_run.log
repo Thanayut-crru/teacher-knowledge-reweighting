@@ -1,0 +1,64 @@
+M1 grouped SHAP share (%), mean over 25 test folds
+         SHAP_G1  SHAP_G2  SHAP_G3  SHAP_G4  SHAP_G5  SHAP_G6  SHAP_G7
+Outcome                                                               
+Total       56.7      0.6      4.8      5.6      1.6     27.0      3.7
+Re          49.6      2.0      9.9      4.9      2.8     22.0      8.9
+Un          55.8      5.3      6.4      6.1      2.1     21.7      2.6
+Ap          57.6      1.1      6.7      3.3      3.5     23.5      4.2
+An          50.5      3.1      6.0     10.9      1.8     22.7      5.0
+Ev          46.8      1.2      8.6     10.8      1.9     24.0      6.6
+
+M1 grouped permutation share (%), mean over 25 test folds
+         PERM_G1  PERM_G2  PERM_G3  PERM_G4  PERM_G5  PERM_G6  PERM_G7
+Outcome                                                               
+Total       72.1      0.0      0.3      1.5      0.0     25.2      0.8
+Re          72.7      0.1      2.8      1.1      0.2     19.1      4.1
+Un          78.3      0.6      0.5      0.9      0.2     19.5      0.1
+Ap          79.3      0.0      0.5      0.6      0.1     19.0      0.5
+An          74.5      0.3      0.5      3.0      0.3     20.3      1.2
+Ev          68.3      0.0      1.5      3.8      0.0     25.1      1.3
+
+teachers vs M1, total score (%)
+Outcome Group  Core_teacher_pct  Wider_teacher_pct  SHAP_pct  SHAP_pct_sd_folds  Permutation_pct
+  Total    G1              39.7               35.2      56.7                3.4             72.1
+  Total    G2               7.3                9.9       0.6                0.8              0.0
+  Total    G3               6.2                7.4       4.8                1.2              0.3
+  Total    G4               3.5                6.7       5.6                1.7              1.5
+  Total    G5               6.5                8.0       1.6                1.3              0.0
+  Total    G6              24.8               21.7      27.0                1.9             25.2
+  Total    G7              11.9               11.1       3.7                1.7              0.8
+
+agreement between teacher weights and M1 importance
+Outcome                Teachers Model_importance  Spearman  Kendall_tau_b  rho_min  rho_max  p_perm_median  Kendall_W_ties
+  Total          core consensus             SHAP     0.393          0.238      NaN      NaN            NaN             NaN
+  Total          core consensus      permutation     0.500          0.333      NaN      NaN            NaN             NaN
+  Total         wider consensus             SHAP     0.393          0.238      NaN      NaN            NaN             NaN
+  Total         wider consensus      permutation     0.500          0.333      NaN      NaN            NaN             NaN
+  Total core per teacher (n=12)             SHAP     0.539            NaN    0.378    0.802          0.000           0.686
+  Total   core section 3 rule A             SHAP     0.523          0.390      NaN      NaN            NaN             NaN
+  Total  wider section 3 rule A             SHAP     0.321          0.143      NaN      NaN            NaN             NaN
+     Re          core consensus             SHAP     0.631          0.488      NaN      NaN            NaN             NaN
+     Re          core consensus      permutation     0.721          0.586      NaN      NaN            NaN             NaN
+     Re         wider consensus             SHAP     0.571          0.429      NaN      NaN            NaN             NaN
+     Re         wider consensus      permutation     0.679          0.524      NaN      NaN            NaN             NaN
+     Re core per teacher (n=12)             SHAP     0.738            NaN    0.435    0.954          0.000           0.743
+     Un          core consensus             SHAP     0.342          0.195      NaN      NaN            NaN             NaN
+     Un          core consensus      permutation     0.342          0.195      NaN      NaN            NaN             NaN
+     Un         wider consensus             SHAP     0.429          0.333      NaN      NaN            NaN             NaN
+     Un         wider consensus      permutation     0.393          0.238      NaN      NaN            NaN             NaN
+     Un core per teacher (n=12)             SHAP     0.393            NaN    0.217    0.861          0.005           0.722
+     Ap          core consensus             SHAP     0.714          0.619      NaN      NaN            NaN             NaN
+     Ap          core consensus      permutation     0.464          0.333      NaN      NaN            NaN             NaN
+     Ap         wider consensus             SHAP     0.714          0.619      NaN      NaN            NaN             NaN
+     Ap         wider consensus      permutation     0.464          0.333      NaN      NaN            NaN             NaN
+     Ap core per teacher (n=12)             SHAP     0.612            NaN    0.060    0.896          0.000           0.626
+     An          core consensus             SHAP     0.607          0.524      NaN      NaN            NaN             NaN
+     An          core consensus      permutation     0.643          0.619      NaN      NaN            NaN             NaN
+     An         wider consensus             SHAP     0.429          0.333      NaN      NaN            NaN             NaN
+     An         wider consensus      permutation     0.536          0.429      NaN      NaN            NaN             NaN
+     An core per teacher (n=12)             SHAP     0.643            NaN    0.079    0.802          0.000           0.656
+     Ev          core consensus             SHAP     0.429          0.333      NaN      NaN            NaN             NaN
+     Ev          core consensus      permutation     0.429          0.333      NaN      NaN            NaN             NaN
+     Ev         wider consensus             SHAP     0.393          0.238      NaN      NaN            NaN             NaN
+     Ev         wider consensus      permutation     0.393          0.238      NaN      NaN            NaN             NaN
+     Ev core per teacher (n=12)             SHAP     0.516            NaN    0.281    0.802          0.000           0.674

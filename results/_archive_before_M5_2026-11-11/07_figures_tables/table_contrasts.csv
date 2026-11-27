@@ -1,0 +1,8 @@
+﻿Contrast (positive = second model better),Delta RMSE total,% of first model,95% CI (students),p (corrected t),"Delta RMSE, five levels","Holm p, five levels"
+"M1 minus M3-T (synthetic records, teacher)",0.011,0.2,"[0.003, 0.022]",.101,0.001 to 0.019,.759 to .970
+M3-U minus M3-T,0.010,0.2,"[0.004, 0.016]",.134,0.007 to 0.016,.572 to .688
+M4-T minus M3-T,0.419,6.5,"[0.215, 0.623]",.006,0.037 to 0.359,.072 to .732
+M2-U minus M2-T (teacher weights in similarity),1.098,15.0,"[0.746, 1.472]",< .001,0.626 to 0.964,.004 to .012
+M4-U minus M4-T,2.454,27.6,"[2.005, 2.891]",< .001,1.221 to 2.372,< .001 to < .001
+B1 minus M1 (non-academic groups),1.077,15.2,"[0.780, 1.388]",< .001,0.508 to 0.881,.003 to .013
+B0 minus M1,4.154,40.8,"[3.518, 4.755]",< .001,2.181 to 3.711,< .001 to < .001

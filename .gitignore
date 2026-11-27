@@ -1,0 +1,17 @@
+# Not published: individual-level data (Thailand PDPA; the student records belong to the schools,
+# and the teacher survey responses await the ethics committee) and personal documents.
+RAW_DATA/
+โครงร่างวิจัย/
+results/**/analysis_data.csv
+results/**/excluded_students.csv
+results/**/items_long.csv
+results/**/odd_cells.csv
+results/**/oof_predictions.npz
+results/**/synthetic_provenance.csv
+results/**/core_teacher_shares.csv
+results/**/core_leave_one_out.csv
+
+# build and editor files
+__pycache__/
+*.pyc
+~$*

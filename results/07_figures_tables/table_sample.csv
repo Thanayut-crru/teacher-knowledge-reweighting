@@ -1,0 +1,35 @@
+﻿Section,Item,Value
+Students,n,421
+Sex,Girls,211 (50.1%)
+Sex,Boys,210 (49.9%)
+Ethnic group,Akha,118 (28.0%)
+Ethnic group,Chinese Haw,97 (23.0%)
+Ethnic group,Lahu,95 (22.6%)
+Ethnic group,Tai Yai,65 (15.4%)
+Ethnic group,Other,46 (10.9%)
+School size,Large,217 (51.5%)
+School size,Medium,178 (42.3%)
+School size,Small,26 (6.2%)
+Post-test,Total score,55.7 (10.2)
+Post-test,Remembering,58.5 (12.8)
+Post-test,Understanding,59.8 (12.4)
+Post-test,Applying,57.3 (13.0)
+Post-test,Analyzing,54.5 (11.8)
+Post-test,Evaluating,48.4 (9.8)
+Pre-test,Total score,32.4 (3.8)
+Pre-test,Remembering,41.0 (8.0)
+Pre-test,Understanding,33.1 (7.3)
+Pre-test,Applying,31.6 (7.9)
+Pre-test,Analyzing,29.6 (6.9)
+Pre-test,Evaluating,26.9 (5.8)
+Correlation of post-test chapter totals,Chapter 1 - chapter 2,0.96
+Correlation of post-test chapter totals,Chapter 1 - chapter 3,0.91
+Correlation of post-test chapter totals,Chapter 1 - chapter 4,0.31
+Correlation of post-test chapter totals,Chapter 2 - chapter 3,0.93
+Correlation of post-test chapter totals,Chapter 2 - chapter 4,0.28
+Correlation of post-test chapter totals,Chapter 3 - chapter 4,0.25
+Teachers,Responses (of 160 teachers in the 11 schools),133
+Teachers,Excluded: research team or had seen results,5
+Teachers,Unsure whether they had seen results (analysed apart),12
+Teachers,Grade 6 mathematics teachers: eligible / complete section 2,19 / 12
+Teachers,Other teachers: eligible / complete section 2,97 / 75

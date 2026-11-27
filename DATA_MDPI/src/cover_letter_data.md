@@ -1,0 +1,17 @@
+[[Date]]
+
+Editorial Office, *Data* (MDPI)
+
+Dear Editor,
+
+We submit the manuscript "Reweighting or Augmenting? Two Routes for Bringing Teacher Knowledge into Data for Predicting Mathematics Achievement" for consideration as an Article in *Data*.
+
+Small tabular datasets are common in education: a school or district may hold only a few hundred students with a dozen or more background variables, and a model trained on such data must estimate which variables matter from limited evidence. Teachers know which kinds of information matter for their students, but this knowledge rarely enters the data from which models learn. The manuscript compares two ways in which teachers' judgments of importance can be built into the data: reweighting the columns, which changes the representation of the data, and augmenting the rows with synthetic records, which enlarges it. Each route is tested against a matched control that applies the same data operation without the teachers' knowledge, in repeated nested cross-validation, using the weights given by Grade 6 mathematics teachers and the mathematics scores of <<n.students>> students in 11 primary schools in northern Thailand.
+
+Reweighting by the teachers' weights lowered the error of nearest-neighbour prediction by <<d.m2.pct>>, at all five Bloom levels and in every sensitivity analysis, and the teachers' weights outperformed <<null.uni.share>> of random weightings. For an elastic net, which learns the relevance of variables from the data, neither route gave a reliable gain, and synthetic records added nothing. We believe the manuscript fits the scope of *Data* because its subject is how knowledge from people should enter a dataset, as a transformation of features or as synthetic samples, and how to test whether it helps. The two data sources are described in detail. The student data are existing school records, used with the written permission of the school directors, and the manuscript reports their variables, coding, and the checks we made on them. The teacher survey is the data we collected for this study; the anonymous responses, the analysis scripts, and the analysis plan are openly available at [[repository and DOI]].
+
+The manuscript is original, has not been published, and is not under consideration by another journal. All authors have approved the submission. The ethics approvals are reported in Section 3.10, and the use of generative AI is declared in Section 3.10 and in the Acknowledgments. [[Competing interests, for example: The authors declare no conflicts of interest.]]
+
+Yours sincerely,
+
+[[Name, affiliation, and e-mail address of the corresponding author, on behalf of all authors]]

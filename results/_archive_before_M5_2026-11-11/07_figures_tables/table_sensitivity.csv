@@ -1,0 +1,12 @@
+﻿Scenario,M1,M2-U,M2-T,M3-T,M1 minus M3-T,M2-U minus M2-T
+Main analysis,6.02,7.30,6.20,6.01,0.011 (p .101),1.10 (p < .001)
+Weights of other teachers (n = 75),6.02,7.30,6.29,6.02,0.009 (p .201),1.01 (p < .001)
+Weights of all teachers (n = 87),6.02,7.30,6.28,6.02,0.009 (p .230),1.02 (p < .001)
+"Core weights, sums 90-110 rescaled (n = 17)",6.02,7.30,6.22,6.01,0.012 (p .092),1.08 (p < .001)
+Synthetic record weight 0.25,6.02,7.30,6.20,6.02,0.008 (p .081),1.10 (p < .001)
+Synthetic record weight 1.0,6.02,7.30,6.20,6.01,0.013 (p .242),1.10 (p < .001)
+XGBoost as downstream learner,5.55,7.30,6.20,5.53,0.014 (p .626),1.10 (p < .001)
+Without ethnicity and language,7.04,7.97,7.01,7.04,-0.003 (p .729),0.96 (p < .001)
+75% of each training fold,6.15,7.43,6.31,6.14,0.010 (p .270),1.12 (p < .001)
+50% of each training fold,6.41,7.91,6.46,6.39,0.027 (p .298),1.45 (p < .001)
+"Leave one core teacher out (12 runs, range)",6.02,7.30,6.19 to 6.23,6.01 to 6.01,0.011 to 0.012,1.07 to 1.11
