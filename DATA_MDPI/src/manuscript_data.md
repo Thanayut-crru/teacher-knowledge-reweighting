@@ -1,12 +1,16 @@
 @TITLE Reweighting or Augmenting? Two Routes for Bringing Teacher Knowledge into Data for Predicting Mathematics Achievement
 
-@AUTHORS [[Author names in order, each followed by superscript affiliation numbers; mark the corresponding author with an asterisk]]
+@AUTHORS Pipat Meteerattanakoon ^{1}, Thanayut Changruenngam ^{1,*}, Tanaphong Prommai ^{2}, Aree Binprathan ^{3} and Suthep Suantai ^{4}
 
-@AFFIL 1 | [[Department, institution, city, postal code, country; e-mail address]]
+@AFFIL 1 | Faculty of Science and Technology, Chiang Rai Rajabhat University, Chiang Rai 57100, Thailand; 689993002@crru.ac.th; thanayut.cha@crru.ac.th
 
-@AFFIL 2 | [[Department, institution, city, postal code, country; e-mail address]]
+@AFFIL 2 | School of Science, University of Phayao, Phayao 56000, Thailand; tanaphong.pr@up.ac.th
 
-@CORRESP Correspondence: [[e-mail address of the corresponding author; Tel. (optional)]]
+@AFFIL 3 | Faculty of Social Sciences, Chiang Rai Rajabhat University, Chiang Rai 57100, Thailand; aree.bin@crru.ac.th
+
+@AFFIL 4 | Faculty of Science, Chiang Mai University, Chiang Mai 50200, Thailand; suthep.s@cmu.ac.th
+
+@CORRESP Correspondence: thanayut.cha@crru.ac.th
 
 @ABSTRACT Prediction models in education usually learn everything from data, although teachers know which kinds of information matter for their students. We compared two routes for bringing teachers' importance judgments into the data from which achievement is predicted: reweighting the columns by the judged importance of each factor group, and augmenting the rows with synthetic records scored by a teacher-weighted model. Teachers in 11 primary schools in northern Thailand divided 100 points among seven factor groups, and their weights were used to predict the mathematics post-test scores of <<n.students>> Grade 6 students, taken from school records. Each route was compared with the same procedure under equal weights in repeated nested cross-validation. Reweighting lowered the error of nearest-neighbour prediction by <<d.m2.pct>> (RMSE <<rmse.M2U>> to <<rmse.M2T>> on a 0–100 scale), at all five Bloom levels and in every sensitivity analysis, and the teachers' weights outperformed <<null.uni.share>> of random weightings. For an elastic net, which learns the relevance of each variable from the data, reweighting lowered the error by <<d.m5.pct>> and augmentation by <<d.data.pct>>, and neither difference was statistically reliable. Teacher knowledge improved the data most where the learner could not separate relevant from irrelevant information, and reweighting was the more useful route.
 
@@ -206,7 +210,7 @@ Several limitations qualify these findings. The achievement scores are school re
 
 Teachers' judgments of which kinds of information matter can improve the data from which achievement is predicted, but how much depends on the route and on the learner. Reweighting the columns by the teachers' weights made nearest-neighbour prediction of Grade 6 mathematics achievement about 15% more accurate and nearly as accurate as an elastic net, with predictions that can be explained through similar students; for the elastic net it gave a small gain that grew when real data were scarce. Augmenting the rows with synthetic records built from the same weights added nothing. Designers of educational prediction tools who want to draw on teachers' knowledge should therefore use it to decide which information counts, especially for learners that cannot estimate relevance themselves and when data are few, rather than to manufacture additional records.
 
-@BACK Author Contributions: [[CRediT roles of each author in MDPI form, for example: Conceptualization, X.X. and Y.Y.; methodology, X.X.; software, X.X.; formal analysis, X.X.; investigation, Y.Y.; data curation, Y.Y.; writing—original draft preparation, X.X.; writing—review and editing, Y.Y.; supervision, Z.Z. All authors have read and agreed to the published version of the manuscript.]]
+@BACK Author Contributions: Conceptualization, P.M. and T.C.; methodology, P.M., T.C., T.P. and S.S.; software, P.M. and A.B.; validation, T.P., A.B. and S.S.; formal analysis, P.M. and T.C.; investigation, P.M.; data curation, P.M.; writing—original draft preparation, P.M.; writing—review and editing, T.C., T.P., A.B. and S.S.; visualization, P.M.; supervision, T.C., T.P., A.B. and S.S.; project administration, P.M. and T.C. All authors have read and agreed to the published version of the manuscript.
 
 @BACK Funding: [[This research received no external funding. Or: This research was funded by NAME OF FUNDER, grant number XXX.]]
 

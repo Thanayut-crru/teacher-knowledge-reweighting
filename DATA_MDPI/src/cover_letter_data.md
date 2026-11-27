@@ -14,4 +14,8 @@ The manuscript is original, has not been published, and is not under considerati
 
 Yours sincerely,
 
-[[Name, affiliation, and e-mail address of the corresponding author, on behalf of all authors]]
+Thanayut Changruenngam, on behalf of all authors
+
+Faculty of Science and Technology, Chiang Rai Rajabhat University, Chiang Rai 57100, Thailand
+
+thanayut.cha@crru.ac.th
