@@ -152,7 +152,7 @@ def tables(res, survey, out):
     d = pd.read_csv(res / "02_dataset" / "analysis_data.csv", encoding="utf-8-sig")
     rows = [["Students", "n", str(len(d))]]
     for var, labs, name in (("X1", {1: "Boys", 2: "Girls"}, "Sex"),
-                            ("X17", {1: "Akha", 2: "Lahu", 6: "Chinese Haw", 7: "Tai Yai", 3: "Other", 4: "Other",
+                            ("X17", {1: "Akha", 2: "Lahu", 6: "Yunnanese Chinese", 7: "Tai Yai", 3: "Other", 4: "Other",
                                      5: "Other", 8: "Other"}, "Ethnic group"),
                             ("X19", {1: "Small", 2: "Medium", 3: "Large"}, "School size")):
         c = d[var].map(labs).value_counts()

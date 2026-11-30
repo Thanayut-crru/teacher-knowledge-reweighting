@@ -61,6 +61,17 @@ V["girls.pct"] = f"{(data.X1 == 2).mean() * 100:.1f}%"
 eth = data.X17.map({1: "Akha", 2: "Lahu", 6: "Chinese Haw", 7: "Tai Yai"}).fillna("Other").value_counts()
 for k in ("Akha", "Lahu", "Chinese Haw", "Tai Yai", "Other"):
     V[f"eth.{k}"] = f"{eth[k] / len(data) * 100:.1f}%"
+# code 6, "จีนฮ่อ" in the school records: Yunnanese Chinese in the Data version (30 Nov 2026); the old key stays
+# for the CAEAI draft
+V["eth.Yunnanese Chinese"] = V["eth.Chinese Haw"]
+# after-school Chinese lessons (X18 = 1) by ethnic group
+x18 = (data.X18 == 1).groupby(data.X17).mean()
+V["x18.all"] = f"{(data.X18 == 1).mean() * 100:.0f}%"
+V["x18.yc"] = f"{x18[6] * 100:.0f}%"
+x18_o = x18[[1, 2, 7]]  # Akha, Lahu, Tai Yai
+V["x18.others"] = f"{x18_o.min() * 100:.0f}% to {x18_o.max() * 100:.0f}%"
+CLAIMS.append(("Chinese lessons: over 90% of Yunnanese Chinese and 40-65% of Akha, Lahu and Tai Yai students",
+               x18[6] > 0.9 and x18_o.between(0.4, 0.65).all()))
 V["post.total.mean"] = f"{data.PosP_Total.mean() * 100:.1f}"
 V["post.total.sd"] = f"{data.PosP_Total.std() * 100:.1f}"
 V["pre.total.mean"] = f"{data.PreP_Total.mean() * 100:.1f}"

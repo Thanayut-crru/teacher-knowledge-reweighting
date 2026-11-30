@@ -60,7 +60,11 @@ PROSE_SHARES = {"TABLE2": (0.20, 0.42, 0.38), "TABLE3": (0.09, 0.40, 0.17, 0.34)
 
 
 def fix_text(s):
-    s = s.replace("Chinese Haw", "Chin Haw")                         # the authors' edit of draft 6, 25 Nov 2026
+    # code 6 of X17, recorded by the schools as จีนฮ่อ: "Chin Haw" in draft 6 (authors, 25 Nov 2026), Yunnanese
+    # Chinese in this version (authors, 30 Nov 2026), with the recorded term given once in Table 2
+    s = s.replace("Akha, Lahu, Chinese Haw, Tai Yai, other", "Akha, Lahu, Yunnanese Chinese (recorded as Chin Haw), "
+                  "Tai Yai (Shan), other")
+    s = s.replace("Chinese Haw", "Yunnanese Chinese")
     return s.replace("(Nadeau & Bengio, 2003)", "[@nadeau2003]")
 
 

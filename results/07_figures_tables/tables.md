@@ -6,7 +6,7 @@
 | Sex | Girls | 211 (50.1%) |
 | Sex | Boys | 210 (49.9%) |
 | Ethnic group | Akha | 118 (28.0%) |
-| Ethnic group | Chinese Haw | 97 (23.0%) |
+| Ethnic group | Yunnanese Chinese | 97 (23.0%) |
 | Ethnic group | Lahu | 95 (22.6%) |
 | Ethnic group | Tai Yai | 65 (15.4%) |
 | Ethnic group | Other | 46 (10.9%) |
