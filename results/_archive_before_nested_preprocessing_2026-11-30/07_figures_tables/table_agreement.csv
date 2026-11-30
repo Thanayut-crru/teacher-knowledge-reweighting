@@ -1,0 +1,7 @@
+﻿Outcome,Per teacher: median Spearman [range],Permutation p,Kendall's W (ties),Core consensus: Spearman / tau-b,Other teachers' consensus: Spearman / tau-b
+Total score,"0.54 [0.38, 0.80]",< .001,0.69,0.39 / 0.24,0.39 / 0.24
+Remembering,"0.74 [0.43, 0.95]",< .001,0.74,0.63 / 0.49,0.57 / 0.43
+Understanding,"0.39 [0.22, 0.86]",.005,0.72,0.34 / 0.20,0.43 / 0.33
+Applying,"0.61 [0.06, 0.90]",< .001,0.63,0.71 / 0.62,0.71 / 0.62
+Analyzing,"0.64 [0.08, 0.80]",< .001,0.66,0.61 / 0.52,0.43 / 0.33
+Evaluating,"0.52 [0.28, 0.80]",< .001,0.67,0.43 / 0.33,0.39 / 0.24

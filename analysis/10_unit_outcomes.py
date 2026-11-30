@@ -3,11 +3,12 @@
 usage: python -I 10_unit_outcomes.py <analysis_data.csv> <weights.csv> <out_dir> [n_jobs]
 
 Added 27 Nov 2026 (amendment 4 to ANALYSIS_PLAN.md), after a pre-submission review. Check 01 found that
-the score records of post-tests 1-3 do not behave like independent answers (answers to different items
-agree on 85-89% of positions, KR-20 within Bloom parts is negative), whereas post-test 4 behaves as
-expected, and the totals of units 1-3 correlate 0.91-0.96 with one another but 0.25-0.31 with unit 4.
+the score records of post-tests 1-3 show patterns that independent answers would not produce (answers to different items
+agree on 85-89% of positions, KR-20 within Bloom parts is negative), whereas post-test 4 does not show these
+patterns, and the totals of units 1-3 correlate 0.91-0.96 with one another but 0.25-0.31 with unit 4.
 The total score mixes the two. This script repeats the pipeline of 04_models.py, unchanged, with:
-  Unit4      percentage correct on the 25 post-test items of unit 4, the only test that behaved as expected
+  Unit4      percentage correct on the 25 post-test items of unit 4, the only test without those anomalies
+             (which does not show that its records are correct)
   Units1to3  percentage correct on the 75 post-test items of units 1-3
 Both use the teachers' weights for the total score (the survey asked about Grade 6 mathematics
 achievement by Bloom level, not by unit). Same folds, seeds, models, and contrasts as 04_models.py.

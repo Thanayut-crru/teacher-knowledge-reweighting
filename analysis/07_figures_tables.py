@@ -127,6 +127,10 @@ def fig_synthetic_and_size(res, out):
     a.set_ylim(5.5, 6.5)
     a.set_title("a  Synthetic records", loc="left", fontsize=9, color=INK)
     a.legend(fontsize=7.5, loc="upper right")
+    lines = [s.loc[f"M3-{t} fixed r={x / 100}", "RMSE_mean"] for t in "UT" for x in r] + [s.loc["M1", "RMSE_mean"]]
+    spread = max(lines) - min(lines)
+    if spread >= 0.02:
+        raise SystemExit(f"the note in Figure 3a no longer holds: spread {spread:.4f}")
     a.text(0, 5.62, "All three lines lie within 0.02 RMSE points of each other", fontsize=7, color=MUTED)
     fr = {"frac_0.5": 50, "frac_0.75": 75, "base": 100}
     for m, col, mk in (("M1", C_DATA, "o"), ("M2-U", C_U, "s"), ("M2-T", C_T, "^"), ("M5-T", C_RW, "v"),

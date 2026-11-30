@@ -139,7 +139,7 @@ V["r2.M1.levels"] = f"{min(r1):.2f} to {max(r1):.2f}"
 best_lv = [b for b in BLOOM if summ.loc[(b, "M2-T"), "RMSE_mean"] <= summ.loc[(b, "M1"), "RMSE_mean"]]
 names = {"Re": "Remembering", "Un": "Understanding", "Ap": "Applying", "An": "Analyzing", "Ev": "Evaluating"}
 V["m2t.beats.m1.levels"] = ", ".join(names[b] for b in best_lv[:-1]) + (" and " if len(best_lv) > 1 else "") + names[best_lv[-1]]
-CLAIMS.append(("M2-T matches or beats M1 at exactly three levels", len(best_lv) == 3))
+CLAIMS.append(("M2-T matches or beats M1 at two or more Bloom levels (named in the text)", len(best_lv) >= 2))
 
 
 def contrast(o, name, key, frame=None):
@@ -273,6 +273,7 @@ V["frac50.M2S"], V["frac50.M2L"] = f2(srv("frac_0.5", "M2-S")), f2(srv("frac_0.5
 CLAIMS += [("at 50% data, teacher kNN weights match M2-S within 0.05 and beat M2-L",
             abs(srv("frac_0.5", "M2-S") - srv("frac_0.5", "M2-T")) < 0.05 and srv("frac_0.5", "M2-L") > srv("frac_0.5", "M2-T"))]
 V["noG6.M1"] = f2(srv("no_G6", "M1"))
+V["frac50.m2t.gap"] = f2(abs(srv("frac_0.5", "M2-T") - srv("frac_0.5", "M1")))
 V["noG6.d.m2"] = f2(skv("no_G6", "M2U_minus_M2T"))
 loo_k = skt[skt.Scenario.str.startswith("loo_")]
 loo_r = srt[srt.Scenario.str.startswith("loo_")]
@@ -309,7 +310,7 @@ CLAIMS += [("teacher weights improve kNN in every sensitivity scenario (p < .01)
             and np.allclose(skt[skt.Scenario == "frac_0.75"].Ratio_test_train.dropna(), 1 / 3)),
            ("synthetic records never significant in any scenario", (alld.p > 0.05).all()),
            ("XGBoost M1 is the most accurate model", srv("xgboost", "M1") < summ.loc[("Total", "M1"), "RMSE_mean"]),
-           ("M2-T within 0.05 of M1 at 50% training data", srv("frac_0.5", "M2-T") - srv("frac_0.5", "M1") < 0.05),
+           ("M2-T within 0.1 of M1 at 50% training data", abs(srv("frac_0.5", "M2-T") - srv("frac_0.5", "M1")) < 0.1),
            ("core teachers' weights give a better M2-T than the wider group's",
             summ.loc[("Total", "M2-T"), "RMSE_mean"] < srv("weights_wider (n=75)", "M2-T"))]
 # amendment 4 (27 Nov 2026): practical threshold, interval conflicts, bias, label permutation, unit outcomes,
@@ -324,9 +325,14 @@ CLAIMS.append(("upper 95% limits of M1-M5T, M3T-M5T, Delta_data, Delta_teacher, 
 tot_con = con.loc["Total"]
 conf_tot = tot_con[((tot_con.Boot_lo > 0) | (tot_con.Boot_hi < 0)) != (tot_con.p < 0.05)]
 V["n.ci.conflict.total"] = str(len(conf_tot))
-CLAIMS.append(("total-score interval conflicts are exactly M1-M3T, M3U-M3T and M1-M5T, all below 0.1 points",
-               set(conf_tot.index) == {"Delta_data", "Delta_teacher", "M1_minus_M5T"}
-               and (conf_tot.RMSE_A_minus_B.abs() < 0.1).all()))
+CON_NAME = {"Delta_data": "M1 versus M3-T", "Delta_teacher": "M3-U versus M3-T", "M1_minus_M5T": "M1 versus M5-T",
+            "M5U_minus_M5T": "M5-U versus M5-T", "M3T_minus_M5T": "M3-T versus M5-T"}
+WORD = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+V["ci.conflict.total.n"] = WORD.get(len(conf_tot), str(len(conf_tot)))
+_cn = [CON_NAME.get(k, k) for k in conf_tot.index]
+V["ci.conflict.total.list"] = ", ".join(_cn[:-1]) + (" and " if len(_cn) > 1 else "") + _cn[-1] if _cn else "none"
+CLAIMS.append(("every total-score interval conflict is a contrast of the elastic-net routes below 0.1 points",
+               len(conf_tot) > 0 and set(conf_tot.index) <= set(CON_NAME) and (conf_tot.RMSE_A_minus_B.abs() < 0.1).all()))
 bias = summ.loc["Total"].Bias_mean
 knn_b = bias[["M2-U", "M2-T", "M2-S", "M2-L"]]
 lin_b = bias[["B1", "M1", "M3-U", "M3-T", "M5-U", "M5-T"]]
@@ -376,8 +382,8 @@ V["u4.d.m5.abs"] = f2(abs(uc.loc[("Unit4", "M1_minus_M5T"), "RMSE_A_minus_B"]))
 V["u4.d.m5ut.abs"] = f2(abs(uc.loc[("Unit4", "M5U_minus_M5T"), "RMSE_A_minus_B"]))
 unit_tot = {u: data[[f"Pos{b}{u}" for b in BLOOM]].sum(axis=1) for u in range(1, 5)}
 V["r.u4.u123"] = f2(np.corrcoef(unit_tot[4], unit_tot[1] + unit_tot[2] + unit_tot[3])[0, 1])
-CLAIMS += [("unit 4 alone: teacher weights still improve kNN, by less than 5% (p < .05)",
-            u4m2.RMSE_A_minus_B > 0 and u4m2.Pct_of_A < 5 and u4m2.p < 0.05),
+CLAIMS += [("unit 4 alone: teacher weights lower the kNN RMSE by less than 5%, not significantly (p > .05)",
+            u4m2.RMSE_A_minus_B > 0 and u4m2.Pct_of_A < 5 and u4m2.p > 0.05),
            ("units 1-3: teacher weights improve kNN by more than 10% (p < .001)",
             u123m2.RMSE_A_minus_B > 0 and u123m2.Pct_of_A > 10 and u123m2.p < 0.001),
            ("unit 4 alone: M5-T is worse than M1 and than M5-U, not significantly",
@@ -563,8 +569,8 @@ TABLES["TABLE_UNITS"] = {"caption": "Main comparisons for the total score and fo
                          "note": "Percentages correct on a 0–100 scale; RMSE is the mean over the same 25 outer folds, "
                                  "and differences are RMSE of the first model minus RMSE of the second, with p from the "
                                  "corrected resampled t-test. All models use the teachers' weights for the total score. "
-                                 "The post-test of the fourth unit is the only test whose records behaved like "
-                                 "independent answers (Section 3.2). These analyses were added after the main results "
+                                 "The records of the fourth unit's post-test did not show the anomalies found in the "
+                                 "other three (Section 3.2), which does not show that they are correct. These analyses were added after the main results "
                                  "were known."}
 cmg = _csv("11_route_increment/column_multipliers_by_group.csv").set_index("Group")
 G_NAME = {"G1": "Prior achievement", "G2": "Sex", "G3": "Household SES", "G4": "Housing and travel",

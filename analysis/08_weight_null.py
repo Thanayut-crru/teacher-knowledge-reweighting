@@ -43,13 +43,12 @@ def fold_rmse(f, tr, te, X, y, W):
     """RMSE of M2 on outer fold f for every weight vector in W (rows)."""
     groups = M.GROUPS
     Xtr, Xte = X.iloc[tr][M.FACTORS].reset_index(drop=True), X.iloc[te][M.FACTORS].reset_index(drop=True)
-    ranges = {v: max(Xtr[v].max() - Xtr[v].min(), 1e-9) for v in M.FACTORS if v in M.NUMERIC}
-    Dtt = M.group_dist(Xtr, Xtr, ranges, groups)
-    Dte = M.group_dist(Xte, Xtr, ranges, groups)
+    Dte = M.group_dist(Xte, Xtr, M.ranges_of(Xtr, M.FACTORS), groups)
+    inner = M.inner_dists(Xtr, groups, M.SEED + f)  # ranges from each inner training part, as in 04_models.py
     ytr, yte = y[tr], y[te]
     out = np.empty(len(W))
     for i, w in enumerate(W):
-        k = M.choose_k(Dtt, ytr, w, M.SEED + f)
+        k = M.choose_k(inner, ytr, w)
         out[i] = np.sqrt(np.mean((yte - M.knn_predict(Dte, ytr, w, k)) ** 2))
     return out
 

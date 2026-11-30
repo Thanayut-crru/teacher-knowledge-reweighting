@@ -51,17 +51,18 @@ def main():
     folds = list(RepeatedKFold(n_splits=M.N_SPLITS, n_repeats=M.N_REPEATS, random_state=M.SEED).split(X))
     rng = np.random.default_rng(M.SEED)
 
-    rows = []
+    rows, m1_rmse = [], []
     for f, (tr, te) in enumerate(folds):
         Xtr, Xte = X.iloc[tr].reset_index(drop=True), X.iloc[te].reset_index(drop=True)
         ct = M.transformer(M.FACTORS).fit(Xtr)
         member = M.feature_groups(ct, M.GROUPS)
         Ztr, Zte = ct.transform(Xtr), ct.transform(Xte)
         for o, y in Y.items():
-            m1, _ = M.fit_cv(Ztr, y[tr], M.SEED + f, "en")
+            m1, *_ = M.fit_cv(Xtr, y[tr], M.FACTORS, M.SEED + f, "en")  # M1 exactly as in 04_models.py
             mu = Ztr.mean(0)
             shap = np.array([np.abs((Zte - mu)[:, m] @ m1.coef_[m]).mean() for m in member])
             base = np.sqrt(np.mean((y[te] - m1.predict(Zte)) ** 2))
+            m1_rmse.append([o, base])
             imp = []
             for g in M.G:
                 rise = []
@@ -76,6 +77,11 @@ def main():
                          *imp])
     cols = [f"SHAP_{g}" for g in M.G] + [f"PERM_{g}" for g in M.G] + [f"PermRise_{g}" for g in M.G]
     F = pd.DataFrame(rows, columns=["Outcome", "Fold", *cols])
+    s4 = pd.read_csv(out.parent / "04_models" / "summary.csv", encoding="utf-8-sig").set_index(["Outcome", "Model"])
+    for o, r in pd.DataFrame(m1_rmse, columns=["Outcome", "RMSE"]).groupby("Outcome").RMSE.mean().items():
+        if abs(r - s4.loc[(o, "M1"), "RMSE_mean"]) > 1e-9:
+            raise SystemExit(f"M1 of 04_models not reproduced for {o}: {r} vs {s4.loc[(o, 'M1'), 'RMSE_mean']}")
+    print("M1 refitted here reproduces the RMSE of 04_models for all six outcomes")
     F.to_csv(out / "fold_importance.csv", index=False, encoding="utf-8-sig")
     mean = F.groupby("Outcome")[cols].mean().reindex(list(M.OUTCOMES))
     sd = F.groupby("Outcome")[cols].std().reindex(list(M.OUTCOMES))

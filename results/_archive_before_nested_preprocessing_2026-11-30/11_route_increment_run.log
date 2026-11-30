@@ -1,0 +1,48 @@
+teacher increment, reweighting (M5-U - M5-T) and augmentation (M3-U - M3-T), RMSE points
+   Source   Outcome  Teacher_increment_reweighting  Teacher_increment_augmentation  Difference  t_corrected      p  CI_t_lo  CI_t_hi  Ratio_test_train  Five_pct_of_M1
+     main     Total                         0.0213                          0.0102      0.0111       0.2479 0.8063  -0.0813   0.1035            0.2500          0.3012
+     main        Re                         0.1296                          0.0071      0.1226       1.7215 0.0980  -0.0244   0.2695            0.2500          0.4535
+     main        Un                         0.1030                          0.0165      0.0865       1.3850 0.1788  -0.0424   0.2155            0.2500          0.4679
+     main        Ap                         0.0892                          0.0148      0.0744       1.0827 0.2897  -0.0674   0.2163            0.2500          0.4781
+     main        An                         0.0430                          0.0144      0.0286       0.6340 0.5321  -0.0645   0.1216            0.2500          0.4365
+     main        Ev                         0.0331                          0.0124      0.0206       0.3250 0.7480  -0.1104   0.1517            0.2500          0.3806
+frac_0.75     Total                         0.0947                          0.0097      0.0850       0.5062 0.6173  -0.2615   0.4315            0.3333          0.3074
+ frac_0.5     Total                         0.1485                          0.0241      0.1244       0.9270 0.3632  -0.1526   0.4014            0.5000          0.3207
+    units     Unit4                        -0.1812                         -0.0040     -0.1772      -1.1686 0.2540  -0.4903   0.1358            0.2500          0.5940
+    units Units1to3                         0.0339                          0.0097      0.0243       0.5457 0.5903  -0.0675   0.1160            0.2500          0.3491
+
+column multipliers of M5 (teachers' weights for the total score; equal weights)
+Group Variable                         Encoding  p_g  Columns  Multiplier_teacher  Multiplier_equal
+   G1       X2 numeric or ordinal, standardized    5        1              0.0793            0.0286
+   G1       X3 numeric or ordinal, standardized    5        1              0.0793            0.0286
+   G1       X4 numeric or ordinal, standardized    5        1              0.0793            0.0286
+   G1       X5 numeric or ordinal, standardized    5        1              0.0793            0.0286
+   G1       X6 numeric or ordinal, standardized    5        1              0.0793            0.0286
+   G2       X1             binary, standardized    1        1              0.0733            0.1429
+   G3       X7 numeric or ordinal, standardized    8        1              0.0078            0.0179
+   G3       X8 numeric or ordinal, standardized    8        1              0.0078            0.0179
+   G3      X11 numeric or ordinal, standardized    8        1              0.0078            0.0179
+   G3    X15.1             binary, standardized    8        1              0.0078            0.0179
+   G3    X15.2             binary, standardized    8        1              0.0078            0.0179
+   G3    X15.3             binary, standardized    8        1              0.0078            0.0179
+   G3    X15.4             binary, standardized    8        1              0.0078            0.0179
+   G3    X15.5             binary, standardized    8        1              0.0078            0.0179
+   G4      X13 numeric or ordinal, standardized    3        1              0.0117            0.0476
+   G4      X14           nominal, one-hot (0/1)    3        3              0.0117            0.0476
+   G4      X16           nominal, one-hot (0/1)    3        5              0.0117            0.0476
+   G5       X9           nominal, one-hot (0/1)    2        3              0.0325            0.0714
+   G5      X10           nominal, one-hot (0/1)    2        3              0.0325            0.0714
+   G6      X17           nominal, one-hot (0/1)    2        4              0.1242            0.0714
+   G6      X18             binary, standardized    2        1              0.1242            0.0714
+   G7      X19 numeric or ordinal, standardized    2        1              0.0596            0.0714
+   G7      X20 numeric or ordinal, standardized    2        1              0.0596            0.0714
+       p_g  Columns  Weight_teacher  Sum_teacher  Sum_equal
+Group                                                      
+G1       5        5          0.3967       0.3967     0.1429
+G2       1        1          0.0733       0.0733     0.1429
+G3       8        8          0.0625       0.0625     0.1429
+G4       3        9          0.0350       0.1050     0.4286
+G5       2        6          0.0650       0.1950     0.4286
+G6       2        5          0.2483       0.6208     0.3571
+G7       2        2          0.1192       0.1192     0.1429
+written: ['column_multipliers.csv', 'column_multipliers_by_group.csv', 'teacher_increment.csv']

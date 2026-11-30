@@ -31,7 +31,10 @@ Comparators for M2-T (added 11 Nov 2026, not in the original plan), all with k c
          the (weights, k) pair with the lowest inner-CV RMSE chosen
 Contrast tables also give a 95% interval from the corrected resampled t statistic (CI_t_lo, CI_t_hi),
 which agrees with the corrected p value by construction.
-Every preprocessing step, neighbour search and synthetic record is built inside the training data.
+Every preprocessing step, neighbour search and synthetic record is built inside the training data. Since
+27 Nov 2026 (amendment 5) this also holds inside the inner CV: the scaling and one-hot encoding (and M5's
+column multipliers) are refitted on each inner training part before the elastic net or XGBoost is scored,
+and the Gower ranges used to choose k and the M2-L weights come from each inner training part.
 run() takes a configuration so that 05_sensitivity.py can vary the weights, the factor groups, the
 synthetic-record weight, the downstream learner (Elastic Net or XGBoost) and the share of the
 training data used; the defaults are the main analysis.
@@ -51,14 +54,16 @@ import xgboost as xgb
 from joblib import Parallel, delayed
 from scipy import stats
 from sklearn.compose import ColumnTransformer
-from sklearn.linear_model import ElasticNet, ElasticNetCV
+from sklearn.linear_model import ElasticNet, enet_path
 from sklearn.model_selection import GridSearchCV, KFold, RepeatedKFold
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 SEED, N_SPLITS, N_REPEATS, N_INNER = 20261106, 5, 5, 3
 N_SEEDS_OUTER, N_SEEDS_INNER = 10, 3
 RATIOS = [0.0, 0.1, 0.2, 0.3]
 KS = [5, 10, 20, 40]
+L1_RATIOS = [0.1, 0.5, 0.9, 1.0]
 N_BOOT = 1000
 BLOOM = ["Re", "Un", "Ap", "An", "Ev"]
 OUTCOMES = {"Total": "PosP_Total", **{b: f"PosP_{b}" for b in BLOOM}}
@@ -99,17 +104,56 @@ def feature_groups(ct, groups):
     return np.array([[v in groups[g] for v in var] for g in groups])  # groups x features
 
 
-def fit_cv(Z, y, seed, kind):
-    """Downstream learner tuned by inner CV; returns (model, hyperparameters)."""
-    if kind == "en":
-        m = ElasticNetCV(l1_ratio=[0.1, 0.5, 0.9, 1.0], cv=KFold(N_INNER, shuffle=True, random_state=seed),
-                         max_iter=50000, random_state=seed).fit(Z, y)
-        return m, {"alpha": m.alpha_, "l1_ratio": m.l1_ratio_}
-    gs = GridSearchCV(xgb.XGBRegressor(**XGB_FIXED, random_state=seed),
-                      {"max_depth": [2, 3, 4], "n_estimators": [200, 500]},
-                      cv=KFold(N_INNER, shuffle=True, random_state=seed), scoring="neg_mean_squared_error",
-                      n_jobs=1).fit(Z, y)
-    return gs.best_estimator_, gs.best_params_
+def multipliers(ct, groups, w):
+    """Column multipliers w_g / p_g for the columns of a fitted transformer (1 when w is None)."""
+    if w is None:
+        return 1.0
+    gsize = np.array([len(v) for v in groups.values()], float)
+    return feature_groups(ct, groups).T.astype(float) @ (w / gsize)
+
+
+def alpha_grid(Z, y, l1, n=100, eps=1e-3):
+    """The alpha path of ElasticNetCV (n values from alpha_max down to eps x alpha_max)."""
+    amax = np.abs((Z - Z.mean(0)).T @ (y - y.mean())).max() / (len(y) * l1)
+    return np.geomspace(max(amax, 1e-12), max(amax, 1e-12) * eps, n)
+
+
+def fit_cv(X, y, cols, seed, kind, groups=None, w=None):
+    """Downstream learner on the columns cols of the data frame X, tuned by inner 3-fold CV in which the
+    encoding (scaling, one-hot) and the column multipliers of M5 are refitted on each inner training part
+    (27 Nov 2026: before, they were fitted once on the whole outer training fold). Elastic net: l1_ratio
+    from L1_RATIOS and the alpha path of ElasticNetCV (computed on the whole outer training fold, as
+    ElasticNetCV does), lowest mean inner MSE; XGBoost: grid over max_depth and n_estimators.
+    Returns (model fitted on all of X, hyperparameters, transformer fitted on all of X, multipliers)."""
+    inner = list(KFold(N_INNER, shuffle=True, random_state=seed).split(X))
+    if kind != "en":
+        pipe = Pipeline([("ct", transformer(cols)), ("xgb", xgb.XGBRegressor(**XGB_FIXED, random_state=seed))])
+        gs = GridSearchCV(pipe, {"xgb__max_depth": [2, 3, 4], "xgb__n_estimators": [200, 500]}, cv=inner,
+                          scoring="neg_mean_squared_error", n_jobs=1).fit(X[cols], y)
+        best = gs.best_estimator_
+        return best.named_steps["xgb"], {k.split("__")[1]: v for k, v in gs.best_params_.items()}, \
+            best.named_steps["ct"], 1.0
+    ct = transformer(cols).fit(X[cols])
+    c = multipliers(ct, groups, w)
+    Z = ct.transform(X[cols]) * c
+    parts = []
+    for itr, iva in inner:
+        cti = transformer(cols).fit(X.iloc[itr][cols])
+        ci = multipliers(cti, groups, w)
+        Zi, Zv = cti.transform(X.iloc[itr][cols]) * ci, cti.transform(X.iloc[iva][cols]) * ci
+        parts.append((Zi - Zi.mean(0), y[itr] - y[itr].mean(), Zv - Zi.mean(0), y[iva] - y[itr].mean()))
+    best = (np.inf, None, None)
+    for l1 in L1_RATIOS:
+        alphas = alpha_grid(Z, y, l1)
+        mse = np.zeros(len(alphas))
+        for Zi, yi, Zv, yv in parts:
+            _, coefs, _ = enet_path(Zi, yi, l1_ratio=l1, alphas=alphas, max_iter=50000)
+            mse += ((yv[:, None] - Zv @ coefs) ** 2).mean(0) / len(parts)
+        i = int(np.argmin(mse))
+        if mse[i] < best[0]:
+            best = (mse[i], alphas[i], l1)
+    params = {"alpha": best[1], "l1_ratio": best[2]}
+    return ElasticNet(**params, max_iter=50000).fit(Z, y), params, ct, c
 
 
 def fit_fixed(Z, y, sw, params, kind, seed):
@@ -141,20 +185,34 @@ def knn_predict(Dq, y, w, k):
     return (h * y[idx]).sum(1) / h.sum(1)
 
 
-def choose_k(Dtt, y, w, seed):
-    """Dtt: training x training group distances. Inner 3-fold CV over KS."""
-    inner = list(KFold(N_INNER, shuffle=True, random_state=seed).split(y))
+def ranges_of(X, factors):
+    return {v: max(X[v].max() - X[v].min(), 1e-9) for v in factors if v in NUMERIC}
+
+
+def inner_dists(X, groups, seed):
+    """Inner 3-fold splits of X with validation x training group distances, each computed with the
+    variable ranges of its own inner training part (27 Nov 2026: before, the ranges of the whole outer
+    training fold were used)."""
+    factors = [v for vs in groups.values() for v in vs]
+    out = []
+    for tr, va in KFold(N_INNER, shuffle=True, random_state=seed).split(X):
+        Xi = X.iloc[tr]
+        out.append((tr, va, group_dist(X.iloc[va], Xi, ranges_of(Xi, factors), groups)))
+    return out
+
+
+def choose_k(inner, y, w):
+    """k from KS with the lowest inner-CV RMSE; inner from inner_dists."""
     err = {k: [] for k in KS}
-    for tr, va in inner:
+    for tr, va, Dq in inner:
         for k in KS:
-            p = knn_predict(Dtt[np.ix_(va, tr)], y[tr], w, min(k, len(tr)))
+            p = knn_predict(Dq, y[tr], w, min(k, len(tr)))
             err[k].append(np.sqrt(np.mean((y[va] - p) ** 2)))
     return min(KS, key=lambda k: (np.mean(err[k]), k))
 
 
-def learn_weights(Dtt, y, seed, cands):
+def learn_weights(inner, y, cands):
     """M2-L: the (weights, k) pair with the lowest inner-CV RMSE over candidate weight vectors."""
-    inner = [(tr, va, Dtt[np.ix_(va, tr)]) for tr, va in KFold(N_INNER, shuffle=True, random_state=seed).split(y)]
     best = (np.inf, None, None)
     for w in cands:
         for k in KS:
@@ -224,19 +282,14 @@ def run_fold(f, tr, te, X, Y, weights, cfg):
     if cfg["frac"] < 1:
         tr = np.sort(np.random.default_rng([SEED, f, 7]).choice(tr, int(round(cfg["frac"] * len(tr))), replace=False))
     Xtr, Xte = X.iloc[tr][factors].reset_index(drop=True), X.iloc[te][factors].reset_index(drop=True)
-    ranges = {v: max(Xtr[v].max() - Xtr[v].min(), 1e-9) for v in factors if v in NUMERIC}
-    Dtt = group_dist(Xtr, Xtr, ranges, groups)
+    ranges = ranges_of(Xtr, factors)
+    Dtt = group_dist(Xtr, Xtr, ranges, groups)  # synthetic records' neighbours (training data only)
     Dte = group_dist(Xte, Xtr, ranges, groups)
+    inner_knn = inner_dists(Xtr, groups, SEED + f)  # choice of k and of M2-L weights
     ct = transformer(factors).fit(Xtr)
     member = feature_groups(ct, groups)
     Ztr, Zte = ct.transform(Xtr), ct.transform(Xte)
-    ct1 = transformer(GROUPS["G1"]).fit(Xtr[GROUPS["G1"]])
     eq = np.full(len(groups), 1 / len(groups))
-    gsize = np.array([len(v) for v in groups.values()], float)
-
-    def colscale(w):  # per-column weight w_g / p_g, as each variable is weighted in the M2 distance
-        return member.T.astype(float) @ (w / gsize)
-
     w_g1 = np.array([g == "G1" for g in groups], float)
     cands = np.vstack([eq, np.random.default_rng([SEED, f, 3000]).dirichlet(np.ones(len(groups)), N_CAND)])
     wlog = []
@@ -251,7 +304,7 @@ def run_fold(f, tr, te, X, Y, weights, cfg):
     inner_data = []
     for i, (itr, iva) in enumerate(inner):
         Xi = Xtr.iloc[itr].reset_index(drop=True)
-        rng_i = {v: max(Xi[v].max() - Xi[v].min(), 1e-9) for v in factors if v in NUMERIC}
+        rng_i = ranges_of(Xi, factors)
         Dii = group_dist(Xi, Xi, rng_i, groups)
         cti = transformer(factors).fit(Xi)
         n_i = int(round(max(RATIOS) * len(itr)))
@@ -259,42 +312,41 @@ def run_fold(f, tr, te, X, Y, weights, cfg):
         for s in range(N_SEEDS_INNER):
             xs, _ = make_synthetic(Xi, Dii, n_i, np.random.default_rng([SEED, f, 100 + 10 * i + s]))
             syn_i.append((xs, group_dist(xs, Xi, rng_i, groups)))
-        inner_data.append((itr, iva, Xi, Dii, cti, syn_i))
+        inner_data.append((itr, iva, Xi, inner_dists(Xi, groups, SEED + f), cti, syn_i))
 
     res, preds, choice = [], {}, []
     for o, y in Y.items():
         ytr, yte = y[tr], y[te]
         wT = weights[o]
         P = {"B0": np.full(len(te), ytr.mean())}
-        b1, _ = fit_cv(ct1.transform(Xtr[GROUPS["G1"]]), ytr, SEED + f, "en")
+        b1, _, ct1, _ = fit_cv(Xtr, ytr, GROUPS["G1"], SEED + f, "en")
         P["B1"] = b1.predict(ct1.transform(Xte[GROUPS["G1"]]))
-        m1, params = fit_cv(Ztr, ytr, SEED + f, kind)
+        m1, params, _, _ = fit_cv(Xtr, ytr, factors, SEED + f, kind)  # its transformer equals ct
         P["M1"] = m1.predict(Zte)
         ks = {}
         for tag, w in (("U", eq), ("T", wT)):
-            ks[tag] = choose_k(Dtt, ytr, w, SEED + f)
+            ks[tag] = choose_k(inner_knn, ytr, w)
             P[f"M2-{tag}"] = knn_predict(Dte, ytr, w, ks[tag])
             if kind == "en":
                 P[f"M4-{tag}"] = m4_predict(m1.coef_, Ztr, Zte, ytr, member, w)
-                c = colscale(w)
-                m5, _ = fit_cv(Ztr * c, ytr, SEED + f, "en")
-                P[f"M5-{tag}"] = m5.predict(Zte * c)
-        P["M2-G1"] = knn_predict(Dte, ytr, w_g1, choose_k(Dtt, ytr, w_g1, SEED + f))
-        w_l, k_l = learn_weights(Dtt, ytr, SEED + f, cands)
+                m5, _, ct5, c5 = fit_cv(Xtr, ytr, factors, SEED + f, "en", groups, w)
+                P[f"M5-{tag}"] = m5.predict(ct5.transform(Xte) * c5)
+        P["M2-G1"] = knn_predict(Dte, ytr, w_g1, choose_k(inner_knn, ytr, w_g1))
+        w_l, k_l = learn_weights(inner_knn, ytr, cands)
         P["M2-L"] = knn_predict(Dte, ytr, w_l, k_l)
         wlog.append([o, f, "M2-L", k_l, *w_l])
         if kind == "en":
             w_s = group_shares(m1.coef_, Ztr, member)
-            k_s = choose_k(Dtt, ytr, w_s, SEED + f)
+            k_s = choose_k(inner_knn, ytr, w_s)
             P["M2-S"] = knn_predict(Dte, ytr, w_s, k_s)
             wlog.append([o, f, "M2-S", k_s, *w_s])
 
         inner_err = {(tag, r): [] for tag in ("U", "T") for r in RATIOS}
-        for itr, iva, Xi, Dii, cti, syn_i in inner_data:
+        for itr, iva, Xi, inner_i, cti, syn_i in inner_data:
             yi, yv = ytr[itr], ytr[iva]
-            _, pi = fit_cv(cti.transform(Xi), yi, SEED + f, kind)
+            _, pi, _, _ = fit_cv(Xi, yi, factors, SEED + f, kind)
             for tag, w in (("U", eq), ("T", wT)):
-                k_i = choose_k(Dii, yi, w, SEED + f)
+                k_i = choose_k(inner_i, yi, w)
                 for r in RATIOS:
                     n_r = int(round(r * len(itr)))
                     errs = []
