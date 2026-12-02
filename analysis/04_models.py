@@ -27,6 +27,8 @@ Comparators for M2-T (added 11 Nov 2026, not in the original plan), all with k c
   M2-G1  all weight on prior achievement (w_G1 = 1)
   M2-S   weights = the groups' shares of mean |c_g| of M1 in the training fold (data-derived
          importance in the same form as the teachers' weights; linear downstream learner only)
+         (since 2 Dec 2026, k is chosen with shares that each inner fold estimates from an M1 refitted
+         on its own training part)
   M2-L   weights learned from the outcome: N_CAND draws from Dirichlet(1, ..., 1) plus equal weights,
          the (weights, k) pair with the lowest inner-CV RMSE chosen
 Contrast tables also give a 95% interval from the corrected resampled t statistic (CI_t_lo, CI_t_hi),
@@ -202,9 +204,11 @@ def inner_dists(X, groups, seed):
 
 
 def choose_k(inner, y, w):
-    """k from KS with the lowest inner-CV RMSE; inner from inner_dists."""
+    """k from KS with the lowest inner-CV RMSE; inner from inner_dists. w is one weight vector, or a list
+    with one vector per inner fold (M2-S, whose weights are estimated on each inner training part)."""
+    ws = w if isinstance(w, list) else [w] * len(inner)
     err = {k: [] for k in KS}
-    for tr, va, Dq in inner:
+    for (tr, va, Dq), w in zip(inner, ws):
         for k in KS:
             p = knn_predict(Dq, y[tr], w, min(k, len(tr)))
             err[k].append(np.sqrt(np.mean((y[va] - p) ** 2)))
@@ -313,6 +317,8 @@ def run_fold(f, tr, te, X, Y, weights, cfg):
             xs, _ = make_synthetic(Xi, Dii, n_i, np.random.default_rng([SEED, f, 100 + 10 * i + s]))
             syn_i.append((xs, group_dist(xs, Xi, rng_i, groups)))
         inner_data.append((itr, iva, Xi, inner_dists(Xi, groups, SEED + f), cti, syn_i))
+    if not all(np.array_equal(a[0], b[0]) for a, b in zip(inner_data, inner_knn)):
+        raise RuntimeError("inner folds of M3 and of the nearest-neighbour models differ")
 
     res, preds, choice = [], {}, []
     for o, y in Y.items():
@@ -335,16 +341,14 @@ def run_fold(f, tr, te, X, Y, weights, cfg):
         w_l, k_l = learn_weights(inner_knn, ytr, cands)
         P["M2-L"] = knn_predict(Dte, ytr, w_l, k_l)
         wlog.append([o, f, "M2-L", k_l, *w_l])
-        if kind == "en":
-            w_s = group_shares(m1.coef_, Ztr, member)
-            k_s = choose_k(inner_knn, ytr, w_s)
-            P["M2-S"] = knn_predict(Dte, ytr, w_s, k_s)
-            wlog.append([o, f, "M2-S", k_s, *w_s])
 
         inner_err = {(tag, r): [] for tag in ("U", "T") for r in RATIOS}
+        w_s_inner = []  # M2-S weights from M1 refitted on each inner training part (2 Dec 2026)
         for itr, iva, Xi, inner_i, cti, syn_i in inner_data:
             yi, yv = ytr[itr], ytr[iva]
-            _, pi, _, _ = fit_cv(Xi, yi, factors, SEED + f, kind)
+            m1_i, pi, _, _ = fit_cv(Xi, yi, factors, SEED + f, kind)
+            if kind == "en":
+                w_s_inner.append(group_shares(m1_i.coef_, cti.transform(Xi), feature_groups(cti, groups)))
             for tag, w in (("U", eq), ("T", wT)):
                 k_i = choose_k(inner_i, yi, w)
                 for r in RATIOS:
@@ -355,6 +359,13 @@ def run_fold(f, tr, te, X, Y, weights, cfg):
                         p = m3_fit_predict(cti, pi, Xi, yi, xs.iloc[:n_r], ys, Xtr.iloc[iva], cfg, SEED + f)
                         errs.append(np.sqrt(np.mean((yv - p) ** 2)))
                     inner_err[(tag, r)].append(np.mean(errs))
+        if kind == "en":
+            # M2-S: k chosen with weights that each inner fold estimates from its own training part, so no
+            # inner validation record informs the weights it is scored with; the final weights come from M1
+            w_s = group_shares(m1.coef_, Ztr, member)
+            k_s = choose_k(inner_knn, ytr, w_s_inner)
+            P["M2-S"] = knn_predict(Dte, ytr, w_s, k_s)
+            wlog.append([o, f, "M2-S", k_s, *w_s])
         fixed, best = {}, {}
         for tag, w in (("U", eq), ("T", wT)):
             best[tag] = min(RATIOS, key=lambda r: (np.mean(inner_err[(tag, r)]), r))

@@ -1,0 +1,14 @@
+﻿Contrast (positive = second model better),Delta RMSE total,% of first model,95% CI (students),95% CI (corrected t),p (corrected t),"Delta RMSE, five levels","Holm p, five levels"
+M2-U minus M2-T (teacher weights in similarity),1.096,15.0,"[0.756, 1.471]","[0.602, 1.589]",< .001,0.614 to 0.963,.004 to .015
+M2-G1 minus M2-T (prior achievement only versus teachers),0.860,12.2,"[0.396, 1.359]","[0.221, 1.498]",.010,0.474 to 0.826,.145 to .214
+M2-S minus M2-T (elastic-net shares versus teachers),-0.093,-1.5,"[-0.291, 0.106]","[-0.360, 0.174]",.480,-0.122 to 0.070,1.000 to 1.000
+M2-L minus M2-T (learned weights versus teachers),-0.066,-1.1,"[-0.198, 0.060]","[-0.312, 0.179]",.582,-0.108 to 0.220,.775 to 1.000
+"M1 minus M5-T (reweighted columns, teacher)",0.082,1.4,"[-0.001, 0.165]","[-0.021, 0.185]",.114,0.085 to 0.230,.117 to .360
+M5-U minus M5-T (teacher weights in reweighted EN),0.020,0.3,"[-0.045, 0.087]","[-0.070, 0.109]",.656,0.036 to 0.128,.448 to .747
+"M1 minus M3-T (synthetic records, teacher)",0.011,0.2,"[0.003, 0.023]","[-0.002, 0.025]",.088,0.001 to 0.016,.864 to 1.000
+M3-U minus M3-T,0.010,0.2,"[0.004, 0.016]","[-0.004, 0.024]",.139,0.007 to 0.017,.593 to .731
+"M3-T minus M5-T (reweighting versus augmentation, EN)",0.070,1.2,"[-0.009, 0.148]","[-0.033, 0.173]",.172,0.071 to 0.215,.171 to .387
+M4-T minus M3-T,0.423,6.6,"[0.216, 0.632]","[0.137, 0.710]",.006,0.037 to 0.365,.070 to .733
+M4-U minus M4-T,2.439,27.5,"[1.981, 2.876]","[1.906, 2.972]",< .001,1.221 to 2.372,< .001 to < .001
+B1 minus M1 (non-academic groups),1.080,15.2,"[0.781, 1.392]","[0.685, 1.475]",< .001,0.507 to 0.877,.003 to .013
+B0 minus M1,4.156,40.8,"[3.521, 4.757]","[3.543, 4.769]",< .001,2.181 to 3.710,< .001 to < .001

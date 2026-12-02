@@ -1,7 +1,7 @@
 ﻿Contrast (positive = second model better),Delta RMSE total,% of first model,95% CI (students),95% CI (corrected t),p (corrected t),"Delta RMSE, five levels","Holm p, five levels"
 M2-U minus M2-T (teacher weights in similarity),1.096,15.0,"[0.756, 1.471]","[0.602, 1.589]",< .001,0.614 to 0.963,.004 to .015
 M2-G1 minus M2-T (prior achievement only versus teachers),0.860,12.2,"[0.396, 1.359]","[0.221, 1.498]",.010,0.474 to 0.826,.145 to .214
-M2-S minus M2-T (elastic-net shares versus teachers),-0.093,-1.5,"[-0.291, 0.106]","[-0.360, 0.174]",.480,-0.122 to 0.070,1.000 to 1.000
+M2-S minus M2-T (elastic-net shares versus teachers),-0.116,-1.9,"[-0.314, 0.076]","[-0.382, 0.149]",.374,-0.105 to 0.063,1.000 to 1.000
 M2-L minus M2-T (learned weights versus teachers),-0.066,-1.1,"[-0.198, 0.060]","[-0.312, 0.179]",.582,-0.108 to 0.220,.775 to 1.000
 "M1 minus M5-T (reweighted columns, teacher)",0.082,1.4,"[-0.001, 0.165]","[-0.021, 0.185]",.114,0.085 to 0.230,.117 to .360
 M5-U minus M5-T (teacher weights in reweighted EN),0.020,0.3,"[-0.045, 0.087]","[-0.070, 0.109]",.656,0.036 to 0.128,.448 to .747

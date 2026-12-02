@@ -10,7 +10,7 @@ base,Total,0,M4-T,6.229962497285581
 base,Total,0,M5-T,5.814689936311931
 base,Total,0,M2-G1,7.315763971203779
 base,Total,0,M2-L,5.962550105964509
-base,Total,0,M2-S,5.991868817617391
+base,Total,0,M2-S,5.7882617421144555
 base,Total,0,M3-U,5.899021816649616
 base,Total,0,M3-T,5.878422749712711
 base,Total,1,B0,9.457615413885382
@@ -94,7 +94,7 @@ base,Total,6,M4-T,7.214607339217573
 base,Total,6,M5-T,6.572555307522609
 base,Total,6,M2-G1,7.792660690202327
 base,Total,6,M2-L,5.947218080803494
-base,Total,6,M2-S,6.205584648376495
+base,Total,6,M2-S,6.107836462638178
 base,Total,6,M3-U,6.7090597669628185
 base,Total,6,M3-T,6.7038605810175085
 base,Total,7,B0,10.659610922933611
@@ -122,7 +122,7 @@ base,Total,8,M4-T,6.612130263749092
 base,Total,8,M5-T,6.252025804022452
 base,Total,8,M2-G1,8.473115437823921
 base,Total,8,M2-L,6.8586004898978885
-base,Total,8,M2-S,6.427031669373528
+base,Total,8,M2-S,6.386131755892836
 base,Total,8,M3-U,6.210061168351957
 base,Total,8,M3-T,6.217592020205644
 base,Total,9,B0,10.202394615152436
@@ -150,7 +150,7 @@ base,Total,10,M4-T,6.545077636791766
 base,Total,10,M5-T,6.366545583455706
 base,Total,10,M2-G1,7.996753597854986
 base,Total,10,M2-L,6.309726719771395
-base,Total,10,M2-S,6.26862900327296
+base,Total,10,M2-S,6.162742829722617
 base,Total,10,M3-U,6.3764250092149855
 base,Total,10,M3-T,6.3764250092149855
 base,Total,11,B0,11.545339513473774
@@ -248,7 +248,7 @@ base,Total,17,M4-T,6.5050920874799685
 base,Total,17,M5-T,5.777605440610685
 base,Total,17,M2-G1,6.8957961755811095
 base,Total,17,M2-L,5.605530688876958
-base,Total,17,M2-S,5.674735715948934
+base,Total,17,M2-S,5.7052971295417505
 base,Total,17,M3-U,5.894750574968826
 base,Total,17,M3-T,5.881639738012566
 base,Total,18,B0,10.738795397351929
@@ -276,7 +276,7 @@ base,Total,19,M4-T,6.340795516603284
 base,Total,19,M5-T,6.153293923545083
 base,Total,19,M2-G1,6.733242842387549
 base,Total,19,M2-L,6.220497844864541
-base,Total,19,M2-S,6.440243885297129
+base,Total,19,M2-S,6.430349674930047
 base,Total,19,M3-U,6.149659728115524
 base,Total,19,M3-T,6.158505613137452
 base,Total,20,B0,11.213565511234888
@@ -304,7 +304,7 @@ base,Total,21,M4-T,5.811834502308161
 base,Total,21,M5-T,5.508771597117218
 base,Total,21,M2-G1,6.593656373665838
 base,Total,21,M2-L,5.948920386950294
-base,Total,21,M2-S,5.974171040023234
+base,Total,21,M2-S,6.070164655173208
 base,Total,21,M3-U,5.479331936816602
 base,Total,21,M3-T,5.464919570977355
 base,Total,22,B0,9.985928950543082
@@ -318,7 +318,7 @@ base,Total,22,M4-T,6.100650484308631
 base,Total,22,M5-T,5.377545713945787
 base,Total,22,M2-G1,6.145655464536669
 base,Total,22,M2-L,5.437225514763528
-base,Total,22,M2-S,5.446107191213036
+base,Total,22,M2-S,5.407929050372035
 base,Total,22,M3-U,5.340037547505604
 base,Total,22,M3-T,5.340037547505604
 base,Total,23,B0,10.053007470798615
@@ -332,7 +332,7 @@ base,Total,23,M4-T,6.256531113160505
 base,Total,23,M5-T,6.07562861552756
 base,Total,23,M2-G1,7.779549307077017
 base,Total,23,M2-L,6.668318513326621
-base,Total,23,M2-S,6.418415172685522
+base,Total,23,M2-S,6.1964036725752845
 base,Total,23,M3-U,6.3247474577718545
 base,Total,23,M3-T,6.3247474577718545
 base,Total,24,B0,9.600615650307669
@@ -360,7 +360,7 @@ weights_wider (n=75),Total,0,M4-T,6.424290153716514
 weights_wider (n=75),Total,0,M5-T,5.801883769053976
 weights_wider (n=75),Total,0,M2-G1,7.315763971203779
 weights_wider (n=75),Total,0,M2-L,5.962550105964509
-weights_wider (n=75),Total,0,M2-S,5.991868817617391
+weights_wider (n=75),Total,0,M2-S,5.7882617421144555
 weights_wider (n=75),Total,0,M3-U,5.899021816649616
 weights_wider (n=75),Total,0,M3-T,5.887354403882869
 weights_wider (n=75),Re,0,B0,12.999758955835706
@@ -388,7 +388,7 @@ weights_wider (n=75),Un,0,M4-T,10.105444154218139
 weights_wider (n=75),Un,0,M5-T,8.528285819351016
 weights_wider (n=75),Un,0,M2-G1,9.858297669026003
 weights_wider (n=75),Un,0,M2-L,9.139257146063237
-weights_wider (n=75),Un,0,M2-S,9.075246254154875
+weights_wider (n=75),Un,0,M2-S,9.00439923137706
 weights_wider (n=75),Un,0,M3-U,8.982400246593055
 weights_wider (n=75),Un,0,M3-T,8.950735034465048
 weights_wider (n=75),Ap,0,B0,13.57327100082234
@@ -416,7 +416,7 @@ weights_wider (n=75),An,0,M4-T,8.997432194706654
 weights_wider (n=75),An,0,M5-T,8.51285929490362
 weights_wider (n=75),An,0,M2-G1,9.518389474863207
 weights_wider (n=75),An,0,M2-L,8.638538556146543
-weights_wider (n=75),An,0,M2-S,8.907999443493129
+weights_wider (n=75),An,0,M2-S,8.811621900428777
 weights_wider (n=75),An,0,M3-U,8.751568989861028
 weights_wider (n=75),An,0,M3-T,8.744566279077677
 weights_wider (n=75),Ev,0,B0,10.04524287553258
@@ -430,7 +430,7 @@ weights_wider (n=75),Ev,0,M4-T,8.212708709650988
 weights_wider (n=75),Ev,0,M5-T,7.74116638443519
 weights_wider (n=75),Ev,0,M2-G1,8.541293209952658
 weights_wider (n=75),Ev,0,M2-L,7.818535597871236
-weights_wider (n=75),Ev,0,M2-S,7.773203118554307
+weights_wider (n=75),Ev,0,M2-S,7.681482043184995
 weights_wider (n=75),Ev,0,M3-U,7.908706451957629
 weights_wider (n=75),Ev,0,M3-T,7.905441263490069
 weights_wider (n=75),Total,1,B0,9.457615413885382
@@ -458,7 +458,7 @@ weights_wider (n=75),Re,1,M4-T,8.834368082292421
 weights_wider (n=75),Re,1,M5-T,8.063330022024934
 weights_wider (n=75),Re,1,M2-G1,9.832448461773483
 weights_wider (n=75),Re,1,M2-L,8.761644456850721
-weights_wider (n=75),Re,1,M2-S,8.66042378213114
+weights_wider (n=75),Re,1,M2-S,9.067199344080374
 weights_wider (n=75),Re,1,M3-U,8.441342822898523
 weights_wider (n=75),Re,1,M3-T,8.423171357909485
 weights_wider (n=75),Un,1,B0,12.516080462045663
@@ -542,7 +542,7 @@ weights_wider (n=75),Re,2,M4-T,8.79934106112728
 weights_wider (n=75),Re,2,M5-T,8.268334366768727
 weights_wider (n=75),Re,2,M2-G1,8.60974275818934
 weights_wider (n=75),Re,2,M2-L,8.652968148191958
-weights_wider (n=75),Re,2,M2-S,8.561932195994341
+weights_wider (n=75),Re,2,M2-S,8.307311477607334
 weights_wider (n=75),Re,2,M3-U,8.230841397399825
 weights_wider (n=75),Re,2,M3-T,8.2218001104927
 weights_wider (n=75),Un,2,B0,11.41527505146133
@@ -556,7 +556,7 @@ weights_wider (n=75),Un,2,M4-T,8.010789524954987
 weights_wider (n=75),Un,2,M5-T,7.667465204451257
 weights_wider (n=75),Un,2,M2-G1,8.383587123741064
 weights_wider (n=75),Un,2,M2-L,8.44984126331526
-weights_wider (n=75),Un,2,M2-S,8.426456596173152
+weights_wider (n=75),Un,2,M2-S,8.152194700952316
 weights_wider (n=75),Un,2,M3-U,7.580732936705438
 weights_wider (n=75),Un,2,M3-T,7.581799824927481
 weights_wider (n=75),Ap,2,B0,12.254128998187303
@@ -682,7 +682,7 @@ weights_wider (n=75),Ev,3,M4-T,7.882406717969394
 weights_wider (n=75),Ev,3,M5-T,7.687666096639906
 weights_wider (n=75),Ev,3,M2-G1,7.747176881345971
 weights_wider (n=75),Ev,3,M2-L,7.629385224180366
-weights_wider (n=75),Ev,3,M2-S,7.569695155593992
+weights_wider (n=75),Ev,3,M2-S,7.5213407676266
 weights_wider (n=75),Ev,3,M3-U,7.656427524596445
 weights_wider (n=75),Ev,3,M3-T,7.663085971071675
 weights_wider (n=75),Total,4,B0,11.2517052310136
@@ -710,7 +710,7 @@ weights_wider (n=75),Re,4,M4-T,10.133455740700441
 weights_wider (n=75),Re,4,M5-T,9.413634883775623
 weights_wider (n=75),Re,4,M2-G1,10.084566999681055
 weights_wider (n=75),Re,4,M2-L,9.146651378408166
-weights_wider (n=75),Re,4,M2-S,9.489927150944718
+weights_wider (n=75),Re,4,M2-S,8.930090937651347
 weights_wider (n=75),Re,4,M3-U,9.667266845068568
 weights_wider (n=75),Re,4,M3-T,9.650739347040346
 weights_wider (n=75),Un,4,B0,13.675439167932835
@@ -766,7 +766,7 @@ weights_wider (n=75),Ev,4,M4-T,8.270408620005453
 weights_wider (n=75),Ev,4,M5-T,7.91899688146069
 weights_wider (n=75),Ev,4,M2-G1,9.089867653076906
 weights_wider (n=75),Ev,4,M2-L,8.359783020230475
-weights_wider (n=75),Ev,4,M2-S,8.001303607919905
+weights_wider (n=75),Ev,4,M2-S,8.109362794787858
 weights_wider (n=75),Ev,4,M3-U,8.072922915080861
 weights_wider (n=75),Ev,4,M3-T,8.070181300014758
 weights_wider (n=75),Total,5,B0,9.66456395905203
@@ -794,7 +794,7 @@ weights_wider (n=75),Re,5,M4-T,8.699169485948
 weights_wider (n=75),Re,5,M5-T,8.395640596347056
 weights_wider (n=75),Re,5,M2-G1,9.874128722113829
 weights_wider (n=75),Re,5,M2-L,8.945369453523304
-weights_wider (n=75),Re,5,M2-S,8.7755474508498
+weights_wider (n=75),Re,5,M2-S,9.026665261419135
 weights_wider (n=75),Re,5,M3-U,8.151439665440849
 weights_wider (n=75),Re,5,M3-T,8.144578400643514
 weights_wider (n=75),Un,5,B0,11.870574159619165
@@ -808,7 +808,7 @@ weights_wider (n=75),Un,5,M4-T,8.59055878480573
 weights_wider (n=75),Un,5,M5-T,7.985370144138053
 weights_wider (n=75),Un,5,M2-G1,9.295316379952055
 weights_wider (n=75),Un,5,M2-L,8.989200882876046
-weights_wider (n=75),Un,5,M2-S,8.826617820217217
+weights_wider (n=75),Un,5,M2-S,9.03954878603663
 weights_wider (n=75),Un,5,M3-U,8.24985754943425
 weights_wider (n=75),Un,5,M3-T,8.241850834147714
 weights_wider (n=75),Ap,5,B0,13.122782358207996
@@ -864,7 +864,7 @@ weights_wider (n=75),Total,6,M4-T,7.641460055487452
 weights_wider (n=75),Total,6,M5-T,6.603184504198836
 weights_wider (n=75),Total,6,M2-G1,7.792660690202327
 weights_wider (n=75),Total,6,M2-L,5.947218080803494
-weights_wider (n=75),Total,6,M2-S,6.205584648376495
+weights_wider (n=75),Total,6,M2-S,6.107836462638178
 weights_wider (n=75),Total,6,M3-U,6.7090597669628185
 weights_wider (n=75),Total,6,M3-T,6.698339262966113
 weights_wider (n=75),Re,6,B0,14.358425117633391
@@ -878,7 +878,7 @@ weights_wider (n=75),Re,6,M4-T,10.66162740545216
 weights_wider (n=75),Re,6,M5-T,9.591157611180616
 weights_wider (n=75),Re,6,M2-G1,10.751242853479578
 weights_wider (n=75),Re,6,M2-L,8.933174396594167
-weights_wider (n=75),Re,6,M2-S,9.107112882347193
+weights_wider (n=75),Re,6,M2-S,9.182513812857646
 weights_wider (n=75),Re,6,M3-U,10.097680266140788
 weights_wider (n=75),Re,6,M3-T,10.077931957931463
 weights_wider (n=75),Un,6,B0,12.82683507229038
@@ -892,7 +892,7 @@ weights_wider (n=75),Un,6,M4-T,11.363033687098056
 weights_wider (n=75),Un,6,M5-T,10.254740914081138
 weights_wider (n=75),Un,6,M2-G1,11.307281227713334
 weights_wider (n=75),Un,6,M2-L,9.87729243920499
-weights_wider (n=75),Un,6,M2-S,9.874465377529683
+weights_wider (n=75),Un,6,M2-S,10.187709749140959
 weights_wider (n=75),Un,6,M3-U,10.595889857917795
 weights_wider (n=75),Un,6,M3-T,10.575407434270193
 weights_wider (n=75),Ap,6,B0,13.26109588310513
@@ -962,7 +962,7 @@ weights_wider (n=75),Re,7,M4-T,8.8171506666473
 weights_wider (n=75),Re,7,M5-T,7.990004078860866
 weights_wider (n=75),Re,7,M2-G1,8.345284654093595
 weights_wider (n=75),Re,7,M2-L,8.342166336593834
-weights_wider (n=75),Re,7,M2-S,7.988145738661692
+weights_wider (n=75),Re,7,M2-S,8.115002025589128
 weights_wider (n=75),Re,7,M3-U,8.294408694034027
 weights_wider (n=75),Re,7,M3-T,8.266425153999348
 weights_wider (n=75),Un,7,B0,13.233022123878944
@@ -976,7 +976,7 @@ weights_wider (n=75),Un,7,M4-T,9.376786068176617
 weights_wider (n=75),Un,7,M5-T,9.09051733335615
 weights_wider (n=75),Un,7,M2-G1,10.672685130421671
 weights_wider (n=75),Un,7,M2-L,9.72693607496309
-weights_wider (n=75),Un,7,M2-S,9.808685030688276
+weights_wider (n=75),Un,7,M2-S,9.67421994688938
 weights_wider (n=75),Un,7,M3-U,9.268294896315824
 weights_wider (n=75),Un,7,M3-T,9.240710723915688
 weights_wider (n=75),Ap,7,B0,12.877153205792593
@@ -990,7 +990,7 @@ weights_wider (n=75),Ap,7,M4-T,9.114722075844792
 weights_wider (n=75),Ap,7,M5-T,8.979727588642293
 weights_wider (n=75),Ap,7,M2-G1,9.508534789092487
 weights_wider (n=75),Ap,7,M2-L,9.204527854145473
-weights_wider (n=75),Ap,7,M2-S,9.255847341869146
+weights_wider (n=75),Ap,7,M2-S,9.281813589011866
 weights_wider (n=75),Ap,7,M3-U,9.084488920249822
 weights_wider (n=75),Ap,7,M3-T,9.090596113059927
 weights_wider (n=75),An,7,B0,12.312692663157467
@@ -1004,7 +1004,7 @@ weights_wider (n=75),An,7,M4-T,8.46463188456466
 weights_wider (n=75),An,7,M5-T,8.142566862052648
 weights_wider (n=75),An,7,M2-G1,9.232589040001429
 weights_wider (n=75),An,7,M2-L,8.653226566365328
-weights_wider (n=75),An,7,M2-S,8.593154087893602
+weights_wider (n=75),An,7,M2-S,8.10365639842903
 weights_wider (n=75),An,7,M3-U,8.171987477745295
 weights_wider (n=75),An,7,M3-T,8.163165022000124
 weights_wider (n=75),Ev,7,B0,9.500248324915777
@@ -1032,7 +1032,7 @@ weights_wider (n=75),Total,8,M4-T,6.617285707412257
 weights_wider (n=75),Total,8,M5-T,6.186523381787819
 weights_wider (n=75),Total,8,M2-G1,8.473115437823921
 weights_wider (n=75),Total,8,M2-L,6.8586004898978885
-weights_wider (n=75),Total,8,M2-S,6.427031669373528
+weights_wider (n=75),Total,8,M2-S,6.386131755892836
 weights_wider (n=75),Total,8,M3-U,6.210061168351957
 weights_wider (n=75),Total,8,M3-T,6.210061168351957
 weights_wider (n=75),Re,8,B0,12.718673852621082
@@ -1060,7 +1060,7 @@ weights_wider (n=75),Un,8,M4-T,9.301187911934704
 weights_wider (n=75),Un,8,M5-T,9.400986881067015
 weights_wider (n=75),Un,8,M2-G1,11.290789228347096
 weights_wider (n=75),Un,8,M2-L,9.816649632653343
-weights_wider (n=75),Un,8,M2-S,9.900511464131311
+weights_wider (n=75),Un,8,M2-S,9.841779590700446
 weights_wider (n=75),Un,8,M3-U,9.503337449112497
 weights_wider (n=75),Un,8,M3-T,9.51562331555829
 weights_wider (n=75),Ap,8,B0,12.958423398867351
@@ -1158,7 +1158,7 @@ weights_wider (n=75),Ap,9,M4-T,9.770677239337811
 weights_wider (n=75),Ap,9,M5-T,8.731920402356401
 weights_wider (n=75),Ap,9,M2-G1,9.052862262830056
 weights_wider (n=75),Ap,9,M2-L,10.252420861343621
-weights_wider (n=75),Ap,9,M2-S,9.189908187982002
+weights_wider (n=75),Ap,9,M2-S,9.506165553796542
 weights_wider (n=75),Ap,9,M3-U,8.876587374018312
 weights_wider (n=75),Ap,9,M3-T,8.848459449701565
 weights_wider (n=75),An,9,B0,11.7257271859998
@@ -1172,7 +1172,7 @@ weights_wider (n=75),An,9,M4-T,9.311211322852518
 weights_wider (n=75),An,9,M5-T,8.975044852519863
 weights_wider (n=75),An,9,M2-G1,8.729912371777862
 weights_wider (n=75),An,9,M2-L,9.197374389830074
-weights_wider (n=75),An,9,M2-S,9.277223206906575
+weights_wider (n=75),An,9,M2-S,9.650062992576919
 weights_wider (n=75),An,9,M3-U,9.14541247929051
 weights_wider (n=75),An,9,M3-T,9.108750607638552
 weights_wider (n=75),Ev,9,B0,10.34077265198568
@@ -1200,7 +1200,7 @@ weights_wider (n=75),Total,10,M4-T,6.73051311993436
 weights_wider (n=75),Total,10,M5-T,6.281662884963396
 weights_wider (n=75),Total,10,M2-G1,7.996753597854986
 weights_wider (n=75),Total,10,M2-L,6.309726719771395
-weights_wider (n=75),Total,10,M2-S,6.26862900327296
+weights_wider (n=75),Total,10,M2-S,6.162742829722617
 weights_wider (n=75),Total,10,M3-U,6.3764250092149855
 weights_wider (n=75),Total,10,M3-T,6.3764250092149855
 weights_wider (n=75),Re,10,B0,11.810973894189745
@@ -1242,7 +1242,7 @@ weights_wider (n=75),Ap,10,M4-T,10.304289554677501
 weights_wider (n=75),Ap,10,M5-T,9.829014643917144
 weights_wider (n=75),Ap,10,M2-G1,11.395864010020668
 weights_wider (n=75),Ap,10,M2-L,9.79938491638026
-weights_wider (n=75),Ap,10,M2-S,9.665423591258412
+weights_wider (n=75),Ap,10,M2-S,9.874074887793828
 weights_wider (n=75),Ap,10,M3-U,10.070181843683233
 weights_wider (n=75),Ap,10,M3-T,10.070181843683233
 weights_wider (n=75),An,10,B0,12.339269414942866
@@ -1312,7 +1312,7 @@ weights_wider (n=75),Un,11,M4-T,9.774751922032207
 weights_wider (n=75),Un,11,M5-T,9.35256132622384
 weights_wider (n=75),Un,11,M2-G1,10.458942009870286
 weights_wider (n=75),Un,11,M2-L,10.434180181646468
-weights_wider (n=75),Un,11,M2-S,10.380165525338091
+weights_wider (n=75),Un,11,M2-S,10.099183222417823
 weights_wider (n=75),Un,11,M3-U,9.535455795300546
 weights_wider (n=75),Un,11,M3-T,9.535455795300546
 weights_wider (n=75),Ap,11,B0,14.58917069212117
@@ -1326,7 +1326,7 @@ weights_wider (n=75),Ap,11,M4-T,10.700598377622148
 weights_wider (n=75),Ap,11,M5-T,9.830522653283705
 weights_wider (n=75),Ap,11,M2-G1,10.343126021937628
 weights_wider (n=75),Ap,11,M2-L,10.79974697283597
-weights_wider (n=75),Ap,11,M2-S,10.270262242968755
+weights_wider (n=75),Ap,11,M2-S,9.936407262231585
 weights_wider (n=75),Ap,11,M3-U,9.999302332958445
 weights_wider (n=75),Ap,11,M3-T,9.999302332958445
 weights_wider (n=75),An,11,B0,12.691662113712974
@@ -1466,7 +1466,7 @@ weights_wider (n=75),Re,13,M4-T,9.574844041097878
 weights_wider (n=75),Re,13,M5-T,9.182225771144696
 weights_wider (n=75),Re,13,M2-G1,10.047584807017374
 weights_wider (n=75),Re,13,M2-L,9.474275973547993
-weights_wider (n=75),Re,13,M2-S,9.446906375829185
+weights_wider (n=75),Re,13,M2-S,9.415178321534908
 weights_wider (n=75),Re,13,M3-U,9.188848949466308
 weights_wider (n=75),Re,13,M3-T,9.188848949466308
 weights_wider (n=75),Un,13,B0,11.92532039004728
@@ -1494,7 +1494,7 @@ weights_wider (n=75),Ap,13,M4-T,9.147515045875311
 weights_wider (n=75),Ap,13,M5-T,9.004773945158465
 weights_wider (n=75),Ap,13,M2-G1,9.028143870595676
 weights_wider (n=75),Ap,13,M2-L,8.985564410591328
-weights_wider (n=75),Ap,13,M2-S,8.81128760271796
+weights_wider (n=75),Ap,13,M2-S,8.767333887040678
 weights_wider (n=75),Ap,13,M3-U,9.212943980089815
 weights_wider (n=75),Ap,13,M3-T,9.20074403930041
 weights_wider (n=75),An,13,B0,10.427629486708483
@@ -1522,7 +1522,7 @@ weights_wider (n=75),Ev,13,M4-T,7.710198968692796
 weights_wider (n=75),Ev,13,M5-T,7.382907604817602
 weights_wider (n=75),Ev,13,M2-G1,7.742229274718226
 weights_wider (n=75),Ev,13,M2-L,7.799654005753228
-weights_wider (n=75),Ev,13,M2-S,7.876784234622828
+weights_wider (n=75),Ev,13,M2-S,7.626478035146411
 weights_wider (n=75),Ev,13,M3-U,7.522195809007367
 weights_wider (n=75),Ev,13,M3-T,7.5120461503436555
 weights_wider (n=75),Total,14,B0,9.66132096057536
@@ -1564,7 +1564,7 @@ weights_wider (n=75),Un,14,M4-T,9.46541953411329
 weights_wider (n=75),Un,14,M5-T,8.765542219645068
 weights_wider (n=75),Un,14,M2-G1,10.26680184355827
 weights_wider (n=75),Un,14,M2-L,9.14112580358406
-weights_wider (n=75),Un,14,M2-S,9.1494187159163
+weights_wider (n=75),Un,14,M2-S,9.097936219062035
 weights_wider (n=75),Un,14,M3-U,8.793369910096676
 weights_wider (n=75),Un,14,M3-T,8.78230613208714
 weights_wider (n=75),Ap,14,B0,12.134550264026894
@@ -1592,7 +1592,7 @@ weights_wider (n=75),An,14,M4-T,8.941217358594415
 weights_wider (n=75),An,14,M5-T,8.071360034518694
 weights_wider (n=75),An,14,M2-G1,8.754929187738137
 weights_wider (n=75),An,14,M2-L,8.758464973677906
-weights_wider (n=75),An,14,M2-S,8.60623485634007
+weights_wider (n=75),An,14,M2-S,8.315179537336368
 weights_wider (n=75),An,14,M3-U,8.215603283433182
 weights_wider (n=75),An,14,M3-T,8.222005848788104
 weights_wider (n=75),Ev,14,B0,9.257074785872826
@@ -1648,7 +1648,7 @@ weights_wider (n=75),Un,15,M4-T,9.541472633898032
 weights_wider (n=75),Un,15,M5-T,8.677318671671513
 weights_wider (n=75),Un,15,M2-G1,9.948204044835595
 weights_wider (n=75),Un,15,M2-L,9.265656394151435
-weights_wider (n=75),Un,15,M2-S,9.41126970420589
+weights_wider (n=75),Un,15,M2-S,9.204757884681511
 weights_wider (n=75),Un,15,M3-U,8.85208654990665
 weights_wider (n=75),Un,15,M3-T,8.829242080937092
 weights_wider (n=75),Ap,15,B0,12.753010407734477
@@ -1662,7 +1662,7 @@ weights_wider (n=75),Ap,15,M4-T,11.06815460799374
 weights_wider (n=75),Ap,15,M5-T,9.415537197463493
 weights_wider (n=75),Ap,15,M2-G1,10.325971382335057
 weights_wider (n=75),Ap,15,M2-L,10.291253528527744
-weights_wider (n=75),Ap,15,M2-S,10.389177095964683
+weights_wider (n=75),Ap,15,M2-S,9.97540117791853
 weights_wider (n=75),Ap,15,M3-U,9.826963762520704
 weights_wider (n=75),Ap,15,M3-T,9.826963762520704
 weights_wider (n=75),An,15,B0,10.854185556163808
@@ -1732,7 +1732,7 @@ weights_wider (n=75),Un,16,M4-T,9.654106269391178
 weights_wider (n=75),Un,16,M5-T,9.236451495380395
 weights_wider (n=75),Un,16,M2-G1,10.408097824247564
 weights_wider (n=75),Un,16,M2-L,9.786794480658639
-weights_wider (n=75),Un,16,M2-S,9.40074348379723
+weights_wider (n=75),Un,16,M2-S,9.374108154872493
 weights_wider (n=75),Un,16,M3-U,9.375210670724867
 weights_wider (n=75),Un,16,M3-T,9.375210670724867
 weights_wider (n=75),Ap,16,B0,13.442382528478714
@@ -1760,7 +1760,7 @@ weights_wider (n=75),An,16,M4-T,9.475751354794044
 weights_wider (n=75),An,16,M5-T,9.284793909521323
 weights_wider (n=75),An,16,M2-G1,10.428805076409605
 weights_wider (n=75),An,16,M2-L,9.193346501890574
-weights_wider (n=75),An,16,M2-S,9.2758957399957
+weights_wider (n=75),An,16,M2-S,9.163756505357686
 weights_wider (n=75),An,16,M3-U,9.287139194643421
 weights_wider (n=75),An,16,M3-T,9.287460832899477
 weights_wider (n=75),Ev,16,B0,9.620515542096307
@@ -1788,7 +1788,7 @@ weights_wider (n=75),Total,17,M4-T,6.975136984057689
 weights_wider (n=75),Total,17,M5-T,5.851968482843715
 weights_wider (n=75),Total,17,M2-G1,6.8957961755811095
 weights_wider (n=75),Total,17,M2-L,5.605530688876958
-weights_wider (n=75),Total,17,M2-S,5.674735715948934
+weights_wider (n=75),Total,17,M2-S,5.7052971295417505
 weights_wider (n=75),Total,17,M3-U,5.894750574968826
 weights_wider (n=75),Total,17,M3-T,5.887238031809735
 weights_wider (n=75),Re,17,B0,12.66724720891972
@@ -1816,7 +1816,7 @@ weights_wider (n=75),Un,17,M4-T,9.63923085707971
 weights_wider (n=75),Un,17,M5-T,9.32217178397457
 weights_wider (n=75),Un,17,M2-G1,10.738441674622804
 weights_wider (n=75),Un,17,M2-L,9.206799007478095
-weights_wider (n=75),Un,17,M2-S,9.17942154291664
+weights_wider (n=75),Un,17,M2-S,9.285014770113396
 weights_wider (n=75),Un,17,M3-U,9.445827735247454
 weights_wider (n=75),Un,17,M3-T,9.453199780241473
 weights_wider (n=75),Ap,17,B0,10.947964645360734
@@ -1844,7 +1844,7 @@ weights_wider (n=75),An,17,M4-T,8.369478265703748
 weights_wider (n=75),An,17,M5-T,7.671767120120772
 weights_wider (n=75),An,17,M2-G1,8.635200787461494
 weights_wider (n=75),An,17,M2-L,8.119139247122469
-weights_wider (n=75),An,17,M2-S,8.071005017613704
+weights_wider (n=75),An,17,M2-S,8.161967376625526
 weights_wider (n=75),An,17,M3-U,7.8248305331459465
 weights_wider (n=75),An,17,M3-T,7.809063685455847
 weights_wider (n=75),Ev,17,B0,9.997185471417982
@@ -1900,7 +1900,7 @@ weights_wider (n=75),Un,18,M4-T,9.416245324705278
 weights_wider (n=75),Un,18,M5-T,9.105120246307639
 weights_wider (n=75),Un,18,M2-G1,10.996123949620483
 weights_wider (n=75),Un,18,M2-L,10.275846453965992
-weights_wider (n=75),Un,18,M2-S,10.069889586387074
+weights_wider (n=75),Un,18,M2-S,10.202715692967491
 weights_wider (n=75),Un,18,M3-U,9.284862590070043
 weights_wider (n=75),Un,18,M3-T,9.284862590070043
 weights_wider (n=75),Ap,18,B0,13.766232499085417
@@ -1928,7 +1928,7 @@ weights_wider (n=75),An,18,M4-T,8.324545717510087
 weights_wider (n=75),An,18,M5-T,8.101998164802028
 weights_wider (n=75),An,18,M2-G1,9.367944682225637
 weights_wider (n=75),An,18,M2-L,8.917744408562765
-weights_wider (n=75),An,18,M2-S,8.765320882109823
+weights_wider (n=75),An,18,M2-S,8.693255742599378
 weights_wider (n=75),An,18,M3-U,8.200074835999274
 weights_wider (n=75),An,18,M3-T,8.175546486738723
 weights_wider (n=75),Ev,18,B0,10.298081018936552
@@ -1942,7 +1942,7 @@ weights_wider (n=75),Ev,18,M4-T,7.44881249914452
 weights_wider (n=75),Ev,18,M5-T,7.3405174641096185
 weights_wider (n=75),Ev,18,M2-G1,8.413376097870973
 weights_wider (n=75),Ev,18,M2-L,7.556350284641818
-weights_wider (n=75),Ev,18,M2-S,7.745977058569102
+weights_wider (n=75),Ev,18,M2-S,7.520183202263739
 weights_wider (n=75),Ev,18,M3-U,7.448788233964168
 weights_wider (n=75),Ev,18,M3-T,7.4360349189446655
 weights_wider (n=75),Total,19,B0,10.806586297228439
@@ -1956,7 +1956,7 @@ weights_wider (n=75),Total,19,M4-T,6.537919128332086
 weights_wider (n=75),Total,19,M5-T,6.246558550130139
 weights_wider (n=75),Total,19,M2-G1,6.733242842387549
 weights_wider (n=75),Total,19,M2-L,6.220497844864541
-weights_wider (n=75),Total,19,M2-S,6.440243885297129
+weights_wider (n=75),Total,19,M2-S,6.430349674930047
 weights_wider (n=75),Total,19,M3-U,6.149659728115524
 weights_wider (n=75),Total,19,M3-T,6.150641604196702
 weights_wider (n=75),Re,19,B0,13.96526045447082
@@ -1970,7 +1970,7 @@ weights_wider (n=75),Re,19,M4-T,9.941793537174329
 weights_wider (n=75),Re,19,M5-T,9.762079751134007
 weights_wider (n=75),Re,19,M2-G1,10.63414844098607
 weights_wider (n=75),Re,19,M2-L,10.348477254511804
-weights_wider (n=75),Re,19,M2-S,10.799539187983783
+weights_wider (n=75),Re,19,M2-S,11.148814380697809
 weights_wider (n=75),Re,19,M3-U,9.634715869069307
 weights_wider (n=75),Re,19,M3-T,9.64365040298748
 weights_wider (n=75),Un,19,B0,12.36638799810046
@@ -1998,7 +1998,7 @@ weights_wider (n=75),Ap,19,M4-T,10.452199772677835
 weights_wider (n=75),Ap,19,M5-T,9.513341371758893
 weights_wider (n=75),Ap,19,M2-G1,9.188684336464739
 weights_wider (n=75),Ap,19,M2-L,9.541574749182297
-weights_wider (n=75),Ap,19,M2-S,9.263360766534584
+weights_wider (n=75),Ap,19,M2-S,9.574906298375295
 weights_wider (n=75),Ap,19,M3-U,9.526830579257467
 weights_wider (n=75),Ap,19,M3-T,9.502625058548732
 weights_wider (n=75),An,19,B0,13.265472941955325
@@ -2082,7 +2082,7 @@ weights_wider (n=75),Ap,20,M4-T,9.908965336723734
 weights_wider (n=75),Ap,20,M5-T,9.332366149287637
 weights_wider (n=75),Ap,20,M2-G1,9.196997927623089
 weights_wider (n=75),Ap,20,M2-L,9.113268132254566
-weights_wider (n=75),Ap,20,M2-S,9.2702333881565
+weights_wider (n=75),Ap,20,M2-S,9.05736577019408
 weights_wider (n=75),Ap,20,M3-U,9.504679989812699
 weights_wider (n=75),Ap,20,M3-T,9.504679989812699
 weights_wider (n=75),An,20,B0,12.904697161797396
@@ -2096,7 +2096,7 @@ weights_wider (n=75),An,20,M4-T,8.465549520200918
 weights_wider (n=75),An,20,M5-T,8.456427552431505
 weights_wider (n=75),An,20,M2-G1,9.383863617421866
 weights_wider (n=75),An,20,M2-L,9.081469369745765
-weights_wider (n=75),An,20,M2-S,9.06867363540172
+weights_wider (n=75),An,20,M2-S,8.732399846060488
 weights_wider (n=75),An,20,M3-U,8.639051536013195
 weights_wider (n=75),An,20,M3-T,8.620190413433262
 weights_wider (n=75),Ev,20,B0,10.127211342738875
@@ -2124,7 +2124,7 @@ weights_wider (n=75),Total,21,M4-T,5.949644055082347
 weights_wider (n=75),Total,21,M5-T,5.485415218296164
 weights_wider (n=75),Total,21,M2-G1,6.593656373665838
 weights_wider (n=75),Total,21,M2-L,5.948920386950294
-weights_wider (n=75),Total,21,M2-S,5.974171040023234
+weights_wider (n=75),Total,21,M2-S,6.070164655173208
 weights_wider (n=75),Total,21,M3-U,5.479331936816602
 weights_wider (n=75),Total,21,M3-T,5.477352778827526
 weights_wider (n=75),Re,21,B0,12.701702154789361
@@ -2166,7 +2166,7 @@ weights_wider (n=75),Ap,21,M4-T,8.881846459193651
 weights_wider (n=75),Ap,21,M5-T,8.442183670863216
 weights_wider (n=75),Ap,21,M2-G1,9.978357809909511
 weights_wider (n=75),Ap,21,M2-L,10.157282313026165
-weights_wider (n=75),Ap,21,M2-S,9.41725157223472
+weights_wider (n=75),Ap,21,M2-S,9.150154600417132
 weights_wider (n=75),Ap,21,M3-U,8.528963693279724
 weights_wider (n=75),Ap,21,M3-T,8.525319525244967
 weights_wider (n=75),An,21,B0,12.112152588259507
@@ -2180,7 +2180,7 @@ weights_wider (n=75),An,21,M4-T,9.199784854165761
 weights_wider (n=75),An,21,M5-T,8.658690238776186
 weights_wider (n=75),An,21,M2-G1,9.923473636149673
 weights_wider (n=75),An,21,M2-L,9.43097472902179
-weights_wider (n=75),An,21,M2-S,8.80182294452103
+weights_wider (n=75),An,21,M2-S,8.92915889151114
 weights_wider (n=75),An,21,M3-U,8.700955781573981
 weights_wider (n=75),An,21,M3-T,8.730794276958445
 weights_wider (n=75),Ev,21,B0,10.195183760996645
@@ -2208,7 +2208,7 @@ weights_wider (n=75),Total,22,M4-T,6.335548851044517
 weights_wider (n=75),Total,22,M5-T,5.371756135018732
 weights_wider (n=75),Total,22,M2-G1,6.145655464536669
 weights_wider (n=75),Total,22,M2-L,5.437225514763528
-weights_wider (n=75),Total,22,M2-S,5.446107191213036
+weights_wider (n=75),Total,22,M2-S,5.407929050372035
 weights_wider (n=75),Total,22,M3-U,5.340037547505604
 weights_wider (n=75),Total,22,M3-T,5.340037547505604
 weights_wider (n=75),Re,22,B0,12.52799911558866
@@ -2236,7 +2236,7 @@ weights_wider (n=75),Un,22,M4-T,9.150988149762409
 weights_wider (n=75),Un,22,M5-T,8.517542342417938
 weights_wider (n=75),Un,22,M2-G1,9.998787794588832
 weights_wider (n=75),Un,22,M2-L,9.465216269339644
-weights_wider (n=75),Un,22,M2-S,9.22730711596292
+weights_wider (n=75),Un,22,M2-S,9.138971080576315
 weights_wider (n=75),Un,22,M3-U,8.533519555834076
 weights_wider (n=75),Un,22,M3-T,8.533519555834076
 weights_wider (n=75),Ap,22,B0,13.146957463695122
@@ -2278,7 +2278,7 @@ weights_wider (n=75),Ev,22,M4-T,7.452268980224224
 weights_wider (n=75),Ev,22,M5-T,7.3997980295131365
 weights_wider (n=75),Ev,22,M2-G1,7.506796266411811
 weights_wider (n=75),Ev,22,M2-L,7.372440316468949
-weights_wider (n=75),Ev,22,M2-S,7.402379376229097
+weights_wider (n=75),Ev,22,M2-S,7.689846543849608
 weights_wider (n=75),Ev,22,M3-U,7.221600366666188
 weights_wider (n=75),Ev,22,M3-T,7.21832833894415
 weights_wider (n=75),Total,23,B0,10.053007470798615
@@ -2292,7 +2292,7 @@ weights_wider (n=75),Total,23,M4-T,6.411604647440958
 weights_wider (n=75),Total,23,M5-T,6.129308392621531
 weights_wider (n=75),Total,23,M2-G1,7.779549307077017
 weights_wider (n=75),Total,23,M2-L,6.668318513326621
-weights_wider (n=75),Total,23,M2-S,6.418415172685522
+weights_wider (n=75),Total,23,M2-S,6.1964036725752845
 weights_wider (n=75),Total,23,M3-U,6.3247474577718545
 weights_wider (n=75),Total,23,M3-T,6.3247474577718545
 weights_wider (n=75),Re,23,B0,12.196410379800646
@@ -2362,7 +2362,7 @@ weights_wider (n=75),Ev,23,M4-T,7.972274806407062
 weights_wider (n=75),Ev,23,M5-T,7.703852382651517
 weights_wider (n=75),Ev,23,M2-G1,8.890148095205026
 weights_wider (n=75),Ev,23,M2-L,8.120490348190447
-weights_wider (n=75),Ev,23,M2-S,7.930302484449585
+weights_wider (n=75),Ev,23,M2-S,7.991651900042299
 weights_wider (n=75),Ev,23,M3-U,7.862262137773617
 weights_wider (n=75),Ev,23,M3-T,7.862262137773617
 weights_wider (n=75),Total,24,B0,9.600615650307669
@@ -2390,7 +2390,7 @@ weights_wider (n=75),Re,24,M4-T,9.663834856693205
 weights_wider (n=75),Re,24,M5-T,9.757025575949497
 weights_wider (n=75),Re,24,M2-G1,11.33461655879985
 weights_wider (n=75),Re,24,M2-L,9.589983461546613
-weights_wider (n=75),Re,24,M2-S,9.618194997874621
+weights_wider (n=75),Re,24,M2-S,9.681645866946445
 weights_wider (n=75),Re,24,M3-U,10.029613651652344
 weights_wider (n=75),Re,24,M3-T,10.02865279924096
 weights_wider (n=75),Un,24,B0,11.138877518436871
@@ -2404,7 +2404,7 @@ weights_wider (n=75),Un,24,M4-T,10.539406888395071
 weights_wider (n=75),Un,24,M5-T,9.382062713764684
 weights_wider (n=75),Un,24,M2-G1,11.787608925843623
 weights_wider (n=75),Un,24,M2-L,9.66450992694475
-weights_wider (n=75),Un,24,M2-S,11.787608925843623
+weights_wider (n=75),Un,24,M2-S,12.033374008321683
 weights_wider (n=75),Un,24,M3-U,10.216876335246281
 weights_wider (n=75),Un,24,M3-T,10.211811091494717
 weights_wider (n=75),Ap,24,B0,13.349143545911542
@@ -2460,7 +2460,7 @@ weights_combined (n=87),Total,0,M4-T,6.388309777039161
 weights_combined (n=87),Total,0,M5-T,5.8089383634370515
 weights_combined (n=87),Total,0,M2-G1,7.315763971203779
 weights_combined (n=87),Total,0,M2-L,5.962550105964509
-weights_combined (n=87),Total,0,M2-S,5.991868817617391
+weights_combined (n=87),Total,0,M2-S,5.7882617421144555
 weights_combined (n=87),Total,0,M3-U,5.899021816649616
 weights_combined (n=87),Total,0,M3-T,5.887323185319966
 weights_combined (n=87),Re,0,B0,12.999758955835706
@@ -2488,7 +2488,7 @@ weights_combined (n=87),Un,0,M4-T,10.063311347842111
 weights_combined (n=87),Un,0,M5-T,8.542030368296084
 weights_combined (n=87),Un,0,M2-G1,9.858297669026003
 weights_combined (n=87),Un,0,M2-L,9.139257146063237
-weights_combined (n=87),Un,0,M2-S,9.075246254154875
+weights_combined (n=87),Un,0,M2-S,9.00439923137706
 weights_combined (n=87),Un,0,M3-U,8.982400246593055
 weights_combined (n=87),Un,0,M3-T,8.948726704115519
 weights_combined (n=87),Ap,0,B0,13.57327100082234
@@ -2516,7 +2516,7 @@ weights_combined (n=87),An,0,M4-T,9.016935961000526
 weights_combined (n=87),An,0,M5-T,8.505033026800632
 weights_combined (n=87),An,0,M2-G1,9.518389474863207
 weights_combined (n=87),An,0,M2-L,8.638538556146543
-weights_combined (n=87),An,0,M2-S,8.907999443493129
+weights_combined (n=87),An,0,M2-S,8.811621900428777
 weights_combined (n=87),An,0,M3-U,8.751568989861028
 weights_combined (n=87),An,0,M3-T,8.762947303033773
 weights_combined (n=87),Ev,0,B0,10.04524287553258
@@ -2530,7 +2530,7 @@ weights_combined (n=87),Ev,0,M4-T,8.189192816090449
 weights_combined (n=87),Ev,0,M5-T,7.7478965234531705
 weights_combined (n=87),Ev,0,M2-G1,8.541293209952658
 weights_combined (n=87),Ev,0,M2-L,7.818535597871236
-weights_combined (n=87),Ev,0,M2-S,7.773203118554307
+weights_combined (n=87),Ev,0,M2-S,7.681482043184995
 weights_combined (n=87),Ev,0,M3-U,7.908706451957629
 weights_combined (n=87),Ev,0,M3-T,7.906286442854852
 weights_combined (n=87),Total,1,B0,9.457615413885382
@@ -2558,7 +2558,7 @@ weights_combined (n=87),Re,1,M4-T,8.824710882012678
 weights_combined (n=87),Re,1,M5-T,8.061093961780486
 weights_combined (n=87),Re,1,M2-G1,9.832448461773483
 weights_combined (n=87),Re,1,M2-L,8.761644456850721
-weights_combined (n=87),Re,1,M2-S,8.66042378213114
+weights_combined (n=87),Re,1,M2-S,9.067199344080374
 weights_combined (n=87),Re,1,M3-U,8.441342822898523
 weights_combined (n=87),Re,1,M3-T,8.423481015249079
 weights_combined (n=87),Un,1,B0,12.516080462045663
@@ -2642,7 +2642,7 @@ weights_combined (n=87),Re,2,M4-T,8.797796523561564
 weights_combined (n=87),Re,2,M5-T,8.271756620487713
 weights_combined (n=87),Re,2,M2-G1,8.60974275818934
 weights_combined (n=87),Re,2,M2-L,8.652968148191958
-weights_combined (n=87),Re,2,M2-S,8.561932195994341
+weights_combined (n=87),Re,2,M2-S,8.307311477607334
 weights_combined (n=87),Re,2,M3-U,8.230841397399825
 weights_combined (n=87),Re,2,M3-T,8.221848805642749
 weights_combined (n=87),Un,2,B0,11.41527505146133
@@ -2656,7 +2656,7 @@ weights_combined (n=87),Un,2,M4-T,7.981603349160405
 weights_combined (n=87),Un,2,M5-T,7.66192214552202
 weights_combined (n=87),Un,2,M2-G1,8.383587123741064
 weights_combined (n=87),Un,2,M2-L,8.44984126331526
-weights_combined (n=87),Un,2,M2-S,8.426456596173152
+weights_combined (n=87),Un,2,M2-S,8.152194700952316
 weights_combined (n=87),Un,2,M3-U,7.580732936705438
 weights_combined (n=87),Un,2,M3-T,7.582745949459726
 weights_combined (n=87),Ap,2,B0,12.254128998187303
@@ -2782,7 +2782,7 @@ weights_combined (n=87),Ev,3,M4-T,7.879379948856428
 weights_combined (n=87),Ev,3,M5-T,7.691383194683516
 weights_combined (n=87),Ev,3,M2-G1,7.747176881345971
 weights_combined (n=87),Ev,3,M2-L,7.629385224180366
-weights_combined (n=87),Ev,3,M2-S,7.569695155593992
+weights_combined (n=87),Ev,3,M2-S,7.5213407676266
 weights_combined (n=87),Ev,3,M3-U,7.656427524596445
 weights_combined (n=87),Ev,3,M3-T,7.663891419894876
 weights_combined (n=87),Total,4,B0,11.2517052310136
@@ -2810,7 +2810,7 @@ weights_combined (n=87),Re,4,M4-T,10.119220337325023
 weights_combined (n=87),Re,4,M5-T,9.412655840208473
 weights_combined (n=87),Re,4,M2-G1,10.084566999681055
 weights_combined (n=87),Re,4,M2-L,9.146651378408166
-weights_combined (n=87),Re,4,M2-S,9.489927150944718
+weights_combined (n=87),Re,4,M2-S,8.930090937651347
 weights_combined (n=87),Re,4,M3-U,9.667266845068568
 weights_combined (n=87),Re,4,M3-T,9.650966266043131
 weights_combined (n=87),Un,4,B0,13.675439167932835
@@ -2866,7 +2866,7 @@ weights_combined (n=87),Ev,4,M4-T,8.274909915931403
 weights_combined (n=87),Ev,4,M5-T,7.919306533100651
 weights_combined (n=87),Ev,4,M2-G1,9.089867653076906
 weights_combined (n=87),Ev,4,M2-L,8.359783020230475
-weights_combined (n=87),Ev,4,M2-S,8.001303607919905
+weights_combined (n=87),Ev,4,M2-S,8.109362794787858
 weights_combined (n=87),Ev,4,M3-U,8.072922915080861
 weights_combined (n=87),Ev,4,M3-T,8.079835429994429
 weights_combined (n=87),Total,5,B0,9.66456395905203
@@ -2894,7 +2894,7 @@ weights_combined (n=87),Re,5,M4-T,8.687127178792082
 weights_combined (n=87),Re,5,M5-T,8.394903997881947
 weights_combined (n=87),Re,5,M2-G1,9.874128722113829
 weights_combined (n=87),Re,5,M2-L,8.945369453523304
-weights_combined (n=87),Re,5,M2-S,8.7755474508498
+weights_combined (n=87),Re,5,M2-S,9.026665261419135
 weights_combined (n=87),Re,5,M3-U,8.151439665440849
 weights_combined (n=87),Re,5,M3-T,8.145153041577823
 weights_combined (n=87),Un,5,B0,11.870574159619165
@@ -2908,7 +2908,7 @@ weights_combined (n=87),Un,5,M4-T,8.53812380052194
 weights_combined (n=87),Un,5,M5-T,7.980326199914082
 weights_combined (n=87),Un,5,M2-G1,9.295316379952055
 weights_combined (n=87),Un,5,M2-L,8.989200882876046
-weights_combined (n=87),Un,5,M2-S,8.826617820217217
+weights_combined (n=87),Un,5,M2-S,9.03954878603663
 weights_combined (n=87),Un,5,M3-U,8.24985754943425
 weights_combined (n=87),Un,5,M3-T,8.241645813668828
 weights_combined (n=87),Ap,5,B0,13.122782358207996
@@ -2964,7 +2964,7 @@ weights_combined (n=87),Total,6,M4-T,7.568045254774638
 weights_combined (n=87),Total,6,M5-T,6.599749228694721
 weights_combined (n=87),Total,6,M2-G1,7.792660690202327
 weights_combined (n=87),Total,6,M2-L,5.947218080803494
-weights_combined (n=87),Total,6,M2-S,6.205584648376495
+weights_combined (n=87),Total,6,M2-S,6.107836462638178
 weights_combined (n=87),Total,6,M3-U,6.7090597669628185
 weights_combined (n=87),Total,6,M3-T,6.696622577859449
 weights_combined (n=87),Re,6,B0,14.358425117633391
@@ -2978,7 +2978,7 @@ weights_combined (n=87),Re,6,M4-T,10.637954599829103
 weights_combined (n=87),Re,6,M5-T,9.588516110605914
 weights_combined (n=87),Re,6,M2-G1,10.751242853479578
 weights_combined (n=87),Re,6,M2-L,8.933174396594167
-weights_combined (n=87),Re,6,M2-S,9.107112882347193
+weights_combined (n=87),Re,6,M2-S,9.182513812857646
 weights_combined (n=87),Re,6,M3-U,10.097680266140788
 weights_combined (n=87),Re,6,M3-T,10.077109066408756
 weights_combined (n=87),Un,6,B0,12.82683507229038
@@ -2992,7 +2992,7 @@ weights_combined (n=87),Un,6,M4-T,11.29198118140596
 weights_combined (n=87),Un,6,M5-T,10.243767431372653
 weights_combined (n=87),Un,6,M2-G1,11.307281227713334
 weights_combined (n=87),Un,6,M2-L,9.87729243920499
-weights_combined (n=87),Un,6,M2-S,9.874465377529683
+weights_combined (n=87),Un,6,M2-S,10.187709749140959
 weights_combined (n=87),Un,6,M3-U,10.595889857917795
 weights_combined (n=87),Un,6,M3-T,10.573922653443587
 weights_combined (n=87),Ap,6,B0,13.26109588310513
@@ -3062,7 +3062,7 @@ weights_combined (n=87),Re,7,M4-T,8.807392927293296
 weights_combined (n=87),Re,7,M5-T,7.991491053491523
 weights_combined (n=87),Re,7,M2-G1,8.345284654093595
 weights_combined (n=87),Re,7,M2-L,8.342166336593834
-weights_combined (n=87),Re,7,M2-S,7.988145738661692
+weights_combined (n=87),Re,7,M2-S,8.115002025589128
 weights_combined (n=87),Re,7,M3-U,8.294408694034027
 weights_combined (n=87),Re,7,M3-T,8.264989995011472
 weights_combined (n=87),Un,7,B0,13.233022123878944
@@ -3076,7 +3076,7 @@ weights_combined (n=87),Un,7,M4-T,9.342775736799393
 weights_combined (n=87),Un,7,M5-T,9.07617144304653
 weights_combined (n=87),Un,7,M2-G1,10.672685130421671
 weights_combined (n=87),Un,7,M2-L,9.72693607496309
-weights_combined (n=87),Un,7,M2-S,9.808685030688276
+weights_combined (n=87),Un,7,M2-S,9.67421994688938
 weights_combined (n=87),Un,7,M3-U,9.268294896315824
 weights_combined (n=87),Un,7,M3-T,9.239946022680694
 weights_combined (n=87),Ap,7,B0,12.877153205792593
@@ -3090,7 +3090,7 @@ weights_combined (n=87),Ap,7,M4-T,9.04685077874293
 weights_combined (n=87),Ap,7,M5-T,8.985969163090422
 weights_combined (n=87),Ap,7,M2-G1,9.508534789092487
 weights_combined (n=87),Ap,7,M2-L,9.204527854145473
-weights_combined (n=87),Ap,7,M2-S,9.255847341869146
+weights_combined (n=87),Ap,7,M2-S,9.281813589011866
 weights_combined (n=87),Ap,7,M3-U,9.084488920249822
 weights_combined (n=87),Ap,7,M3-T,9.09022442126076
 weights_combined (n=87),An,7,B0,12.312692663157467
@@ -3104,7 +3104,7 @@ weights_combined (n=87),An,7,M4-T,8.465245946908514
 weights_combined (n=87),An,7,M5-T,8.145159723427405
 weights_combined (n=87),An,7,M2-G1,9.232589040001429
 weights_combined (n=87),An,7,M2-L,8.653226566365328
-weights_combined (n=87),An,7,M2-S,8.593154087893602
+weights_combined (n=87),An,7,M2-S,8.10365639842903
 weights_combined (n=87),An,7,M3-U,8.171987477745295
 weights_combined (n=87),An,7,M3-T,8.161634871629477
 weights_combined (n=87),Ev,7,B0,9.500248324915777
@@ -3132,7 +3132,7 @@ weights_combined (n=87),Total,8,M4-T,6.610185554834864
 weights_combined (n=87),Total,8,M5-T,6.191079722766787
 weights_combined (n=87),Total,8,M2-G1,8.473115437823921
 weights_combined (n=87),Total,8,M2-L,6.8586004898978885
-weights_combined (n=87),Total,8,M2-S,6.427031669373528
+weights_combined (n=87),Total,8,M2-S,6.386131755892836
 weights_combined (n=87),Total,8,M3-U,6.210061168351957
 weights_combined (n=87),Total,8,M3-T,6.210061168351957
 weights_combined (n=87),Re,8,B0,12.718673852621082
@@ -3160,7 +3160,7 @@ weights_combined (n=87),Un,8,M4-T,9.268123442720713
 weights_combined (n=87),Un,8,M5-T,9.399968178111425
 weights_combined (n=87),Un,8,M2-G1,11.290789228347096
 weights_combined (n=87),Un,8,M2-L,9.816649632653343
-weights_combined (n=87),Un,8,M2-S,9.900511464131311
+weights_combined (n=87),Un,8,M2-S,9.841779590700446
 weights_combined (n=87),Un,8,M3-U,9.503337449112497
 weights_combined (n=87),Un,8,M3-T,9.506691563806802
 weights_combined (n=87),Ap,8,B0,12.958423398867351
@@ -3258,7 +3258,7 @@ weights_combined (n=87),Ap,9,M4-T,9.645954205232757
 weights_combined (n=87),Ap,9,M5-T,8.714790372300385
 weights_combined (n=87),Ap,9,M2-G1,9.052862262830056
 weights_combined (n=87),Ap,9,M2-L,10.252420861343621
-weights_combined (n=87),Ap,9,M2-S,9.189908187982002
+weights_combined (n=87),Ap,9,M2-S,9.506165553796542
 weights_combined (n=87),Ap,9,M3-U,8.876587374018312
 weights_combined (n=87),Ap,9,M3-T,8.848103408081462
 weights_combined (n=87),An,9,B0,11.7257271859998
@@ -3272,7 +3272,7 @@ weights_combined (n=87),An,9,M4-T,9.296411424239643
 weights_combined (n=87),An,9,M5-T,8.974869529976559
 weights_combined (n=87),An,9,M2-G1,8.729912371777862
 weights_combined (n=87),An,9,M2-L,9.197374389830074
-weights_combined (n=87),An,9,M2-S,9.277223206906575
+weights_combined (n=87),An,9,M2-S,9.650062992576919
 weights_combined (n=87),An,9,M3-U,9.14541247929051
 weights_combined (n=87),An,9,M3-T,9.109291877628817
 weights_combined (n=87),Ev,9,B0,10.34077265198568
@@ -3300,7 +3300,7 @@ weights_combined (n=87),Total,10,M4-T,6.696418679785157
 weights_combined (n=87),Total,10,M5-T,6.286000201537254
 weights_combined (n=87),Total,10,M2-G1,7.996753597854986
 weights_combined (n=87),Total,10,M2-L,6.309726719771395
-weights_combined (n=87),Total,10,M2-S,6.26862900327296
+weights_combined (n=87),Total,10,M2-S,6.162742829722617
 weights_combined (n=87),Total,10,M3-U,6.3764250092149855
 weights_combined (n=87),Total,10,M3-T,6.3764250092149855
 weights_combined (n=87),Re,10,B0,11.810973894189745
@@ -3342,7 +3342,7 @@ weights_combined (n=87),Ap,10,M4-T,10.227029121086913
 weights_combined (n=87),Ap,10,M5-T,9.851417471645092
 weights_combined (n=87),Ap,10,M2-G1,11.395864010020668
 weights_combined (n=87),Ap,10,M2-L,9.79938491638026
-weights_combined (n=87),Ap,10,M2-S,9.665423591258412
+weights_combined (n=87),Ap,10,M2-S,9.874074887793828
 weights_combined (n=87),Ap,10,M3-U,10.070181843683233
 weights_combined (n=87),Ap,10,M3-T,10.070181843683233
 weights_combined (n=87),An,10,B0,12.339269414942866
@@ -3412,7 +3412,7 @@ weights_combined (n=87),Un,11,M4-T,9.741563296424744
 weights_combined (n=87),Un,11,M5-T,9.346905051134158
 weights_combined (n=87),Un,11,M2-G1,10.458942009870286
 weights_combined (n=87),Un,11,M2-L,10.434180181646468
-weights_combined (n=87),Un,11,M2-S,10.380165525338091
+weights_combined (n=87),Un,11,M2-S,10.099183222417823
 weights_combined (n=87),Un,11,M3-U,9.535455795300546
 weights_combined (n=87),Un,11,M3-T,9.535455795300546
 weights_combined (n=87),Ap,11,B0,14.58917069212117
@@ -3426,7 +3426,7 @@ weights_combined (n=87),Ap,11,M4-T,10.579531599445959
 weights_combined (n=87),Ap,11,M5-T,9.8340226924999
 weights_combined (n=87),Ap,11,M2-G1,10.343126021937628
 weights_combined (n=87),Ap,11,M2-L,10.79974697283597
-weights_combined (n=87),Ap,11,M2-S,10.270262242968755
+weights_combined (n=87),Ap,11,M2-S,9.936407262231585
 weights_combined (n=87),Ap,11,M3-U,9.999302332958445
 weights_combined (n=87),Ap,11,M3-T,9.999302332958445
 weights_combined (n=87),An,11,B0,12.691662113712974
@@ -3566,7 +3566,7 @@ weights_combined (n=87),Re,13,M4-T,9.573733766240652
 weights_combined (n=87),Re,13,M5-T,9.183382788905053
 weights_combined (n=87),Re,13,M2-G1,10.047584807017374
 weights_combined (n=87),Re,13,M2-L,9.474275973547993
-weights_combined (n=87),Re,13,M2-S,9.446906375829185
+weights_combined (n=87),Re,13,M2-S,9.415178321534908
 weights_combined (n=87),Re,13,M3-U,9.188848949466308
 weights_combined (n=87),Re,13,M3-T,9.188848949466308
 weights_combined (n=87),Un,13,B0,11.92532039004728
@@ -3594,7 +3594,7 @@ weights_combined (n=87),Ap,13,M4-T,9.09358554282043
 weights_combined (n=87),Ap,13,M5-T,9.00385490214387
 weights_combined (n=87),Ap,13,M2-G1,9.028143870595676
 weights_combined (n=87),Ap,13,M2-L,8.985564410591328
-weights_combined (n=87),Ap,13,M2-S,8.81128760271796
+weights_combined (n=87),Ap,13,M2-S,8.767333887040678
 weights_combined (n=87),Ap,13,M3-U,9.212943980089815
 weights_combined (n=87),Ap,13,M3-T,9.20040375891493
 weights_combined (n=87),An,13,B0,10.427629486708483
@@ -3622,7 +3622,7 @@ weights_combined (n=87),Ev,13,M4-T,7.686672025914057
 weights_combined (n=87),Ev,13,M5-T,7.385988155389945
 weights_combined (n=87),Ev,13,M2-G1,7.742229274718226
 weights_combined (n=87),Ev,13,M2-L,7.799654005753228
-weights_combined (n=87),Ev,13,M2-S,7.876784234622828
+weights_combined (n=87),Ev,13,M2-S,7.626478035146411
 weights_combined (n=87),Ev,13,M3-U,7.522195809007367
 weights_combined (n=87),Ev,13,M3-T,7.511417479841609
 weights_combined (n=87),Total,14,B0,9.66132096057536
@@ -3664,7 +3664,7 @@ weights_combined (n=87),Un,14,M4-T,9.436641699329442
 weights_combined (n=87),Un,14,M5-T,8.771139763590195
 weights_combined (n=87),Un,14,M2-G1,10.26680184355827
 weights_combined (n=87),Un,14,M2-L,9.14112580358406
-weights_combined (n=87),Un,14,M2-S,9.1494187159163
+weights_combined (n=87),Un,14,M2-S,9.097936219062035
 weights_combined (n=87),Un,14,M3-U,8.793369910096676
 weights_combined (n=87),Un,14,M3-T,8.781706126809468
 weights_combined (n=87),Ap,14,B0,12.134550264026894
@@ -3692,7 +3692,7 @@ weights_combined (n=87),An,14,M4-T,8.93073023848669
 weights_combined (n=87),An,14,M5-T,8.077091503866953
 weights_combined (n=87),An,14,M2-G1,8.754929187738137
 weights_combined (n=87),An,14,M2-L,8.758464973677906
-weights_combined (n=87),An,14,M2-S,8.60623485634007
+weights_combined (n=87),An,14,M2-S,8.315179537336368
 weights_combined (n=87),An,14,M3-U,8.215603283433182
 weights_combined (n=87),An,14,M3-T,8.223249236389744
 weights_combined (n=87),Ev,14,B0,9.257074785872826
@@ -3748,7 +3748,7 @@ weights_combined (n=87),Un,15,M4-T,9.504568087167968
 weights_combined (n=87),Un,15,M5-T,8.669389337404635
 weights_combined (n=87),Un,15,M2-G1,9.948204044835595
 weights_combined (n=87),Un,15,M2-L,9.265656394151435
-weights_combined (n=87),Un,15,M2-S,9.41126970420589
+weights_combined (n=87),Un,15,M2-S,9.204757884681511
 weights_combined (n=87),Un,15,M3-U,8.85208654990665
 weights_combined (n=87),Un,15,M3-T,8.828260769562776
 weights_combined (n=87),Ap,15,B0,12.753010407734477
@@ -3762,7 +3762,7 @@ weights_combined (n=87),Ap,15,M4-T,10.916650649222099
 weights_combined (n=87),Ap,15,M5-T,9.424604578388823
 weights_combined (n=87),Ap,15,M2-G1,10.325971382335057
 weights_combined (n=87),Ap,15,M2-L,10.291253528527744
-weights_combined (n=87),Ap,15,M2-S,10.389177095964683
+weights_combined (n=87),Ap,15,M2-S,9.97540117791853
 weights_combined (n=87),Ap,15,M3-U,9.826963762520704
 weights_combined (n=87),Ap,15,M3-T,9.826963762520704
 weights_combined (n=87),An,15,B0,10.854185556163808
@@ -3832,7 +3832,7 @@ weights_combined (n=87),Un,16,M4-T,9.598365760957428
 weights_combined (n=87),Un,16,M5-T,9.267744514897814
 weights_combined (n=87),Un,16,M2-G1,10.408097824247564
 weights_combined (n=87),Un,16,M2-L,9.786794480658639
-weights_combined (n=87),Un,16,M2-S,9.40074348379723
+weights_combined (n=87),Un,16,M2-S,9.374108154872493
 weights_combined (n=87),Un,16,M3-U,9.375210670724867
 weights_combined (n=87),Un,16,M3-T,9.375210670724867
 weights_combined (n=87),Ap,16,B0,13.442382528478714
@@ -3860,7 +3860,7 @@ weights_combined (n=87),An,16,M4-T,9.479705831192414
 weights_combined (n=87),An,16,M5-T,9.286769604377714
 weights_combined (n=87),An,16,M2-G1,10.428805076409605
 weights_combined (n=87),An,16,M2-L,9.193346501890574
-weights_combined (n=87),An,16,M2-S,9.2758957399957
+weights_combined (n=87),An,16,M2-S,9.163756505357686
 weights_combined (n=87),An,16,M3-U,9.287139194643421
 weights_combined (n=87),An,16,M3-T,9.286525852755009
 weights_combined (n=87),Ev,16,B0,9.620515542096307
@@ -3888,7 +3888,7 @@ weights_combined (n=87),Total,17,M4-T,6.9045674744069565
 weights_combined (n=87),Total,17,M5-T,5.839322696553169
 weights_combined (n=87),Total,17,M2-G1,6.8957961755811095
 weights_combined (n=87),Total,17,M2-L,5.605530688876958
-weights_combined (n=87),Total,17,M2-S,5.674735715948934
+weights_combined (n=87),Total,17,M2-S,5.7052971295417505
 weights_combined (n=87),Total,17,M3-U,5.894750574968826
 weights_combined (n=87),Total,17,M3-T,5.886902350335919
 weights_combined (n=87),Re,17,B0,12.66724720891972
@@ -3916,7 +3916,7 @@ weights_combined (n=87),Un,17,M4-T,9.595313796250355
 weights_combined (n=87),Un,17,M5-T,9.32722333922892
 weights_combined (n=87),Un,17,M2-G1,10.738441674622804
 weights_combined (n=87),Un,17,M2-L,9.206799007478095
-weights_combined (n=87),Un,17,M2-S,9.17942154291664
+weights_combined (n=87),Un,17,M2-S,9.285014770113396
 weights_combined (n=87),Un,17,M3-U,9.445827735247454
 weights_combined (n=87),Un,17,M3-T,9.451701165187915
 weights_combined (n=87),Ap,17,B0,10.947964645360734
@@ -3944,7 +3944,7 @@ weights_combined (n=87),An,17,M4-T,8.324317554185892
 weights_combined (n=87),An,17,M5-T,7.659916181739785
 weights_combined (n=87),An,17,M2-G1,8.635200787461494
 weights_combined (n=87),An,17,M2-L,8.119139247122469
-weights_combined (n=87),An,17,M2-S,8.071005017613704
+weights_combined (n=87),An,17,M2-S,8.161967376625526
 weights_combined (n=87),An,17,M3-U,7.8248305331459465
 weights_combined (n=87),An,17,M3-T,7.808495587639915
 weights_combined (n=87),Ev,17,B0,9.997185471417982
@@ -4000,7 +4000,7 @@ weights_combined (n=87),Un,18,M4-T,9.356261221392629
 weights_combined (n=87),Un,18,M5-T,9.087838044161307
 weights_combined (n=87),Un,18,M2-G1,10.996123949620483
 weights_combined (n=87),Un,18,M2-L,10.275846453965992
-weights_combined (n=87),Un,18,M2-S,10.069889586387074
+weights_combined (n=87),Un,18,M2-S,10.202715692967491
 weights_combined (n=87),Un,18,M3-U,9.284862590070043
 weights_combined (n=87),Un,18,M3-T,9.272800352439969
 weights_combined (n=87),Ap,18,B0,13.766232499085417
@@ -4028,7 +4028,7 @@ weights_combined (n=87),An,18,M4-T,8.313797814424767
 weights_combined (n=87),An,18,M5-T,8.102476231993101
 weights_combined (n=87),An,18,M2-G1,9.367944682225637
 weights_combined (n=87),An,18,M2-L,8.917744408562765
-weights_combined (n=87),An,18,M2-S,8.765320882109823
+weights_combined (n=87),An,18,M2-S,8.693255742599378
 weights_combined (n=87),An,18,M3-U,8.200074835999274
 weights_combined (n=87),An,18,M3-T,8.17390037869709
 weights_combined (n=87),Ev,18,B0,10.298081018936552
@@ -4042,7 +4042,7 @@ weights_combined (n=87),Ev,18,M4-T,7.44556078792862
 weights_combined (n=87),Ev,18,M5-T,7.348648624333728
 weights_combined (n=87),Ev,18,M2-G1,8.413376097870973
 weights_combined (n=87),Ev,18,M2-L,7.556350284641818
-weights_combined (n=87),Ev,18,M2-S,7.745977058569102
+weights_combined (n=87),Ev,18,M2-S,7.520183202263739
 weights_combined (n=87),Ev,18,M3-U,7.448788233964168
 weights_combined (n=87),Ev,18,M3-T,7.43606700135808
 weights_combined (n=87),Total,19,B0,10.806586297228439
@@ -4056,7 +4056,7 @@ weights_combined (n=87),Total,19,M4-T,6.496342822049907
 weights_combined (n=87),Total,19,M5-T,6.244712124711166
 weights_combined (n=87),Total,19,M2-G1,6.733242842387549
 weights_combined (n=87),Total,19,M2-L,6.220497844864541
-weights_combined (n=87),Total,19,M2-S,6.440243885297129
+weights_combined (n=87),Total,19,M2-S,6.430349674930047
 weights_combined (n=87),Total,19,M3-U,6.149659728115524
 weights_combined (n=87),Total,19,M3-T,6.15090852564405
 weights_combined (n=87),Re,19,B0,13.96526045447082
@@ -4070,7 +4070,7 @@ weights_combined (n=87),Re,19,M4-T,9.938788255040727
 weights_combined (n=87),Re,19,M5-T,9.761522924362005
 weights_combined (n=87),Re,19,M2-G1,10.63414844098607
 weights_combined (n=87),Re,19,M2-L,10.348477254511804
-weights_combined (n=87),Re,19,M2-S,10.799539187983783
+weights_combined (n=87),Re,19,M2-S,11.148814380697809
 weights_combined (n=87),Re,19,M3-U,9.634715869069307
 weights_combined (n=87),Re,19,M3-T,9.637561517570642
 weights_combined (n=87),Un,19,B0,12.36638799810046
@@ -4098,7 +4098,7 @@ weights_combined (n=87),Ap,19,M4-T,10.284491378719173
 weights_combined (n=87),Ap,19,M5-T,9.509808306252571
 weights_combined (n=87),Ap,19,M2-G1,9.188684336464739
 weights_combined (n=87),Ap,19,M2-L,9.541574749182297
-weights_combined (n=87),Ap,19,M2-S,9.263360766534584
+weights_combined (n=87),Ap,19,M2-S,9.574906298375295
 weights_combined (n=87),Ap,19,M3-U,9.526830579257467
 weights_combined (n=87),Ap,19,M3-T,9.502923548834655
 weights_combined (n=87),An,19,B0,13.265472941955325
@@ -4182,7 +4182,7 @@ weights_combined (n=87),Ap,20,M4-T,9.816684809918867
 weights_combined (n=87),Ap,20,M5-T,9.316809766135574
 weights_combined (n=87),Ap,20,M2-G1,9.196997927623089
 weights_combined (n=87),Ap,20,M2-L,9.113268132254566
-weights_combined (n=87),Ap,20,M2-S,9.2702333881565
+weights_combined (n=87),Ap,20,M2-S,9.05736577019408
 weights_combined (n=87),Ap,20,M3-U,9.504679989812699
 weights_combined (n=87),Ap,20,M3-T,9.504679989812699
 weights_combined (n=87),An,20,B0,12.904697161797396
@@ -4196,7 +4196,7 @@ weights_combined (n=87),An,20,M4-T,8.461393294637656
 weights_combined (n=87),An,20,M5-T,8.454420249323004
 weights_combined (n=87),An,20,M2-G1,9.383863617421866
 weights_combined (n=87),An,20,M2-L,9.081469369745765
-weights_combined (n=87),An,20,M2-S,9.06867363540172
+weights_combined (n=87),An,20,M2-S,8.732399846060488
 weights_combined (n=87),An,20,M3-U,8.639051536013195
 weights_combined (n=87),An,20,M3-T,8.62011279755379
 weights_combined (n=87),Ev,20,B0,10.127211342738875
@@ -4224,7 +4224,7 @@ weights_combined (n=87),Total,21,M4-T,5.9254041091284275
 weights_combined (n=87),Total,21,M5-T,5.488998817062559
 weights_combined (n=87),Total,21,M2-G1,6.593656373665838
 weights_combined (n=87),Total,21,M2-L,5.948920386950294
-weights_combined (n=87),Total,21,M2-S,5.974171040023234
+weights_combined (n=87),Total,21,M2-S,6.070164655173208
 weights_combined (n=87),Total,21,M3-U,5.479331936816602
 weights_combined (n=87),Total,21,M3-T,5.47651440888614
 weights_combined (n=87),Re,21,B0,12.701702154789361
@@ -4266,7 +4266,7 @@ weights_combined (n=87),Ap,21,M4-T,8.832979086222142
 weights_combined (n=87),Ap,21,M5-T,8.434623789967658
 weights_combined (n=87),Ap,21,M2-G1,9.978357809909511
 weights_combined (n=87),Ap,21,M2-L,10.157282313026165
-weights_combined (n=87),Ap,21,M2-S,9.41725157223472
+weights_combined (n=87),Ap,21,M2-S,9.150154600417132
 weights_combined (n=87),Ap,21,M3-U,8.528963693279724
 weights_combined (n=87),Ap,21,M3-T,8.524895400680554
 weights_combined (n=87),An,21,B0,12.112152588259507
@@ -4280,7 +4280,7 @@ weights_combined (n=87),An,21,M4-T,9.168779961567132
 weights_combined (n=87),An,21,M5-T,8.654682142074162
 weights_combined (n=87),An,21,M2-G1,9.923473636149673
 weights_combined (n=87),An,21,M2-L,9.43097472902179
-weights_combined (n=87),An,21,M2-S,8.80182294452103
+weights_combined (n=87),An,21,M2-S,8.92915889151114
 weights_combined (n=87),An,21,M3-U,8.700955781573981
 weights_combined (n=87),An,21,M3-T,8.729372448781424
 weights_combined (n=87),Ev,21,B0,10.195183760996645
@@ -4308,7 +4308,7 @@ weights_combined (n=87),Total,22,M4-T,6.296715775887882
 weights_combined (n=87),Total,22,M5-T,5.371565166591691
 weights_combined (n=87),Total,22,M2-G1,6.145655464536669
 weights_combined (n=87),Total,22,M2-L,5.437225514763528
-weights_combined (n=87),Total,22,M2-S,5.446107191213036
+weights_combined (n=87),Total,22,M2-S,5.407929050372035
 weights_combined (n=87),Total,22,M3-U,5.340037547505604
 weights_combined (n=87),Total,22,M3-T,5.340037547505604
 weights_combined (n=87),Re,22,B0,12.52799911558866
@@ -4336,7 +4336,7 @@ weights_combined (n=87),Un,22,M4-T,9.10784661077112
 weights_combined (n=87),Un,22,M5-T,8.531179612836997
 weights_combined (n=87),Un,22,M2-G1,9.998787794588832
 weights_combined (n=87),Un,22,M2-L,9.465216269339644
-weights_combined (n=87),Un,22,M2-S,9.22730711596292
+weights_combined (n=87),Un,22,M2-S,9.138971080576315
 weights_combined (n=87),Un,22,M3-U,8.533519555834076
 weights_combined (n=87),Un,22,M3-T,8.533519555834076
 weights_combined (n=87),Ap,22,B0,13.146957463695122
@@ -4378,7 +4378,7 @@ weights_combined (n=87),Ev,22,M4-T,7.469821953881964
 weights_combined (n=87),Ev,22,M5-T,7.4048400210205205
 weights_combined (n=87),Ev,22,M2-G1,7.506796266411811
 weights_combined (n=87),Ev,22,M2-L,7.372440316468949
-weights_combined (n=87),Ev,22,M2-S,7.402379376229097
+weights_combined (n=87),Ev,22,M2-S,7.689846543849608
 weights_combined (n=87),Ev,22,M3-U,7.221600366666188
 weights_combined (n=87),Ev,22,M3-T,7.21827100298615
 weights_combined (n=87),Total,23,B0,10.053007470798615
@@ -4392,7 +4392,7 @@ weights_combined (n=87),Total,23,M4-T,6.3799071758804535
 weights_combined (n=87),Total,23,M5-T,6.123321182385079
 weights_combined (n=87),Total,23,M2-G1,7.779549307077017
 weights_combined (n=87),Total,23,M2-L,6.668318513326621
-weights_combined (n=87),Total,23,M2-S,6.418415172685522
+weights_combined (n=87),Total,23,M2-S,6.1964036725752845
 weights_combined (n=87),Total,23,M3-U,6.3247474577718545
 weights_combined (n=87),Total,23,M3-T,6.337424887550087
 weights_combined (n=87),Re,23,B0,12.196410379800646
@@ -4462,7 +4462,7 @@ weights_combined (n=87),Ev,23,M4-T,7.950513896454702
 weights_combined (n=87),Ev,23,M5-T,7.69784710511043
 weights_combined (n=87),Ev,23,M2-G1,8.890148095205026
 weights_combined (n=87),Ev,23,M2-L,8.120490348190447
-weights_combined (n=87),Ev,23,M2-S,7.930302484449585
+weights_combined (n=87),Ev,23,M2-S,7.991651900042299
 weights_combined (n=87),Ev,23,M3-U,7.862262137773617
 weights_combined (n=87),Ev,23,M3-T,7.862262137773617
 weights_combined (n=87),Total,24,B0,9.600615650307669
@@ -4490,7 +4490,7 @@ weights_combined (n=87),Re,24,M4-T,9.655007432722025
 weights_combined (n=87),Re,24,M5-T,9.755053745267778
 weights_combined (n=87),Re,24,M2-G1,11.33461655879985
 weights_combined (n=87),Re,24,M2-L,9.589983461546613
-weights_combined (n=87),Re,24,M2-S,9.618194997874621
+weights_combined (n=87),Re,24,M2-S,9.681645866946445
 weights_combined (n=87),Re,24,M3-U,10.029613651652344
 weights_combined (n=87),Re,24,M3-T,10.028794673018654
 weights_combined (n=87),Un,24,B0,11.138877518436871
@@ -4504,7 +4504,7 @@ weights_combined (n=87),Un,24,M4-T,10.53940688839507
 weights_combined (n=87),Un,24,M5-T,9.38162152990146
 weights_combined (n=87),Un,24,M2-G1,11.787608925843623
 weights_combined (n=87),Un,24,M2-L,9.66450992694475
-weights_combined (n=87),Un,24,M2-S,11.787608925843623
+weights_combined (n=87),Un,24,M2-S,12.033374008321683
 weights_combined (n=87),Un,24,M3-U,10.216876335246281
 weights_combined (n=87),Un,24,M3-T,10.211545163442644
 weights_combined (n=87),Ap,24,B0,13.349143545911542
@@ -4560,7 +4560,7 @@ weights_core_near (n=17),Total,0,M4-T,6.180411466189681
 weights_core_near (n=17),Total,0,M5-T,5.8124151813103815
 weights_core_near (n=17),Total,0,M2-G1,7.315763971203779
 weights_core_near (n=17),Total,0,M2-L,5.962550105964509
-weights_core_near (n=17),Total,0,M2-S,5.991868817617391
+weights_core_near (n=17),Total,0,M2-S,5.7882617421144555
 weights_core_near (n=17),Total,0,M3-U,5.899021816649616
 weights_core_near (n=17),Total,0,M3-T,5.870117575551629
 weights_core_near (n=17),Re,0,B0,12.999758955835706
@@ -4588,7 +4588,7 @@ weights_core_near (n=17),Un,0,M4-T,9.965130525303374
 weights_core_near (n=17),Un,0,M5-T,8.633820245613215
 weights_core_near (n=17),Un,0,M2-G1,9.858297669026003
 weights_core_near (n=17),Un,0,M2-L,9.139257146063237
-weights_core_near (n=17),Un,0,M2-S,9.075246254154875
+weights_core_near (n=17),Un,0,M2-S,9.00439923137706
 weights_core_near (n=17),Un,0,M3-U,8.982400246593055
 weights_core_near (n=17),Un,0,M3-T,8.936233463579057
 weights_core_near (n=17),Ap,0,B0,13.57327100082234
@@ -4616,7 +4616,7 @@ weights_core_near (n=17),An,0,M4-T,9.014322419860298
 weights_core_near (n=17),An,0,M5-T,8.526076223146209
 weights_core_near (n=17),An,0,M2-G1,9.518389474863207
 weights_core_near (n=17),An,0,M2-L,8.638538556146543
-weights_core_near (n=17),An,0,M2-S,8.907999443493129
+weights_core_near (n=17),An,0,M2-S,8.811621900428777
 weights_core_near (n=17),An,0,M3-U,8.751568989861028
 weights_core_near (n=17),An,0,M3-T,8.749648385601528
 weights_core_near (n=17),Ev,0,B0,10.04524287553258
@@ -4630,7 +4630,7 @@ weights_core_near (n=17),Ev,0,M4-T,8.070877537672477
 weights_core_near (n=17),Ev,0,M5-T,7.733933608879157
 weights_core_near (n=17),Ev,0,M2-G1,8.541293209952658
 weights_core_near (n=17),Ev,0,M2-L,7.818535597871236
-weights_core_near (n=17),Ev,0,M2-S,7.773203118554307
+weights_core_near (n=17),Ev,0,M2-S,7.681482043184995
 weights_core_near (n=17),Ev,0,M3-U,7.908706451957629
 weights_core_near (n=17),Ev,0,M3-T,7.903126241671035
 weights_core_near (n=17),Total,1,B0,9.457615413885382
@@ -4658,7 +4658,7 @@ weights_core_near (n=17),Re,1,M4-T,8.685647636293583
 weights_core_near (n=17),Re,1,M5-T,8.052691503949024
 weights_core_near (n=17),Re,1,M2-G1,9.832448461773483
 weights_core_near (n=17),Re,1,M2-L,8.761644456850721
-weights_core_near (n=17),Re,1,M2-S,8.66042378213114
+weights_core_near (n=17),Re,1,M2-S,9.067199344080374
 weights_core_near (n=17),Re,1,M3-U,8.441342822898523
 weights_core_near (n=17),Re,1,M3-T,8.415954614311588
 weights_core_near (n=17),Un,1,B0,12.516080462045663
@@ -4742,7 +4742,7 @@ weights_core_near (n=17),Re,2,M4-T,8.81566239098635
 weights_core_near (n=17),Re,2,M5-T,8.334450752387427
 weights_core_near (n=17),Re,2,M2-G1,8.60974275818934
 weights_core_near (n=17),Re,2,M2-L,8.652968148191958
-weights_core_near (n=17),Re,2,M2-S,8.561932195994341
+weights_core_near (n=17),Re,2,M2-S,8.307311477607334
 weights_core_near (n=17),Re,2,M3-U,8.230841397399825
 weights_core_near (n=17),Re,2,M3-T,8.211509512050132
 weights_core_near (n=17),Un,2,B0,11.41527505146133
@@ -4756,7 +4756,7 @@ weights_core_near (n=17),Un,2,M4-T,7.960211330031421
 weights_core_near (n=17),Un,2,M5-T,7.642419454195359
 weights_core_near (n=17),Un,2,M2-G1,8.383587123741064
 weights_core_near (n=17),Un,2,M2-L,8.44984126331526
-weights_core_near (n=17),Un,2,M2-S,8.426456596173152
+weights_core_near (n=17),Un,2,M2-S,8.152194700952316
 weights_core_near (n=17),Un,2,M3-U,7.580732936705438
 weights_core_near (n=17),Un,2,M3-T,7.5857685086424285
 weights_core_near (n=17),Ap,2,B0,12.254128998187303
@@ -4882,7 +4882,7 @@ weights_core_near (n=17),Ev,3,M4-T,7.837825482278272
 weights_core_near (n=17),Ev,3,M5-T,7.698741764003289
 weights_core_near (n=17),Ev,3,M2-G1,7.747176881345971
 weights_core_near (n=17),Ev,3,M2-L,7.629385224180366
-weights_core_near (n=17),Ev,3,M2-S,7.569695155593992
+weights_core_near (n=17),Ev,3,M2-S,7.5213407676266
 weights_core_near (n=17),Ev,3,M3-U,7.656427524596445
 weights_core_near (n=17),Ev,3,M3-T,7.662258245235672
 weights_core_near (n=17),Total,4,B0,11.2517052310136
@@ -4910,7 +4910,7 @@ weights_core_near (n=17),Re,4,M4-T,9.715705058853613
 weights_core_near (n=17),Re,4,M5-T,9.363319140836246
 weights_core_near (n=17),Re,4,M2-G1,10.084566999681055
 weights_core_near (n=17),Re,4,M2-L,9.146651378408166
-weights_core_near (n=17),Re,4,M2-S,9.489927150944718
+weights_core_near (n=17),Re,4,M2-S,8.930090937651347
 weights_core_near (n=17),Re,4,M3-U,9.667266845068568
 weights_core_near (n=17),Re,4,M3-T,9.643301845058488
 weights_core_near (n=17),Un,4,B0,13.675439167932835
@@ -4966,7 +4966,7 @@ weights_core_near (n=17),Ev,4,M4-T,8.267052311523722
 weights_core_near (n=17),Ev,4,M5-T,7.867277183844002
 weights_core_near (n=17),Ev,4,M2-G1,9.089867653076906
 weights_core_near (n=17),Ev,4,M2-L,8.359783020230475
-weights_core_near (n=17),Ev,4,M2-S,8.001303607919905
+weights_core_near (n=17),Ev,4,M2-S,8.109362794787858
 weights_core_near (n=17),Ev,4,M3-U,8.072922915080861
 weights_core_near (n=17),Ev,4,M3-T,8.061852085960089
 weights_core_near (n=17),Total,5,B0,9.66456395905203
@@ -4994,7 +4994,7 @@ weights_core_near (n=17),Re,5,M4-T,8.730661910793266
 weights_core_near (n=17),Re,5,M5-T,8.456287741352524
 weights_core_near (n=17),Re,5,M2-G1,9.874128722113829
 weights_core_near (n=17),Re,5,M2-L,8.945369453523304
-weights_core_near (n=17),Re,5,M2-S,8.7755474508498
+weights_core_near (n=17),Re,5,M2-S,9.026665261419135
 weights_core_near (n=17),Re,5,M3-U,8.151439665440849
 weights_core_near (n=17),Re,5,M3-T,8.137847845075477
 weights_core_near (n=17),Un,5,B0,11.870574159619165
@@ -5008,7 +5008,7 @@ weights_core_near (n=17),Un,5,M4-T,8.413390251490975
 weights_core_near (n=17),Un,5,M5-T,7.9263067525202775
 weights_core_near (n=17),Un,5,M2-G1,9.295316379952055
 weights_core_near (n=17),Un,5,M2-L,8.989200882876046
-weights_core_near (n=17),Un,5,M2-S,8.826617820217217
+weights_core_near (n=17),Un,5,M2-S,9.03954878603663
 weights_core_near (n=17),Un,5,M3-U,8.24985754943425
 weights_core_near (n=17),Un,5,M3-T,8.231933741717754
 weights_core_near (n=17),Ap,5,B0,13.122782358207996
@@ -5064,7 +5064,7 @@ weights_core_near (n=17),Total,6,M4-T,7.127541676997234
 weights_core_near (n=17),Total,6,M5-T,6.567100336360944
 weights_core_near (n=17),Total,6,M2-G1,7.792660690202327
 weights_core_near (n=17),Total,6,M2-L,5.947218080803494
-weights_core_near (n=17),Total,6,M2-S,6.205584648376495
+weights_core_near (n=17),Total,6,M2-S,6.107836462638178
 weights_core_near (n=17),Total,6,M3-U,6.7090597669628185
 weights_core_near (n=17),Total,6,M3-T,6.701340400664998
 weights_core_near (n=17),Re,6,B0,14.358425117633391
@@ -5078,7 +5078,7 @@ weights_core_near (n=17),Re,6,M4-T,10.199828949452627
 weights_core_near (n=17),Re,6,M5-T,9.51934664192472
 weights_core_near (n=17),Re,6,M2-G1,10.751242853479578
 weights_core_near (n=17),Re,6,M2-L,8.933174396594167
-weights_core_near (n=17),Re,6,M2-S,9.107112882347193
+weights_core_near (n=17),Re,6,M2-S,9.182513812857646
 weights_core_near (n=17),Re,6,M3-U,10.097680266140788
 weights_core_near (n=17),Re,6,M3-T,10.079488278062112
 weights_core_near (n=17),Un,6,B0,12.82683507229038
@@ -5092,7 +5092,7 @@ weights_core_near (n=17),Un,6,M4-T,11.060884217580547
 weights_core_near (n=17),Un,6,M5-T,10.173383620892185
 weights_core_near (n=17),Un,6,M2-G1,11.307281227713334
 weights_core_near (n=17),Un,6,M2-L,9.87729243920499
-weights_core_near (n=17),Un,6,M2-S,9.874465377529683
+weights_core_near (n=17),Un,6,M2-S,10.187709749140959
 weights_core_near (n=17),Un,6,M3-U,10.595889857917795
 weights_core_near (n=17),Un,6,M3-T,10.565040290599153
 weights_core_near (n=17),Ap,6,B0,13.26109588310513
@@ -5162,7 +5162,7 @@ weights_core_near (n=17),Re,7,M4-T,8.494508028108951
 weights_core_near (n=17),Re,7,M5-T,7.96023769101528
 weights_core_near (n=17),Re,7,M2-G1,8.345284654093595
 weights_core_near (n=17),Re,7,M2-L,8.342166336593834
-weights_core_near (n=17),Re,7,M2-S,7.988145738661692
+weights_core_near (n=17),Re,7,M2-S,8.115002025589128
 weights_core_near (n=17),Re,7,M3-U,8.294408694034027
 weights_core_near (n=17),Re,7,M3-T,8.261963385051779
 weights_core_near (n=17),Un,7,B0,13.233022123878944
@@ -5176,7 +5176,7 @@ weights_core_near (n=17),Un,7,M4-T,9.309239507516573
 weights_core_near (n=17),Un,7,M5-T,9.023720827802386
 weights_core_near (n=17),Un,7,M2-G1,10.672685130421671
 weights_core_near (n=17),Un,7,M2-L,9.72693607496309
-weights_core_near (n=17),Un,7,M2-S,9.808685030688276
+weights_core_near (n=17),Un,7,M2-S,9.67421994688938
 weights_core_near (n=17),Un,7,M3-U,9.268294896315824
 weights_core_near (n=17),Un,7,M3-T,9.24442885491022
 weights_core_near (n=17),Ap,7,B0,12.877153205792593
@@ -5190,7 +5190,7 @@ weights_core_near (n=17),Ap,7,M4-T,8.919157876857872
 weights_core_near (n=17),Ap,7,M5-T,8.99153734213474
 weights_core_near (n=17),Ap,7,M2-G1,9.508534789092487
 weights_core_near (n=17),Ap,7,M2-L,9.204527854145473
-weights_core_near (n=17),Ap,7,M2-S,9.255847341869146
+weights_core_near (n=17),Ap,7,M2-S,9.281813589011866
 weights_core_near (n=17),Ap,7,M3-U,9.084488920249822
 weights_core_near (n=17),Ap,7,M3-T,9.089477396826648
 weights_core_near (n=17),An,7,B0,12.312692663157467
@@ -5204,7 +5204,7 @@ weights_core_near (n=17),An,7,M4-T,8.406439461111132
 weights_core_near (n=17),An,7,M5-T,8.17124449164389
 weights_core_near (n=17),An,7,M2-G1,9.232589040001429
 weights_core_near (n=17),An,7,M2-L,8.653226566365328
-weights_core_near (n=17),An,7,M2-S,8.593154087893602
+weights_core_near (n=17),An,7,M2-S,8.10365639842903
 weights_core_near (n=17),An,7,M3-U,8.171987477745295
 weights_core_near (n=17),An,7,M3-T,8.175471187092345
 weights_core_near (n=17),Ev,7,B0,9.500248324915777
@@ -5232,7 +5232,7 @@ weights_core_near (n=17),Total,8,M4-T,6.561497954082116
 weights_core_near (n=17),Total,8,M5-T,6.287059640861931
 weights_core_near (n=17),Total,8,M2-G1,8.473115437823921
 weights_core_near (n=17),Total,8,M2-L,6.8586004898978885
-weights_core_near (n=17),Total,8,M2-S,6.427031669373528
+weights_core_near (n=17),Total,8,M2-S,6.386131755892836
 weights_core_near (n=17),Total,8,M3-U,6.210061168351957
 weights_core_near (n=17),Total,8,M3-T,6.217764378743243
 weights_core_near (n=17),Re,8,B0,12.718673852621082
@@ -5260,7 +5260,7 @@ weights_core_near (n=17),Un,8,M4-T,9.17603949569325
 weights_core_near (n=17),Un,8,M5-T,9.373606640396781
 weights_core_near (n=17),Un,8,M2-G1,11.290789228347096
 weights_core_near (n=17),Un,8,M2-L,9.816649632653343
-weights_core_near (n=17),Un,8,M2-S,9.900511464131311
+weights_core_near (n=17),Un,8,M2-S,9.841779590700446
 weights_core_near (n=17),Un,8,M3-U,9.503337449112497
 weights_core_near (n=17),Un,8,M3-T,9.495980379841976
 weights_core_near (n=17),Ap,8,B0,12.958423398867351
@@ -5358,7 +5358,7 @@ weights_core_near (n=17),Ap,9,M4-T,9.121905574509649
 weights_core_near (n=17),Ap,9,M5-T,8.741621626584028
 weights_core_near (n=17),Ap,9,M2-G1,9.052862262830056
 weights_core_near (n=17),Ap,9,M2-L,10.252420861343621
-weights_core_near (n=17),Ap,9,M2-S,9.189908187982002
+weights_core_near (n=17),Ap,9,M2-S,9.506165553796542
 weights_core_near (n=17),Ap,9,M3-U,8.876587374018312
 weights_core_near (n=17),Ap,9,M3-T,8.841643998408816
 weights_core_near (n=17),An,9,B0,11.7257271859998
@@ -5372,7 +5372,7 @@ weights_core_near (n=17),An,9,M4-T,9.113469566273315
 weights_core_near (n=17),An,9,M5-T,8.94111239848557
 weights_core_near (n=17),An,9,M2-G1,8.729912371777862
 weights_core_near (n=17),An,9,M2-L,9.197374389830074
-weights_core_near (n=17),An,9,M2-S,9.277223206906575
+weights_core_near (n=17),An,9,M2-S,9.650062992576919
 weights_core_near (n=17),An,9,M3-U,9.14541247929051
 weights_core_near (n=17),An,9,M3-T,9.108206617388806
 weights_core_near (n=17),Ev,9,B0,10.34077265198568
@@ -5400,7 +5400,7 @@ weights_core_near (n=17),Total,10,M4-T,6.5002666400615885
 weights_core_near (n=17),Total,10,M5-T,6.373888483157975
 weights_core_near (n=17),Total,10,M2-G1,7.996753597854986
 weights_core_near (n=17),Total,10,M2-L,6.309726719771395
-weights_core_near (n=17),Total,10,M2-S,6.26862900327296
+weights_core_near (n=17),Total,10,M2-S,6.162742829722617
 weights_core_near (n=17),Total,10,M3-U,6.3764250092149855
 weights_core_near (n=17),Total,10,M3-T,6.3764250092149855
 weights_core_near (n=17),Re,10,B0,11.810973894189745
@@ -5442,7 +5442,7 @@ weights_core_near (n=17),Ap,10,M4-T,9.921431306557626
 weights_core_near (n=17),Ap,10,M5-T,9.896352552084322
 weights_core_near (n=17),Ap,10,M2-G1,11.395864010020668
 weights_core_near (n=17),Ap,10,M2-L,9.79938491638026
-weights_core_near (n=17),Ap,10,M2-S,9.665423591258412
+weights_core_near (n=17),Ap,10,M2-S,9.874074887793828
 weights_core_near (n=17),Ap,10,M3-U,10.070181843683233
 weights_core_near (n=17),Ap,10,M3-T,10.070181843683233
 weights_core_near (n=17),An,10,B0,12.339269414942866
@@ -5512,7 +5512,7 @@ weights_core_near (n=17),Un,11,M4-T,9.68056836376906
 weights_core_near (n=17),Un,11,M5-T,9.327072726903861
 weights_core_near (n=17),Un,11,M2-G1,10.458942009870286
 weights_core_near (n=17),Un,11,M2-L,10.434180181646468
-weights_core_near (n=17),Un,11,M2-S,10.380165525338091
+weights_core_near (n=17),Un,11,M2-S,10.099183222417823
 weights_core_near (n=17),Un,11,M3-U,9.535455795300546
 weights_core_near (n=17),Un,11,M3-T,9.535455795300546
 weights_core_near (n=17),Ap,11,B0,14.58917069212117
@@ -5526,7 +5526,7 @@ weights_core_near (n=17),Ap,11,M4-T,10.10631674223314
 weights_core_near (n=17),Ap,11,M5-T,9.791905655975723
 weights_core_near (n=17),Ap,11,M2-G1,10.343126021937628
 weights_core_near (n=17),Ap,11,M2-L,10.79974697283597
-weights_core_near (n=17),Ap,11,M2-S,10.270262242968755
+weights_core_near (n=17),Ap,11,M2-S,9.936407262231585
 weights_core_near (n=17),Ap,11,M3-U,9.999302332958445
 weights_core_near (n=17),Ap,11,M3-T,9.999302332958445
 weights_core_near (n=17),An,11,B0,12.691662113712974
@@ -5666,7 +5666,7 @@ weights_core_near (n=17),Re,13,M4-T,9.626567820018943
 weights_core_near (n=17),Re,13,M5-T,9.216461398098556
 weights_core_near (n=17),Re,13,M2-G1,10.047584807017374
 weights_core_near (n=17),Re,13,M2-L,9.474275973547993
-weights_core_near (n=17),Re,13,M2-S,9.446906375829185
+weights_core_near (n=17),Re,13,M2-S,9.415178321534908
 weights_core_near (n=17),Re,13,M3-U,9.188848949466308
 weights_core_near (n=17),Re,13,M3-T,9.192128439562035
 weights_core_near (n=17),Un,13,B0,11.92532039004728
@@ -5694,7 +5694,7 @@ weights_core_near (n=17),Ap,13,M4-T,8.862829159443548
 weights_core_near (n=17),Ap,13,M5-T,8.970842379928008
 weights_core_near (n=17),Ap,13,M2-G1,9.028143870595676
 weights_core_near (n=17),Ap,13,M2-L,8.985564410591328
-weights_core_near (n=17),Ap,13,M2-S,8.81128760271796
+weights_core_near (n=17),Ap,13,M2-S,8.767333887040678
 weights_core_near (n=17),Ap,13,M3-U,9.212943980089815
 weights_core_near (n=17),Ap,13,M3-T,9.195833265736514
 weights_core_near (n=17),An,13,B0,10.427629486708483
@@ -5722,7 +5722,7 @@ weights_core_near (n=17),Ev,13,M4-T,7.5718457551459375
 weights_core_near (n=17),Ev,13,M5-T,7.4080308917807685
 weights_core_near (n=17),Ev,13,M2-G1,7.742229274718226
 weights_core_near (n=17),Ev,13,M2-L,7.799654005753228
-weights_core_near (n=17),Ev,13,M2-S,7.876784234622828
+weights_core_near (n=17),Ev,13,M2-S,7.626478035146411
 weights_core_near (n=17),Ev,13,M3-U,7.522195809007367
 weights_core_near (n=17),Ev,13,M3-T,7.498710388171411
 weights_core_near (n=17),Total,14,B0,9.66132096057536
@@ -5764,7 +5764,7 @@ weights_core_near (n=17),Un,14,M4-T,9.36589139819968
 weights_core_near (n=17),Un,14,M5-T,8.771999564428299
 weights_core_near (n=17),Un,14,M2-G1,10.26680184355827
 weights_core_near (n=17),Un,14,M2-L,9.14112580358406
-weights_core_near (n=17),Un,14,M2-S,9.1494187159163
+weights_core_near (n=17),Un,14,M2-S,9.097936219062035
 weights_core_near (n=17),Un,14,M3-U,8.793369910096676
 weights_core_near (n=17),Un,14,M3-T,8.781876118946899
 weights_core_near (n=17),Ap,14,B0,12.134550264026894
@@ -5792,7 +5792,7 @@ weights_core_near (n=17),An,14,M4-T,8.637032053483978
 weights_core_near (n=17),An,14,M5-T,8.061384141645338
 weights_core_near (n=17),An,14,M2-G1,8.754929187738137
 weights_core_near (n=17),An,14,M2-L,8.758464973677906
-weights_core_near (n=17),An,14,M2-S,8.60623485634007
+weights_core_near (n=17),An,14,M2-S,8.315179537336368
 weights_core_near (n=17),An,14,M3-U,8.215603283433182
 weights_core_near (n=17),An,14,M3-T,8.22645361513173
 weights_core_near (n=17),Ev,14,B0,9.257074785872826
@@ -5848,7 +5848,7 @@ weights_core_near (n=17),Un,15,M4-T,9.411564991039967
 weights_core_near (n=17),Un,15,M5-T,8.751539177452694
 weights_core_near (n=17),Un,15,M2-G1,9.948204044835595
 weights_core_near (n=17),Un,15,M2-L,9.265656394151435
-weights_core_near (n=17),Un,15,M2-S,9.41126970420589
+weights_core_near (n=17),Un,15,M2-S,9.204757884681511
 weights_core_near (n=17),Un,15,M3-U,8.85208654990665
 weights_core_near (n=17),Un,15,M3-T,8.81347006758946
 weights_core_near (n=17),Ap,15,B0,12.753010407734477
@@ -5862,7 +5862,7 @@ weights_core_near (n=17),Ap,15,M4-T,10.177675677522782
 weights_core_near (n=17),Ap,15,M5-T,9.52789973427733
 weights_core_near (n=17),Ap,15,M2-G1,10.325971382335057
 weights_core_near (n=17),Ap,15,M2-L,10.291253528527744
-weights_core_near (n=17),Ap,15,M2-S,10.389177095964683
+weights_core_near (n=17),Ap,15,M2-S,9.97540117791853
 weights_core_near (n=17),Ap,15,M3-U,9.826963762520704
 weights_core_near (n=17),Ap,15,M3-T,9.79892921162071
 weights_core_near (n=17),An,15,B0,10.854185556163808
@@ -5932,7 +5932,7 @@ weights_core_near (n=17),Un,16,M4-T,9.42426392040151
 weights_core_near (n=17),Un,16,M5-T,9.314595668533881
 weights_core_near (n=17),Un,16,M2-G1,10.408097824247564
 weights_core_near (n=17),Un,16,M2-L,9.786794480658639
-weights_core_near (n=17),Un,16,M2-S,9.40074348379723
+weights_core_near (n=17),Un,16,M2-S,9.374108154872493
 weights_core_near (n=17),Un,16,M3-U,9.375210670724867
 weights_core_near (n=17),Un,16,M3-T,9.375210670724867
 weights_core_near (n=17),Ap,16,B0,13.442382528478714
@@ -5960,7 +5960,7 @@ weights_core_near (n=17),An,16,M4-T,9.468695474665319
 weights_core_near (n=17),An,16,M5-T,9.37917831335058
 weights_core_near (n=17),An,16,M2-G1,10.428805076409605
 weights_core_near (n=17),An,16,M2-L,9.193346501890574
-weights_core_near (n=17),An,16,M2-S,9.2758957399957
+weights_core_near (n=17),An,16,M2-S,9.163756505357686
 weights_core_near (n=17),An,16,M3-U,9.287139194643421
 weights_core_near (n=17),An,16,M3-T,9.285775913374687
 weights_core_near (n=17),Ev,16,B0,9.620515542096307
@@ -5988,7 +5988,7 @@ weights_core_near (n=17),Total,17,M4-T,6.491413335170197
 weights_core_near (n=17),Total,17,M5-T,5.778577296992691
 weights_core_near (n=17),Total,17,M2-G1,6.8957961755811095
 weights_core_near (n=17),Total,17,M2-L,5.605530688876958
-weights_core_near (n=17),Total,17,M2-S,5.674735715948934
+weights_core_near (n=17),Total,17,M2-S,5.7052971295417505
 weights_core_near (n=17),Total,17,M3-U,5.894750574968826
 weights_core_near (n=17),Total,17,M3-T,5.882216747655491
 weights_core_near (n=17),Re,17,B0,12.66724720891972
@@ -6016,7 +6016,7 @@ weights_core_near (n=17),Un,17,M4-T,9.468729477856956
 weights_core_near (n=17),Un,17,M5-T,9.265678395216018
 weights_core_near (n=17),Un,17,M2-G1,10.738441674622804
 weights_core_near (n=17),Un,17,M2-L,9.206799007478095
-weights_core_near (n=17),Un,17,M2-S,9.17942154291664
+weights_core_near (n=17),Un,17,M2-S,9.285014770113396
 weights_core_near (n=17),Un,17,M3-U,9.445827735247454
 weights_core_near (n=17),Un,17,M3-T,9.442266192469328
 weights_core_near (n=17),Ap,17,B0,10.947964645360734
@@ -6044,7 +6044,7 @@ weights_core_near (n=17),An,17,M4-T,7.9493322554577395
 weights_core_near (n=17),An,17,M5-T,7.70415430967909
 weights_core_near (n=17),An,17,M2-G1,8.635200787461494
 weights_core_near (n=17),An,17,M2-L,8.119139247122469
-weights_core_near (n=17),An,17,M2-S,8.071005017613704
+weights_core_near (n=17),An,17,M2-S,8.161967376625526
 weights_core_near (n=17),An,17,M3-U,7.8248305331459465
 weights_core_near (n=17),An,17,M3-T,7.799318866431354
 weights_core_near (n=17),Ev,17,B0,9.997185471417982
@@ -6100,7 +6100,7 @@ weights_core_near (n=17),Un,18,M4-T,9.184741978725224
 weights_core_near (n=17),Un,18,M5-T,9.050352899534772
 weights_core_near (n=17),Un,18,M2-G1,10.996123949620483
 weights_core_near (n=17),Un,18,M2-L,10.275846453965992
-weights_core_near (n=17),Un,18,M2-S,10.069889586387074
+weights_core_near (n=17),Un,18,M2-S,10.202715692967491
 weights_core_near (n=17),Un,18,M3-U,9.284862590070043
 weights_core_near (n=17),Un,18,M3-T,9.270715965212151
 weights_core_near (n=17),Ap,18,B0,13.766232499085417
@@ -6128,7 +6128,7 @@ weights_core_near (n=17),An,18,M4-T,8.196794657016783
 weights_core_near (n=17),An,18,M5-T,8.132351174721986
 weights_core_near (n=17),An,18,M2-G1,9.367944682225637
 weights_core_near (n=17),An,18,M2-L,8.917744408562765
-weights_core_near (n=17),An,18,M2-S,8.765320882109823
+weights_core_near (n=17),An,18,M2-S,8.693255742599378
 weights_core_near (n=17),An,18,M3-U,8.200074835999274
 weights_core_near (n=17),An,18,M3-T,8.174013686174069
 weights_core_near (n=17),Ev,18,B0,10.298081018936552
@@ -6142,7 +6142,7 @@ weights_core_near (n=17),Ev,18,M4-T,7.436509579800272
 weights_core_near (n=17),Ev,18,M5-T,7.35113243983291
 weights_core_near (n=17),Ev,18,M2-G1,8.413376097870973
 weights_core_near (n=17),Ev,18,M2-L,7.556350284641818
-weights_core_near (n=17),Ev,18,M2-S,7.745977058569102
+weights_core_near (n=17),Ev,18,M2-S,7.520183202263739
 weights_core_near (n=17),Ev,18,M3-U,7.448788233964168
 weights_core_near (n=17),Ev,18,M3-T,7.434837277489533
 weights_core_near (n=17),Total,19,B0,10.806586297228439
@@ -6156,7 +6156,7 @@ weights_core_near (n=17),Total,19,M4-T,6.301970903377789
 weights_core_near (n=17),Total,19,M5-T,6.160145039142014
 weights_core_near (n=17),Total,19,M2-G1,6.733242842387549
 weights_core_near (n=17),Total,19,M2-L,6.220497844864541
-weights_core_near (n=17),Total,19,M2-S,6.440243885297129
+weights_core_near (n=17),Total,19,M2-S,6.430349674930047
 weights_core_near (n=17),Total,19,M3-U,6.149659728115524
 weights_core_near (n=17),Total,19,M3-T,6.159926476446205
 weights_core_near (n=17),Re,19,B0,13.96526045447082
@@ -6170,7 +6170,7 @@ weights_core_near (n=17),Re,19,M4-T,10.057007911026021
 weights_core_near (n=17),Re,19,M5-T,9.839404138849758
 weights_core_near (n=17),Re,19,M2-G1,10.63414844098607
 weights_core_near (n=17),Re,19,M2-L,10.348477254511804
-weights_core_near (n=17),Re,19,M2-S,10.799539187983783
+weights_core_near (n=17),Re,19,M2-S,11.148814380697809
 weights_core_near (n=17),Re,19,M3-U,9.634715869069307
 weights_core_near (n=17),Re,19,M3-T,9.644042692047744
 weights_core_near (n=17),Un,19,B0,12.36638799810046
@@ -6198,7 +6198,7 @@ weights_core_near (n=17),Ap,19,M4-T,9.591366983539228
 weights_core_near (n=17),Ap,19,M5-T,9.463243531795202
 weights_core_near (n=17),Ap,19,M2-G1,9.188684336464739
 weights_core_near (n=17),Ap,19,M2-L,9.541574749182297
-weights_core_near (n=17),Ap,19,M2-S,9.263360766534584
+weights_core_near (n=17),Ap,19,M2-S,9.574906298375295
 weights_core_near (n=17),Ap,19,M3-U,9.526830579257467
 weights_core_near (n=17),Ap,19,M3-T,9.498903111251483
 weights_core_near (n=17),An,19,B0,13.265472941955325
@@ -6282,7 +6282,7 @@ weights_core_near (n=17),Ap,20,M4-T,9.457827038861831
 weights_core_near (n=17),Ap,20,M5-T,9.208483372213413
 weights_core_near (n=17),Ap,20,M2-G1,9.196997927623089
 weights_core_near (n=17),Ap,20,M2-L,9.113268132254566
-weights_core_near (n=17),Ap,20,M2-S,9.2702333881565
+weights_core_near (n=17),Ap,20,M2-S,9.05736577019408
 weights_core_near (n=17),Ap,20,M3-U,9.504679989812699
 weights_core_near (n=17),Ap,20,M3-T,9.504679989812699
 weights_core_near (n=17),An,20,B0,12.904697161797396
@@ -6296,7 +6296,7 @@ weights_core_near (n=17),An,20,M4-T,8.394552126300105
 weights_core_near (n=17),An,20,M5-T,8.462613191333435
 weights_core_near (n=17),An,20,M2-G1,9.383863617421866
 weights_core_near (n=17),An,20,M2-L,9.081469369745765
-weights_core_near (n=17),An,20,M2-S,9.06867363540172
+weights_core_near (n=17),An,20,M2-S,8.732399846060488
 weights_core_near (n=17),An,20,M3-U,8.639051536013195
 weights_core_near (n=17),An,20,M3-T,8.616812905643021
 weights_core_near (n=17),Ev,20,B0,10.127211342738875
@@ -6324,7 +6324,7 @@ weights_core_near (n=17),Total,21,M4-T,5.737620090530126
 weights_core_near (n=17),Total,21,M5-T,5.524590696276654
 weights_core_near (n=17),Total,21,M2-G1,6.593656373665838
 weights_core_near (n=17),Total,21,M2-L,5.948920386950294
-weights_core_near (n=17),Total,21,M2-S,5.974171040023234
+weights_core_near (n=17),Total,21,M2-S,6.070164655173208
 weights_core_near (n=17),Total,21,M3-U,5.479331936816602
 weights_core_near (n=17),Total,21,M3-T,5.464152154450618
 weights_core_near (n=17),Re,21,B0,12.701702154789361
@@ -6366,7 +6366,7 @@ weights_core_near (n=17),Ap,21,M4-T,8.57858637876437
 weights_core_near (n=17),Ap,21,M5-T,8.414782420886821
 weights_core_near (n=17),Ap,21,M2-G1,9.978357809909511
 weights_core_near (n=17),Ap,21,M2-L,10.157282313026165
-weights_core_near (n=17),Ap,21,M2-S,9.41725157223472
+weights_core_near (n=17),Ap,21,M2-S,9.150154600417132
 weights_core_near (n=17),Ap,21,M3-U,8.528963693279724
 weights_core_near (n=17),Ap,21,M3-T,8.509778997356193
 weights_core_near (n=17),An,21,B0,12.112152588259507
@@ -6380,7 +6380,7 @@ weights_core_near (n=17),An,21,M4-T,8.854275359714226
 weights_core_near (n=17),An,21,M5-T,8.786543641689553
 weights_core_near (n=17),An,21,M2-G1,9.923473636149673
 weights_core_near (n=17),An,21,M2-L,9.43097472902179
-weights_core_near (n=17),An,21,M2-S,8.80182294452103
+weights_core_near (n=17),An,21,M2-S,8.92915889151114
 weights_core_near (n=17),An,21,M3-U,8.700955781573981
 weights_core_near (n=17),An,21,M3-T,8.72146272179196
 weights_core_near (n=17),Ev,21,B0,10.195183760996645
@@ -6408,7 +6408,7 @@ weights_core_near (n=17),Total,22,M4-T,6.024211539933425
 weights_core_near (n=17),Total,22,M5-T,5.370673592882927
 weights_core_near (n=17),Total,22,M2-G1,6.145655464536669
 weights_core_near (n=17),Total,22,M2-L,5.437225514763528
-weights_core_near (n=17),Total,22,M2-S,5.446107191213036
+weights_core_near (n=17),Total,22,M2-S,5.407929050372035
 weights_core_near (n=17),Total,22,M3-U,5.340037547505604
 weights_core_near (n=17),Total,22,M3-T,5.340037547505604
 weights_core_near (n=17),Re,22,B0,12.52799911558866
@@ -6436,7 +6436,7 @@ weights_core_near (n=17),Un,22,M4-T,8.989370900578928
 weights_core_near (n=17),Un,22,M5-T,8.491769568616183
 weights_core_near (n=17),Un,22,M2-G1,9.998787794588832
 weights_core_near (n=17),Un,22,M2-L,9.465216269339644
-weights_core_near (n=17),Un,22,M2-S,9.22730711596292
+weights_core_near (n=17),Un,22,M2-S,9.138971080576315
 weights_core_near (n=17),Un,22,M3-U,8.533519555834076
 weights_core_near (n=17),Un,22,M3-T,8.533519555834076
 weights_core_near (n=17),Ap,22,B0,13.146957463695122
@@ -6478,7 +6478,7 @@ weights_core_near (n=17),Ev,22,M4-T,7.523226857033979
 weights_core_near (n=17),Ev,22,M5-T,7.4252742905095115
 weights_core_near (n=17),Ev,22,M2-G1,7.506796266411811
 weights_core_near (n=17),Ev,22,M2-L,7.372440316468949
-weights_core_near (n=17),Ev,22,M2-S,7.402379376229097
+weights_core_near (n=17),Ev,22,M2-S,7.689846543849608
 weights_core_near (n=17),Ev,22,M3-U,7.221600366666188
 weights_core_near (n=17),Ev,22,M3-T,7.220342891535266
 weights_core_near (n=17),Total,23,B0,10.053007470798615
@@ -6492,7 +6492,7 @@ weights_core_near (n=17),Total,23,M4-T,6.206893396532205
 weights_core_near (n=17),Total,23,M5-T,6.0740326011473496
 weights_core_near (n=17),Total,23,M2-G1,7.779549307077017
 weights_core_near (n=17),Total,23,M2-L,6.668318513326621
-weights_core_near (n=17),Total,23,M2-S,6.418415172685522
+weights_core_near (n=17),Total,23,M2-S,6.1964036725752845
 weights_core_near (n=17),Total,23,M3-U,6.3247474577718545
 weights_core_near (n=17),Total,23,M3-T,6.3247474577718545
 weights_core_near (n=17),Re,23,B0,12.196410379800646
@@ -6562,7 +6562,7 @@ weights_core_near (n=17),Ev,23,M4-T,7.887935888767577
 weights_core_near (n=17),Ev,23,M5-T,7.803790100458329
 weights_core_near (n=17),Ev,23,M2-G1,8.890148095205026
 weights_core_near (n=17),Ev,23,M2-L,8.120490348190447
-weights_core_near (n=17),Ev,23,M2-S,7.930302484449585
+weights_core_near (n=17),Ev,23,M2-S,7.991651900042299
 weights_core_near (n=17),Ev,23,M3-U,7.862262137773617
 weights_core_near (n=17),Ev,23,M3-T,7.862262137773617
 weights_core_near (n=17),Total,24,B0,9.600615650307669
@@ -6590,7 +6590,7 @@ weights_core_near (n=17),Re,24,M4-T,9.69036600811873
 weights_core_near (n=17),Re,24,M5-T,9.736816157418977
 weights_core_near (n=17),Re,24,M2-G1,11.33461655879985
 weights_core_near (n=17),Re,24,M2-L,9.589983461546613
-weights_core_near (n=17),Re,24,M2-S,9.618194997874621
+weights_core_near (n=17),Re,24,M2-S,9.681645866946445
 weights_core_near (n=17),Re,24,M3-U,10.029613651652344
 weights_core_near (n=17),Re,24,M3-T,10.025856723399329
 weights_core_near (n=17),Un,24,B0,11.138877518436871
@@ -6604,7 +6604,7 @@ weights_core_near (n=17),Un,24,M4-T,10.53940688839507
 weights_core_near (n=17),Un,24,M5-T,9.363620726247555
 weights_core_near (n=17),Un,24,M2-G1,11.787608925843623
 weights_core_near (n=17),Un,24,M2-L,9.66450992694475
-weights_core_near (n=17),Un,24,M2-S,11.787608925843623
+weights_core_near (n=17),Un,24,M2-S,12.033374008321683
 weights_core_near (n=17),Un,24,M3-U,10.216876335246281
 weights_core_near (n=17),Un,24,M3-T,10.210397855596652
 weights_core_near (n=17),Ap,24,B0,13.349143545911542
@@ -6660,7 +6660,7 @@ loo_R001,Total,0,M4-T,6.248166077922916
 loo_R001,Total,0,M5-T,5.812470720168081
 loo_R001,Total,0,M2-G1,7.315763971203779
 loo_R001,Total,0,M2-L,5.962550105964509
-loo_R001,Total,0,M2-S,5.991868817617391
+loo_R001,Total,0,M2-S,5.7882617421144555
 loo_R001,Total,0,M3-U,5.899021816649616
 loo_R001,Total,0,M3-T,5.871190156427498
 loo_R001,Total,1,B0,9.457615413885382
@@ -6744,7 +6744,7 @@ loo_R001,Total,6,M4-T,7.225519645264085
 loo_R001,Total,6,M5-T,6.57528055160096
 loo_R001,Total,6,M2-G1,7.792660690202327
 loo_R001,Total,6,M2-L,5.947218080803494
-loo_R001,Total,6,M2-S,6.205584648376495
+loo_R001,Total,6,M2-S,6.107836462638178
 loo_R001,Total,6,M3-U,6.7090597669628185
 loo_R001,Total,6,M3-T,6.692364761635259
 loo_R001,Total,7,B0,10.659610922933611
@@ -6772,7 +6772,7 @@ loo_R001,Total,8,M4-T,6.607552974492992
 loo_R001,Total,8,M5-T,6.249849676753195
 loo_R001,Total,8,M2-G1,8.473115437823921
 loo_R001,Total,8,M2-L,6.8586004898978885
-loo_R001,Total,8,M2-S,6.427031669373528
+loo_R001,Total,8,M2-S,6.386131755892836
 loo_R001,Total,8,M3-U,6.210061168351957
 loo_R001,Total,8,M3-T,6.210061168351957
 loo_R001,Total,9,B0,10.202394615152436
@@ -6800,7 +6800,7 @@ loo_R001,Total,10,M4-T,6.561226538555123
 loo_R001,Total,10,M5-T,6.368753235015336
 loo_R001,Total,10,M2-G1,7.996753597854986
 loo_R001,Total,10,M2-L,6.309726719771395
-loo_R001,Total,10,M2-S,6.26862900327296
+loo_R001,Total,10,M2-S,6.162742829722617
 loo_R001,Total,10,M3-U,6.3764250092149855
 loo_R001,Total,10,M3-T,6.3764250092149855
 loo_R001,Total,11,B0,11.545339513473774
@@ -6898,7 +6898,7 @@ loo_R001,Total,17,M4-T,6.5336839587107916
 loo_R001,Total,17,M5-T,5.780738159309794
 loo_R001,Total,17,M2-G1,6.8957961755811095
 loo_R001,Total,17,M2-L,5.605530688876958
-loo_R001,Total,17,M2-S,5.674735715948934
+loo_R001,Total,17,M2-S,5.7052971295417505
 loo_R001,Total,17,M3-U,5.894750574968826
 loo_R001,Total,17,M3-T,5.881849018171086
 loo_R001,Total,18,B0,10.738795397351929
@@ -6926,7 +6926,7 @@ loo_R001,Total,19,M4-T,6.338897298604392
 loo_R001,Total,19,M5-T,6.151708014984987
 loo_R001,Total,19,M2-G1,6.733242842387549
 loo_R001,Total,19,M2-L,6.220497844864541
-loo_R001,Total,19,M2-S,6.440243885297129
+loo_R001,Total,19,M2-S,6.430349674930047
 loo_R001,Total,19,M3-U,6.149659728115524
 loo_R001,Total,19,M3-T,6.158056922381462
 loo_R001,Total,20,B0,11.213565511234888
@@ -6954,7 +6954,7 @@ loo_R001,Total,21,M4-T,5.80314737770876
 loo_R001,Total,21,M5-T,5.508276284458076
 loo_R001,Total,21,M2-G1,6.593656373665838
 loo_R001,Total,21,M2-L,5.948920386950294
-loo_R001,Total,21,M2-S,5.974171040023234
+loo_R001,Total,21,M2-S,6.070164655173208
 loo_R001,Total,21,M3-U,5.479331936816602
 loo_R001,Total,21,M3-T,5.464908874611448
 loo_R001,Total,22,B0,9.985928950543082
@@ -6968,7 +6968,7 @@ loo_R001,Total,22,M4-T,6.0976104881778
 loo_R001,Total,22,M5-T,5.374522647896886
 loo_R001,Total,22,M2-G1,6.145655464536669
 loo_R001,Total,22,M2-L,5.437225514763528
-loo_R001,Total,22,M2-S,5.446107191213036
+loo_R001,Total,22,M2-S,5.407929050372035
 loo_R001,Total,22,M3-U,5.340037547505604
 loo_R001,Total,22,M3-T,5.340037547505604
 loo_R001,Total,23,B0,10.053007470798615
@@ -6982,7 +6982,7 @@ loo_R001,Total,23,M4-T,6.272843820943928
 loo_R001,Total,23,M5-T,6.088848270877718
 loo_R001,Total,23,M2-G1,7.779549307077017
 loo_R001,Total,23,M2-L,6.668318513326621
-loo_R001,Total,23,M2-S,6.418415172685522
+loo_R001,Total,23,M2-S,6.1964036725752845
 loo_R001,Total,23,M3-U,6.3247474577718545
 loo_R001,Total,23,M3-T,6.3247474577718545
 loo_R001,Total,24,B0,9.600615650307669
@@ -7010,7 +7010,7 @@ loo_R010,Total,0,M4-T,6.283209623217965
 loo_R010,Total,0,M5-T,5.798585872055372
 loo_R010,Total,0,M2-G1,7.315763971203779
 loo_R010,Total,0,M2-L,5.962550105964509
-loo_R010,Total,0,M2-S,5.991868817617391
+loo_R010,Total,0,M2-S,5.7882617421144555
 loo_R010,Total,0,M3-U,5.899021816649616
 loo_R010,Total,0,M3-T,5.879662440158779
 loo_R010,Total,1,B0,9.457615413885382
@@ -7094,7 +7094,7 @@ loo_R010,Total,6,M4-T,7.306053606081862
 loo_R010,Total,6,M5-T,6.581575884124406
 loo_R010,Total,6,M2-G1,7.792660690202327
 loo_R010,Total,6,M2-L,5.947218080803494
-loo_R010,Total,6,M2-S,6.205584648376495
+loo_R010,Total,6,M2-S,6.107836462638178
 loo_R010,Total,6,M3-U,6.7090597669628185
 loo_R010,Total,6,M3-T,6.705966443685201
 loo_R010,Total,7,B0,10.659610922933611
@@ -7122,7 +7122,7 @@ loo_R010,Total,8,M4-T,6.6654300232065395
 loo_R010,Total,8,M5-T,6.24292615224968
 loo_R010,Total,8,M2-G1,8.473115437823921
 loo_R010,Total,8,M2-L,6.8586004898978885
-loo_R010,Total,8,M2-S,6.427031669373528
+loo_R010,Total,8,M2-S,6.386131755892836
 loo_R010,Total,8,M3-U,6.210061168351957
 loo_R010,Total,8,M3-T,6.217593367874088
 loo_R010,Total,9,B0,10.202394615152436
@@ -7150,7 +7150,7 @@ loo_R010,Total,10,M4-T,6.6304787186315775
 loo_R010,Total,10,M5-T,6.320721900224672
 loo_R010,Total,10,M2-G1,7.996753597854986
 loo_R010,Total,10,M2-L,6.309726719771395
-loo_R010,Total,10,M2-S,6.26862900327296
+loo_R010,Total,10,M2-S,6.162742829722617
 loo_R010,Total,10,M3-U,6.3764250092149855
 loo_R010,Total,10,M3-T,6.3764250092149855
 loo_R010,Total,11,B0,11.545339513473774
@@ -7248,7 +7248,7 @@ loo_R010,Total,17,M4-T,6.625382294704347
 loo_R010,Total,17,M5-T,5.79023320106164
 loo_R010,Total,17,M2-G1,6.8957961755811095
 loo_R010,Total,17,M2-L,5.605530688876958
-loo_R010,Total,17,M2-S,5.674735715948934
+loo_R010,Total,17,M2-S,5.7052971295417505
 loo_R010,Total,17,M3-U,5.894750574968826
 loo_R010,Total,17,M3-T,5.881712716085973
 loo_R010,Total,18,B0,10.738795397351929
@@ -7276,7 +7276,7 @@ loo_R010,Total,19,M4-T,6.376618811270286
 loo_R010,Total,19,M5-T,6.1528165411510445
 loo_R010,Total,19,M2-G1,6.733242842387549
 loo_R010,Total,19,M2-L,6.220497844864541
-loo_R010,Total,19,M2-S,6.440243885297129
+loo_R010,Total,19,M2-S,6.430349674930047
 loo_R010,Total,19,M3-U,6.149659728115524
 loo_R010,Total,19,M3-T,6.157153201562382
 loo_R010,Total,20,B0,11.213565511234888
@@ -7304,7 +7304,7 @@ loo_R010,Total,21,M4-T,5.869959675302768
 loo_R010,Total,21,M5-T,5.5110224894299735
 loo_R010,Total,21,M2-G1,6.593656373665838
 loo_R010,Total,21,M2-L,5.948920386950294
-loo_R010,Total,21,M2-S,5.974171040023234
+loo_R010,Total,21,M2-S,6.070164655173208
 loo_R010,Total,21,M3-U,5.479331936816602
 loo_R010,Total,21,M3-T,5.465707692935881
 loo_R010,Total,22,B0,9.985928950543082
@@ -7318,7 +7318,7 @@ loo_R010,Total,22,M4-T,6.157794894107582
 loo_R010,Total,22,M5-T,5.383109276903997
 loo_R010,Total,22,M2-G1,6.145655464536669
 loo_R010,Total,22,M2-L,5.437225514763528
-loo_R010,Total,22,M2-S,5.446107191213036
+loo_R010,Total,22,M2-S,5.407929050372035
 loo_R010,Total,22,M3-U,5.340037547505604
 loo_R010,Total,22,M3-T,5.340037547505604
 loo_R010,Total,23,B0,10.053007470798615
@@ -7332,7 +7332,7 @@ loo_R010,Total,23,M4-T,6.293468818662501
 loo_R010,Total,23,M5-T,6.080890196841625
 loo_R010,Total,23,M2-G1,7.779549307077017
 loo_R010,Total,23,M2-L,6.668318513326621
-loo_R010,Total,23,M2-S,6.418415172685522
+loo_R010,Total,23,M2-S,6.1964036725752845
 loo_R010,Total,23,M3-U,6.3247474577718545
 loo_R010,Total,23,M3-T,6.3247474577718545
 loo_R010,Total,24,B0,9.600615650307669
@@ -7360,7 +7360,7 @@ loo_R011,Total,0,M4-T,6.251920461306951
 loo_R011,Total,0,M5-T,5.807946042243777
 loo_R011,Total,0,M2-G1,7.315763971203779
 loo_R011,Total,0,M2-L,5.962550105964509
-loo_R011,Total,0,M2-S,5.991868817617391
+loo_R011,Total,0,M2-S,5.7882617421144555
 loo_R011,Total,0,M3-U,5.899021816649616
 loo_R011,Total,0,M3-T,5.871446529376316
 loo_R011,Total,1,B0,9.457615413885382
@@ -7444,7 +7444,7 @@ loo_R011,Total,6,M4-T,7.24002723354201
 loo_R011,Total,6,M5-T,6.573882332581843
 loo_R011,Total,6,M2-G1,7.792660690202327
 loo_R011,Total,6,M2-L,5.947218080803494
-loo_R011,Total,6,M2-S,6.205584648376495
+loo_R011,Total,6,M2-S,6.107836462638178
 loo_R011,Total,6,M3-U,6.7090597669628185
 loo_R011,Total,6,M3-T,6.691621258108498
 loo_R011,Total,7,B0,10.659610922933611
@@ -7472,7 +7472,7 @@ loo_R011,Total,8,M4-T,6.610121682490033
 loo_R011,Total,8,M5-T,6.2452366965176065
 loo_R011,Total,8,M2-G1,8.473115437823921
 loo_R011,Total,8,M2-L,6.8586004898978885
-loo_R011,Total,8,M2-S,6.427031669373528
+loo_R011,Total,8,M2-S,6.386131755892836
 loo_R011,Total,8,M3-U,6.210061168351957
 loo_R011,Total,8,M3-T,6.210061168351957
 loo_R011,Total,9,B0,10.202394615152436
@@ -7500,7 +7500,7 @@ loo_R011,Total,10,M4-T,6.556288076035143
 loo_R011,Total,10,M5-T,6.367737620275846
 loo_R011,Total,10,M2-G1,7.996753597854986
 loo_R011,Total,10,M2-L,6.309726719771395
-loo_R011,Total,10,M2-S,6.26862900327296
+loo_R011,Total,10,M2-S,6.162742829722617
 loo_R011,Total,10,M3-U,6.3764250092149855
 loo_R011,Total,10,M3-T,6.3764250092149855
 loo_R011,Total,11,B0,11.545339513473774
@@ -7598,7 +7598,7 @@ loo_R011,Total,17,M4-T,6.561750648739528
 loo_R011,Total,17,M5-T,5.783840289503956
 loo_R011,Total,17,M2-G1,6.8957961755811095
 loo_R011,Total,17,M2-L,5.605530688876958
-loo_R011,Total,17,M2-S,5.674735715948934
+loo_R011,Total,17,M2-S,5.7052971295417505
 loo_R011,Total,17,M3-U,5.894750574968826
 loo_R011,Total,17,M3-T,5.882232781605759
 loo_R011,Total,18,B0,10.738795397351929
@@ -7626,7 +7626,7 @@ loo_R011,Total,19,M4-T,6.353103241987836
 loo_R011,Total,19,M5-T,6.152387791689231
 loo_R011,Total,19,M2-G1,6.733242842387549
 loo_R011,Total,19,M2-L,6.220497844864541
-loo_R011,Total,19,M2-S,6.440243885297129
+loo_R011,Total,19,M2-S,6.430349674930047
 loo_R011,Total,19,M3-U,6.149659728115524
 loo_R011,Total,19,M3-T,6.157978616460815
 loo_R011,Total,20,B0,11.213565511234888
@@ -7654,7 +7654,7 @@ loo_R011,Total,21,M4-T,5.812620023069661
 loo_R011,Total,21,M5-T,5.513712171244037
 loo_R011,Total,21,M2-G1,6.593656373665838
 loo_R011,Total,21,M2-L,5.948920386950294
-loo_R011,Total,21,M2-S,5.974171040023234
+loo_R011,Total,21,M2-S,6.070164655173208
 loo_R011,Total,21,M3-U,5.479331936816602
 loo_R011,Total,21,M3-T,5.465134035356597
 loo_R011,Total,22,B0,9.985928950543082
@@ -7668,7 +7668,7 @@ loo_R011,Total,22,M4-T,6.121478963199829
 loo_R011,Total,22,M5-T,5.372621113105982
 loo_R011,Total,22,M2-G1,6.145655464536669
 loo_R011,Total,22,M2-L,5.437225514763528
-loo_R011,Total,22,M2-S,5.446107191213036
+loo_R011,Total,22,M2-S,5.407929050372035
 loo_R011,Total,22,M3-U,5.340037547505604
 loo_R011,Total,22,M3-T,5.340037547505604
 loo_R011,Total,23,B0,10.053007470798615
@@ -7682,7 +7682,7 @@ loo_R011,Total,23,M4-T,6.269845756594613
 loo_R011,Total,23,M5-T,6.085288609451098
 loo_R011,Total,23,M2-G1,7.779549307077017
 loo_R011,Total,23,M2-L,6.668318513326621
-loo_R011,Total,23,M2-S,6.418415172685522
+loo_R011,Total,23,M2-S,6.1964036725752845
 loo_R011,Total,23,M3-U,6.3247474577718545
 loo_R011,Total,23,M3-T,6.3247474577718545
 loo_R011,Total,24,B0,9.600615650307669
@@ -7710,7 +7710,7 @@ loo_R021,Total,0,M4-T,6.268095270478001
 loo_R021,Total,0,M5-T,5.823957961583397
 loo_R021,Total,0,M2-G1,7.315763971203779
 loo_R021,Total,0,M2-L,5.962550105964509
-loo_R021,Total,0,M2-S,5.991868817617391
+loo_R021,Total,0,M2-S,5.7882617421144555
 loo_R021,Total,0,M3-U,5.899021816649616
 loo_R021,Total,0,M3-T,5.880844314548913
 loo_R021,Total,1,B0,9.457615413885382
@@ -7794,7 +7794,7 @@ loo_R021,Total,6,M4-T,7.276257306612059
 loo_R021,Total,6,M5-T,6.578134980534141
 loo_R021,Total,6,M2-G1,7.792660690202327
 loo_R021,Total,6,M2-L,5.947218080803494
-loo_R021,Total,6,M2-S,6.205584648376495
+loo_R021,Total,6,M2-S,6.107836462638178
 loo_R021,Total,6,M3-U,6.7090597669628185
 loo_R021,Total,6,M3-T,6.693045646601078
 loo_R021,Total,7,B0,10.659610922933611
@@ -7822,7 +7822,7 @@ loo_R021,Total,8,M4-T,6.638958439807195
 loo_R021,Total,8,M5-T,6.239918636515674
 loo_R021,Total,8,M2-G1,8.473115437823921
 loo_R021,Total,8,M2-L,6.8586004898978885
-loo_R021,Total,8,M2-S,6.427031669373528
+loo_R021,Total,8,M2-S,6.386131755892836
 loo_R021,Total,8,M3-U,6.210061168351957
 loo_R021,Total,8,M3-T,6.210061168351957
 loo_R021,Total,9,B0,10.202394615152436
@@ -7850,7 +7850,7 @@ loo_R021,Total,10,M4-T,6.598426943277165
 loo_R021,Total,10,M5-T,6.368744454270465
 loo_R021,Total,10,M2-G1,7.996753597854986
 loo_R021,Total,10,M2-L,6.309726719771395
-loo_R021,Total,10,M2-S,6.26862900327296
+loo_R021,Total,10,M2-S,6.162742829722617
 loo_R021,Total,10,M3-U,6.3764250092149855
 loo_R021,Total,10,M3-T,6.3764250092149855
 loo_R021,Total,11,B0,11.545339513473774
@@ -7948,7 +7948,7 @@ loo_R021,Total,17,M4-T,6.617637567497069
 loo_R021,Total,17,M5-T,5.791155439145432
 loo_R021,Total,17,M2-G1,6.8957961755811095
 loo_R021,Total,17,M2-L,5.605530688876958
-loo_R021,Total,17,M2-S,5.674735715948934
+loo_R021,Total,17,M2-S,5.7052971295417505
 loo_R021,Total,17,M3-U,5.894750574968826
 loo_R021,Total,17,M3-T,5.882440484552101
 loo_R021,Total,18,B0,10.738795397351929
@@ -7976,7 +7976,7 @@ loo_R021,Total,19,M4-T,6.371877200786153
 loo_R021,Total,19,M5-T,6.152845818214437
 loo_R021,Total,19,M2-G1,6.733242842387549
 loo_R021,Total,19,M2-L,6.220497844864541
-loo_R021,Total,19,M2-S,6.440243885297129
+loo_R021,Total,19,M2-S,6.430349674930047
 loo_R021,Total,19,M3-U,6.149659728115524
 loo_R021,Total,19,M3-T,6.157641403476378
 loo_R021,Total,20,B0,11.213565511234888
@@ -8004,7 +8004,7 @@ loo_R021,Total,21,M4-T,5.845259664638257
 loo_R021,Total,21,M5-T,5.512805360896578
 loo_R021,Total,21,M2-G1,6.593656373665838
 loo_R021,Total,21,M2-L,5.948920386950294
-loo_R021,Total,21,M2-S,5.974171040023234
+loo_R021,Total,21,M2-S,6.070164655173208
 loo_R021,Total,21,M3-U,5.479331936816602
 loo_R021,Total,21,M3-T,5.465211330346664
 loo_R021,Total,22,B0,9.985928950543082
@@ -8018,7 +8018,7 @@ loo_R021,Total,22,M4-T,6.139038176934252
 loo_R021,Total,22,M5-T,5.376175175544484
 loo_R021,Total,22,M2-G1,6.145655464536669
 loo_R021,Total,22,M2-L,5.437225514763528
-loo_R021,Total,22,M2-S,5.446107191213036
+loo_R021,Total,22,M2-S,5.407929050372035
 loo_R021,Total,22,M3-U,5.340037547505604
 loo_R021,Total,22,M3-T,5.340037547505604
 loo_R021,Total,23,B0,10.053007470798615
@@ -8032,7 +8032,7 @@ loo_R021,Total,23,M4-T,6.2835322418940125
 loo_R021,Total,23,M5-T,6.086005819347984
 loo_R021,Total,23,M2-G1,7.779549307077017
 loo_R021,Total,23,M2-L,6.668318513326621
-loo_R021,Total,23,M2-S,6.418415172685522
+loo_R021,Total,23,M2-S,6.1964036725752845
 loo_R021,Total,23,M3-U,6.3247474577718545
 loo_R021,Total,23,M3-T,6.3247474577718545
 loo_R021,Total,24,B0,9.600615650307669
@@ -8060,7 +8060,7 @@ loo_R022,Total,0,M4-T,6.242198961577455
 loo_R022,Total,0,M5-T,5.814021390152488
 loo_R022,Total,0,M2-G1,7.315763971203779
 loo_R022,Total,0,M2-L,5.962550105964509
-loo_R022,Total,0,M2-S,5.991868817617391
+loo_R022,Total,0,M2-S,5.7882617421144555
 loo_R022,Total,0,M3-U,5.899021816649616
 loo_R022,Total,0,M3-T,5.86931430954195
 loo_R022,Total,1,B0,9.457615413885382
@@ -8144,7 +8144,7 @@ loo_R022,Total,6,M4-T,7.255682297984884
 loo_R022,Total,6,M5-T,6.58054106676397
 loo_R022,Total,6,M2-G1,7.792660690202327
 loo_R022,Total,6,M2-L,5.947218080803494
-loo_R022,Total,6,M2-S,6.205584648376495
+loo_R022,Total,6,M2-S,6.107836462638178
 loo_R022,Total,6,M3-U,6.7090597669628185
 loo_R022,Total,6,M3-T,6.6933473558328505
 loo_R022,Total,7,B0,10.659610922933611
@@ -8172,7 +8172,7 @@ loo_R022,Total,8,M4-T,6.642561134457277
 loo_R022,Total,8,M5-T,6.23669141786529
 loo_R022,Total,8,M2-G1,8.473115437823921
 loo_R022,Total,8,M2-L,6.8586004898978885
-loo_R022,Total,8,M2-S,6.427031669373528
+loo_R022,Total,8,M2-S,6.386131755892836
 loo_R022,Total,8,M3-U,6.210061168351957
 loo_R022,Total,8,M3-T,6.217732996893026
 loo_R022,Total,9,B0,10.202394615152436
@@ -8200,7 +8200,7 @@ loo_R022,Total,10,M4-T,6.604840899704805
 loo_R022,Total,10,M5-T,6.328041614823968
 loo_R022,Total,10,M2-G1,7.996753597854986
 loo_R022,Total,10,M2-L,6.309726719771395
-loo_R022,Total,10,M2-S,6.26862900327296
+loo_R022,Total,10,M2-S,6.162742829722617
 loo_R022,Total,10,M3-U,6.3764250092149855
 loo_R022,Total,10,M3-T,6.3764250092149855
 loo_R022,Total,11,B0,11.545339513473774
@@ -8298,7 +8298,7 @@ loo_R022,Total,17,M4-T,6.5800367254298235
 loo_R022,Total,17,M5-T,5.787132736386095
 loo_R022,Total,17,M2-G1,6.8957961755811095
 loo_R022,Total,17,M2-L,5.605530688876958
-loo_R022,Total,17,M2-S,5.674735715948934
+loo_R022,Total,17,M2-S,5.7052971295417505
 loo_R022,Total,17,M3-U,5.894750574968826
 loo_R022,Total,17,M3-T,5.88193161149416
 loo_R022,Total,18,B0,10.738795397351929
@@ -8326,7 +8326,7 @@ loo_R022,Total,19,M4-T,6.337127243812772
 loo_R022,Total,19,M5-T,6.152894928068975
 loo_R022,Total,19,M2-G1,6.733242842387549
 loo_R022,Total,19,M2-L,6.220497844864541
-loo_R022,Total,19,M2-S,6.440243885297129
+loo_R022,Total,19,M2-S,6.430349674930047
 loo_R022,Total,19,M3-U,6.149659728115524
 loo_R022,Total,19,M3-T,6.157340180503917
 loo_R022,Total,20,B0,11.213565511234888
@@ -8354,7 +8354,7 @@ loo_R022,Total,21,M4-T,5.828594029412433
 loo_R022,Total,21,M5-T,5.521082766703679
 loo_R022,Total,21,M2-G1,6.593656373665838
 loo_R022,Total,21,M2-L,5.948920386950294
-loo_R022,Total,21,M2-S,5.974171040023234
+loo_R022,Total,21,M2-S,6.070164655173208
 loo_R022,Total,21,M3-U,5.479331936816602
 loo_R022,Total,21,M3-T,5.464802656050912
 loo_R022,Total,22,B0,9.985928950543082
@@ -8368,7 +8368,7 @@ loo_R022,Total,22,M4-T,6.1150189732635605
 loo_R022,Total,22,M5-T,5.386733582372629
 loo_R022,Total,22,M2-G1,6.145655464536669
 loo_R022,Total,22,M2-L,5.437225514763528
-loo_R022,Total,22,M2-S,5.446107191213036
+loo_R022,Total,22,M2-S,5.407929050372035
 loo_R022,Total,22,M3-U,5.340037547505604
 loo_R022,Total,22,M3-T,5.340037547505604
 loo_R022,Total,23,B0,10.053007470798615
@@ -8382,7 +8382,7 @@ loo_R022,Total,23,M4-T,6.249011195315998
 loo_R022,Total,23,M5-T,6.070680922091124
 loo_R022,Total,23,M2-G1,7.779549307077017
 loo_R022,Total,23,M2-L,6.668318513326621
-loo_R022,Total,23,M2-S,6.418415172685522
+loo_R022,Total,23,M2-S,6.1964036725752845
 loo_R022,Total,23,M3-U,6.3247474577718545
 loo_R022,Total,23,M3-T,6.3247474577718545
 loo_R022,Total,24,B0,9.600615650307669
@@ -8410,7 +8410,7 @@ loo_R032,Total,0,M4-T,6.242178363929453
 loo_R032,Total,0,M5-T,5.801644267614373
 loo_R032,Total,0,M2-G1,7.315763971203779
 loo_R032,Total,0,M2-L,5.962550105964509
-loo_R032,Total,0,M2-S,5.991868817617391
+loo_R032,Total,0,M2-S,5.7882617421144555
 loo_R032,Total,0,M3-U,5.899021816649616
 loo_R032,Total,0,M3-T,5.870538050522221
 loo_R032,Total,1,B0,9.457615413885382
@@ -8494,7 +8494,7 @@ loo_R032,Total,6,M4-T,7.249895474576358
 loo_R032,Total,6,M5-T,6.572916643604283
 loo_R032,Total,6,M2-G1,7.792660690202327
 loo_R032,Total,6,M2-L,5.947218080803494
-loo_R032,Total,6,M2-S,6.205584648376495
+loo_R032,Total,6,M2-S,6.107836462638178
 loo_R032,Total,6,M3-U,6.7090597669628185
 loo_R032,Total,6,M3-T,6.691806867937638
 loo_R032,Total,7,B0,10.659610922933611
@@ -8522,7 +8522,7 @@ loo_R032,Total,8,M4-T,6.6221763488955085
 loo_R032,Total,8,M5-T,6.241275128205912
 loo_R032,Total,8,M2-G1,8.473115437823921
 loo_R032,Total,8,M2-L,6.8586004898978885
-loo_R032,Total,8,M2-S,6.427031669373528
+loo_R032,Total,8,M2-S,6.386131755892836
 loo_R032,Total,8,M3-U,6.210061168351957
 loo_R032,Total,8,M3-T,6.2170499379902555
 loo_R032,Total,9,B0,10.202394615152436
@@ -8550,7 +8550,7 @@ loo_R032,Total,10,M4-T,6.550746645318187
 loo_R032,Total,10,M5-T,6.362879838073277
 loo_R032,Total,10,M2-G1,7.996753597854986
 loo_R032,Total,10,M2-L,6.309726719771395
-loo_R032,Total,10,M2-S,6.26862900327296
+loo_R032,Total,10,M2-S,6.162742829722617
 loo_R032,Total,10,M3-U,6.3764250092149855
 loo_R032,Total,10,M3-T,6.3764250092149855
 loo_R032,Total,11,B0,11.545339513473774
@@ -8648,7 +8648,7 @@ loo_R032,Total,17,M4-T,6.547570619596136
 loo_R032,Total,17,M5-T,5.78402560131152
 loo_R032,Total,17,M2-G1,6.8957961755811095
 loo_R032,Total,17,M2-L,5.605530688876958
-loo_R032,Total,17,M2-S,5.674735715948934
+loo_R032,Total,17,M2-S,5.7052971295417505
 loo_R032,Total,17,M3-U,5.894750574968826
 loo_R032,Total,17,M3-T,5.882270320815035
 loo_R032,Total,18,B0,10.738795397351929
@@ -8676,7 +8676,7 @@ loo_R032,Total,19,M4-T,6.365109113089276
 loo_R032,Total,19,M5-T,6.153756470365875
 loo_R032,Total,19,M2-G1,6.733242842387549
 loo_R032,Total,19,M2-L,6.220497844864541
-loo_R032,Total,19,M2-S,6.440243885297129
+loo_R032,Total,19,M2-S,6.430349674930047
 loo_R032,Total,19,M3-U,6.149659728115524
 loo_R032,Total,19,M3-T,6.158483233316398
 loo_R032,Total,20,B0,11.213565511234888
@@ -8704,7 +8704,7 @@ loo_R032,Total,21,M4-T,5.838363264367421
 loo_R032,Total,21,M5-T,5.514448067284416
 loo_R032,Total,21,M2-G1,6.593656373665838
 loo_R032,Total,21,M2-L,5.948920386950294
-loo_R032,Total,21,M2-S,5.974171040023234
+loo_R032,Total,21,M2-S,6.070164655173208
 loo_R032,Total,21,M3-U,5.479331936816602
 loo_R032,Total,21,M3-T,5.464801601974381
 loo_R032,Total,22,B0,9.985928950543082
@@ -8718,7 +8718,7 @@ loo_R032,Total,22,M4-T,6.138978691978301
 loo_R032,Total,22,M5-T,5.379220337095647
 loo_R032,Total,22,M2-G1,6.145655464536669
 loo_R032,Total,22,M2-L,5.437225514763528
-loo_R032,Total,22,M2-S,5.446107191213036
+loo_R032,Total,22,M2-S,5.407929050372035
 loo_R032,Total,22,M3-U,5.340037547505604
 loo_R032,Total,22,M3-T,5.340037547505604
 loo_R032,Total,23,B0,10.053007470798615
@@ -8732,7 +8732,7 @@ loo_R032,Total,23,M4-T,6.262490929582648
 loo_R032,Total,23,M5-T,6.078510020733492
 loo_R032,Total,23,M2-G1,7.779549307077017
 loo_R032,Total,23,M2-L,6.668318513326621
-loo_R032,Total,23,M2-S,6.418415172685522
+loo_R032,Total,23,M2-S,6.1964036725752845
 loo_R032,Total,23,M3-U,6.3247474577718545
 loo_R032,Total,23,M3-T,6.3247474577718545
 loo_R032,Total,24,B0,9.600615650307669
@@ -8760,7 +8760,7 @@ loo_R046,Total,0,M4-T,6.180470448624726
 loo_R046,Total,0,M5-T,5.809277051878459
 loo_R046,Total,0,M2-G1,7.315763971203779
 loo_R046,Total,0,M2-L,5.962550105964509
-loo_R046,Total,0,M2-S,5.991868817617391
+loo_R046,Total,0,M2-S,5.7882617421144555
 loo_R046,Total,0,M3-U,5.899021816649616
 loo_R046,Total,0,M3-T,5.877742585554119
 loo_R046,Total,1,B0,9.457615413885382
@@ -8844,7 +8844,7 @@ loo_R046,Total,6,M4-T,7.110672313571842
 loo_R046,Total,6,M5-T,6.566982807383545
 loo_R046,Total,6,M2-G1,7.792660690202327
 loo_R046,Total,6,M2-L,5.947218080803494
-loo_R046,Total,6,M2-S,6.205584648376495
+loo_R046,Total,6,M2-S,6.107836462638178
 loo_R046,Total,6,M3-U,6.7090597669628185
 loo_R046,Total,6,M3-T,6.70176115270583
 loo_R046,Total,7,B0,10.659610922933611
@@ -8872,7 +8872,7 @@ loo_R046,Total,8,M4-T,6.5735231806727334
 loo_R046,Total,8,M5-T,6.250586179537918
 loo_R046,Total,8,M2-G1,8.473115437823921
 loo_R046,Total,8,M2-L,6.8586004898978885
-loo_R046,Total,8,M2-S,6.427031669373528
+loo_R046,Total,8,M2-S,6.386131755892836
 loo_R046,Total,8,M3-U,6.210061168351957
 loo_R046,Total,8,M3-T,6.2165160934062245
 loo_R046,Total,9,B0,10.202394615152436
@@ -8900,7 +8900,7 @@ loo_R046,Total,10,M4-T,6.484081079501206
 loo_R046,Total,10,M5-T,6.3760262132277505
 loo_R046,Total,10,M2-G1,7.996753597854986
 loo_R046,Total,10,M2-L,6.309726719771395
-loo_R046,Total,10,M2-S,6.26862900327296
+loo_R046,Total,10,M2-S,6.162742829722617
 loo_R046,Total,10,M3-U,6.3764250092149855
 loo_R046,Total,10,M3-T,6.3764250092149855
 loo_R046,Total,11,B0,11.545339513473774
@@ -8998,7 +8998,7 @@ loo_R046,Total,17,M4-T,6.338996171299178
 loo_R046,Total,17,M5-T,5.7527702949062265
 loo_R046,Total,17,M2-G1,6.8957961755811095
 loo_R046,Total,17,M2-L,5.605530688876958
-loo_R046,Total,17,M2-S,5.674735715948934
+loo_R046,Total,17,M2-S,5.7052971295417505
 loo_R046,Total,17,M3-U,5.894750574968826
 loo_R046,Total,17,M3-T,5.881320153464559
 loo_R046,Total,18,B0,10.738795397351929
@@ -9026,7 +9026,7 @@ loo_R046,Total,19,M4-T,6.282503964360585
 loo_R046,Total,19,M5-T,6.152011462294141
 loo_R046,Total,19,M2-G1,6.733242842387549
 loo_R046,Total,19,M2-L,6.220497844864541
-loo_R046,Total,19,M2-S,6.440243885297129
+loo_R046,Total,19,M2-S,6.430349674930047
 loo_R046,Total,19,M3-U,6.149659728115524
 loo_R046,Total,19,M3-T,6.16104967358568
 loo_R046,Total,20,B0,11.213565511234888
@@ -9054,7 +9054,7 @@ loo_R046,Total,21,M4-T,5.743241561828753
 loo_R046,Total,21,M5-T,5.498848177231456
 loo_R046,Total,21,M2-G1,6.593656373665838
 loo_R046,Total,21,M2-L,5.948920386950294
-loo_R046,Total,21,M2-S,5.974171040023234
+loo_R046,Total,21,M2-S,6.070164655173208
 loo_R046,Total,21,M3-U,5.479331936816602
 loo_R046,Total,21,M3-T,5.465009048594791
 loo_R046,Total,22,B0,9.985928950543082
@@ -9068,7 +9068,7 @@ loo_R046,Total,22,M4-T,6.01923280305163
 loo_R046,Total,22,M5-T,5.379218091475359
 loo_R046,Total,22,M2-G1,6.145655464536669
 loo_R046,Total,22,M2-L,5.437225514763528
-loo_R046,Total,22,M2-S,5.446107191213036
+loo_R046,Total,22,M2-S,5.407929050372035
 loo_R046,Total,22,M3-U,5.340037547505604
 loo_R046,Total,22,M3-T,5.341620366735553
 loo_R046,Total,23,B0,10.053007470798615
@@ -9082,7 +9082,7 @@ loo_R046,Total,23,M4-T,6.225734150073139
 loo_R046,Total,23,M5-T,6.078617083504412
 loo_R046,Total,23,M2-G1,7.779549307077017
 loo_R046,Total,23,M2-L,6.668318513326621
-loo_R046,Total,23,M2-S,6.418415172685522
+loo_R046,Total,23,M2-S,6.1964036725752845
 loo_R046,Total,23,M3-U,6.3247474577718545
 loo_R046,Total,23,M3-T,6.3247474577718545
 loo_R046,Total,24,B0,9.600615650307669
@@ -9110,7 +9110,7 @@ loo_R057,Total,0,M4-T,6.211357897138694
 loo_R057,Total,0,M5-T,5.800247207940014
 loo_R057,Total,0,M2-G1,7.315763971203779
 loo_R057,Total,0,M2-L,5.962550105964509
-loo_R057,Total,0,M2-S,5.991868817617391
+loo_R057,Total,0,M2-S,5.7882617421144555
 loo_R057,Total,0,M3-U,5.899021816649616
 loo_R057,Total,0,M3-T,5.878012315067652
 loo_R057,Total,1,B0,9.457615413885382
@@ -9194,7 +9194,7 @@ loo_R057,Total,6,M4-T,7.1678155551458795
 loo_R057,Total,6,M5-T,6.568886108028861
 loo_R057,Total,6,M2-G1,7.792660690202327
 loo_R057,Total,6,M2-L,5.947218080803494
-loo_R057,Total,6,M2-S,6.205584648376495
+loo_R057,Total,6,M2-S,6.107836462638178
 loo_R057,Total,6,M3-U,6.7090597669628185
 loo_R057,Total,6,M3-T,6.702469916523318
 loo_R057,Total,7,B0,10.659610922933611
@@ -9222,7 +9222,7 @@ loo_R057,Total,8,M4-T,6.619920508942685
 loo_R057,Total,8,M5-T,6.245607272836026
 loo_R057,Total,8,M2-G1,8.473115437823921
 loo_R057,Total,8,M2-L,6.8586004898978885
-loo_R057,Total,8,M2-S,6.427031669373528
+loo_R057,Total,8,M2-S,6.386131755892836
 loo_R057,Total,8,M3-U,6.210061168351957
 loo_R057,Total,8,M3-T,6.217299589801239
 loo_R057,Total,9,B0,10.202394615152436
@@ -9250,7 +9250,7 @@ loo_R057,Total,10,M4-T,6.527050914243937
 loo_R057,Total,10,M5-T,6.374553522990824
 loo_R057,Total,10,M2-G1,7.996753597854986
 loo_R057,Total,10,M2-L,6.309726719771395
-loo_R057,Total,10,M2-S,6.26862900327296
+loo_R057,Total,10,M2-S,6.162742829722617
 loo_R057,Total,10,M3-U,6.3764250092149855
 loo_R057,Total,10,M3-T,6.3764250092149855
 loo_R057,Total,11,B0,11.545339513473774
@@ -9348,7 +9348,7 @@ loo_R057,Total,17,M4-T,6.430492727611711
 loo_R057,Total,17,M5-T,5.7600341374019965
 loo_R057,Total,17,M2-G1,6.8957961755811095
 loo_R057,Total,17,M2-L,5.605530688876958
-loo_R057,Total,17,M2-S,5.674735715948934
+loo_R057,Total,17,M2-S,5.7052971295417505
 loo_R057,Total,17,M3-U,5.894750574968826
 loo_R057,Total,17,M3-T,5.881336077204692
 loo_R057,Total,18,B0,10.738795397351929
@@ -9376,7 +9376,7 @@ loo_R057,Total,19,M4-T,6.322829296963638
 loo_R057,Total,19,M5-T,6.1546532118016195
 loo_R057,Total,19,M2-G1,6.733242842387549
 loo_R057,Total,19,M2-L,6.220497844864541
-loo_R057,Total,19,M2-S,6.440243885297129
+loo_R057,Total,19,M2-S,6.430349674930047
 loo_R057,Total,19,M3-U,6.149659728115524
 loo_R057,Total,19,M3-T,6.159953171960913
 loo_R057,Total,20,B0,11.213565511234888
@@ -9404,7 +9404,7 @@ loo_R057,Total,21,M4-T,5.791247050760944
 loo_R057,Total,21,M5-T,5.5194024569774776
 loo_R057,Total,21,M2-G1,6.593656373665838
 loo_R057,Total,21,M2-L,5.948920386950294
-loo_R057,Total,21,M2-S,5.974171040023234
+loo_R057,Total,21,M2-S,6.070164655173208
 loo_R057,Total,21,M3-U,5.479331936816602
 loo_R057,Total,21,M3-T,5.4648465029694995
 loo_R057,Total,22,B0,9.985928950543082
@@ -9418,7 +9418,7 @@ loo_R057,Total,22,M4-T,6.074382000336075
 loo_R057,Total,22,M5-T,5.384985355977249
 loo_R057,Total,22,M2-G1,6.145655464536669
 loo_R057,Total,22,M2-L,5.437225514763528
-loo_R057,Total,22,M2-S,5.446107191213036
+loo_R057,Total,22,M2-S,5.407929050372035
 loo_R057,Total,22,M3-U,5.340037547505604
 loo_R057,Total,22,M3-T,5.340037547505604
 loo_R057,Total,23,B0,10.053007470798615
@@ -9432,7 +9432,7 @@ loo_R057,Total,23,M4-T,6.241361462498622
 loo_R057,Total,23,M5-T,6.074915187429211
 loo_R057,Total,23,M2-G1,7.779549307077017
 loo_R057,Total,23,M2-L,6.668318513326621
-loo_R057,Total,23,M2-S,6.418415172685522
+loo_R057,Total,23,M2-S,6.1964036725752845
 loo_R057,Total,23,M3-U,6.3247474577718545
 loo_R057,Total,23,M3-T,6.3247474577718545
 loo_R057,Total,24,B0,9.600615650307669
@@ -9460,7 +9460,7 @@ loo_R078,Total,0,M4-T,6.2114026141146965
 loo_R078,Total,0,M5-T,5.80856910789164
 loo_R078,Total,0,M2-G1,7.315763971203779
 loo_R078,Total,0,M2-L,5.962550105964509
-loo_R078,Total,0,M2-S,5.991868817617391
+loo_R078,Total,0,M2-S,5.7882617421144555
 loo_R078,Total,0,M3-U,5.899021816649616
 loo_R078,Total,0,M3-T,5.880854630502801
 loo_R078,Total,1,B0,9.457615413885382
@@ -9544,7 +9544,7 @@ loo_R078,Total,6,M4-T,7.195296991104711
 loo_R078,Total,6,M5-T,6.563648171035005
 loo_R078,Total,6,M2-G1,7.792660690202327
 loo_R078,Total,6,M2-L,5.947218080803494
-loo_R078,Total,6,M2-S,6.205584648376495
+loo_R078,Total,6,M2-S,6.107836462638178
 loo_R078,Total,6,M3-U,6.7090597669628185
 loo_R078,Total,6,M3-T,6.689398574358814
 loo_R078,Total,7,B0,10.659610922933611
@@ -9572,7 +9572,7 @@ loo_R078,Total,8,M4-T,6.620217718927266
 loo_R078,Total,8,M5-T,6.249733824381085
 loo_R078,Total,8,M2-G1,8.473115437823921
 loo_R078,Total,8,M2-L,6.8586004898978885
-loo_R078,Total,8,M2-S,6.427031669373528
+loo_R078,Total,8,M2-S,6.386131755892836
 loo_R078,Total,8,M3-U,6.210061168351957
 loo_R078,Total,8,M3-T,6.216475011691684
 loo_R078,Total,9,B0,10.202394615152436
@@ -9600,7 +9600,7 @@ loo_R078,Total,10,M4-T,6.47708692955742
 loo_R078,Total,10,M5-T,6.358827425630164
 loo_R078,Total,10,M2-G1,7.996753597854986
 loo_R078,Total,10,M2-L,6.309726719771395
-loo_R078,Total,10,M2-S,6.26862900327296
+loo_R078,Total,10,M2-S,6.162742829722617
 loo_R078,Total,10,M3-U,6.3764250092149855
 loo_R078,Total,10,M3-T,6.3764250092149855
 loo_R078,Total,11,B0,11.545339513473774
@@ -9698,7 +9698,7 @@ loo_R078,Total,17,M4-T,6.364602319465181
 loo_R078,Total,17,M5-T,5.753665037890106
 loo_R078,Total,17,M2-G1,6.8957961755811095
 loo_R078,Total,17,M2-L,5.605530688876958
-loo_R078,Total,17,M2-S,5.674735715948934
+loo_R078,Total,17,M2-S,5.7052971295417505
 loo_R078,Total,17,M3-U,5.894750574968826
 loo_R078,Total,17,M3-T,5.880324917091224
 loo_R078,Total,18,B0,10.738795397351929
@@ -9726,7 +9726,7 @@ loo_R078,Total,19,M4-T,6.35956920198872
 loo_R078,Total,19,M5-T,6.152351201180949
 loo_R078,Total,19,M2-G1,6.733242842387549
 loo_R078,Total,19,M2-L,6.220497844864541
-loo_R078,Total,19,M2-S,6.440243885297129
+loo_R078,Total,19,M2-S,6.430349674930047
 loo_R078,Total,19,M3-U,6.149659728115524
 loo_R078,Total,19,M3-T,6.15380188070908
 loo_R078,Total,20,B0,11.213565511234888
@@ -9754,7 +9754,7 @@ loo_R078,Total,21,M4-T,5.839235951282715
 loo_R078,Total,21,M5-T,5.506147919776797
 loo_R078,Total,21,M2-G1,6.593656373665838
 loo_R078,Total,21,M2-L,5.948920386950294
-loo_R078,Total,21,M2-S,5.974171040023234
+loo_R078,Total,21,M2-S,6.070164655173208
 loo_R078,Total,21,M3-U,5.479331936816602
 loo_R078,Total,21,M3-T,5.464351208498311
 loo_R078,Total,22,B0,9.985928950543082
@@ -9768,7 +9768,7 @@ loo_R078,Total,22,M4-T,6.13938723622709
 loo_R078,Total,22,M5-T,5.386209856775551
 loo_R078,Total,22,M2-G1,6.145655464536669
 loo_R078,Total,22,M2-L,5.437225514763528
-loo_R078,Total,22,M2-S,5.446107191213036
+loo_R078,Total,22,M2-S,5.407929050372035
 loo_R078,Total,22,M3-U,5.340037547505604
 loo_R078,Total,22,M3-T,5.340037547505604
 loo_R078,Total,23,B0,10.053007470798615
@@ -9782,7 +9782,7 @@ loo_R078,Total,23,M4-T,6.250626266864708
 loo_R078,Total,23,M5-T,6.065122763691006
 loo_R078,Total,23,M2-G1,7.779549307077017
 loo_R078,Total,23,M2-L,6.668318513326621
-loo_R078,Total,23,M2-S,6.418415172685522
+loo_R078,Total,23,M2-S,6.1964036725752845
 loo_R078,Total,23,M3-U,6.3247474577718545
 loo_R078,Total,23,M3-T,6.3247474577718545
 loo_R078,Total,24,B0,9.600615650307669
@@ -9810,7 +9810,7 @@ loo_R086,Total,0,M4-T,6.212742863810119
 loo_R086,Total,0,M5-T,5.818452916593611
 loo_R086,Total,0,M2-G1,7.315763971203779
 loo_R086,Total,0,M2-L,5.962550105964509
-loo_R086,Total,0,M2-S,5.991868817617391
+loo_R086,Total,0,M2-S,5.7882617421144555
 loo_R086,Total,0,M3-U,5.899021816649616
 loo_R086,Total,0,M3-T,5.868120312178592
 loo_R086,Total,1,B0,9.457615413885382
@@ -9894,7 +9894,7 @@ loo_R086,Total,6,M4-T,7.154990972616415
 loo_R086,Total,6,M5-T,6.573770668501971
 loo_R086,Total,6,M2-G1,7.792660690202327
 loo_R086,Total,6,M2-L,5.947218080803494
-loo_R086,Total,6,M2-S,6.205584648376495
+loo_R086,Total,6,M2-S,6.107836462638178
 loo_R086,Total,6,M3-U,6.7090597669628185
 loo_R086,Total,6,M3-T,6.701872096290492
 loo_R086,Total,7,B0,10.659610922933611
@@ -9922,7 +9922,7 @@ loo_R086,Total,8,M4-T,6.58749604129768
 loo_R086,Total,8,M5-T,6.294475771837598
 loo_R086,Total,8,M2-G1,8.473115437823921
 loo_R086,Total,8,M2-L,6.8586004898978885
-loo_R086,Total,8,M2-S,6.427031669373528
+loo_R086,Total,8,M2-S,6.386131755892836
 loo_R086,Total,8,M3-U,6.210061168351957
 loo_R086,Total,8,M3-T,6.216816102748642
 loo_R086,Total,9,B0,10.202394615152436
@@ -9950,7 +9950,7 @@ loo_R086,Total,10,M4-T,6.5716100919894895
 loo_R086,Total,10,M5-T,6.3781609139032245
 loo_R086,Total,10,M2-G1,7.996753597854986
 loo_R086,Total,10,M2-L,6.309726719771395
-loo_R086,Total,10,M2-S,6.26862900327296
+loo_R086,Total,10,M2-S,6.162742829722617
 loo_R086,Total,10,M3-U,6.3764250092149855
 loo_R086,Total,10,M3-T,6.3764250092149855
 loo_R086,Total,11,B0,11.545339513473774
@@ -10048,7 +10048,7 @@ loo_R086,Total,17,M4-T,6.566981040608171
 loo_R086,Total,17,M5-T,5.790730211173039
 loo_R086,Total,17,M2-G1,6.8957961755811095
 loo_R086,Total,17,M2-L,5.605530688876958
-loo_R086,Total,17,M2-S,5.674735715948934
+loo_R086,Total,17,M2-S,5.7052971295417505
 loo_R086,Total,17,M3-U,5.894750574968826
 loo_R086,Total,17,M3-T,5.880403548394749
 loo_R086,Total,18,B0,10.738795397351929
@@ -10076,7 +10076,7 @@ loo_R086,Total,19,M4-T,6.323438822657373
 loo_R086,Total,19,M5-T,6.153503736995827
 loo_R086,Total,19,M2-G1,6.733242842387549
 loo_R086,Total,19,M2-L,6.220497844864541
-loo_R086,Total,19,M2-S,6.440243885297129
+loo_R086,Total,19,M2-S,6.430349674930047
 loo_R086,Total,19,M3-U,6.149659728115524
 loo_R086,Total,19,M3-T,6.1597131864320955
 loo_R086,Total,20,B0,11.213565511234888
@@ -10104,7 +10104,7 @@ loo_R086,Total,21,M4-T,5.7656010487084215
 loo_R086,Total,21,M5-T,5.516962023785611
 loo_R086,Total,21,M2-G1,6.593656373665838
 loo_R086,Total,21,M2-L,5.948920386950294
-loo_R086,Total,21,M2-S,5.974171040023234
+loo_R086,Total,21,M2-S,6.070164655173208
 loo_R086,Total,21,M3-U,5.479331936816602
 loo_R086,Total,21,M3-T,5.465013699056614
 loo_R086,Total,22,B0,9.985928950543082
@@ -10118,7 +10118,7 @@ loo_R086,Total,22,M4-T,6.000790081379016
 loo_R086,Total,22,M5-T,5.368340147117015
 loo_R086,Total,22,M2-G1,6.145655464536669
 loo_R086,Total,22,M2-L,5.437225514763528
-loo_R086,Total,22,M2-S,5.446107191213036
+loo_R086,Total,22,M2-S,5.407929050372035
 loo_R086,Total,22,M3-U,5.340037547505604
 loo_R086,Total,22,M3-T,5.340037547505604
 loo_R086,Total,23,B0,10.053007470798615
@@ -10132,7 +10132,7 @@ loo_R086,Total,23,M4-T,6.259103807196916
 loo_R086,Total,23,M5-T,6.092089230984608
 loo_R086,Total,23,M2-G1,7.779549307077017
 loo_R086,Total,23,M2-L,6.668318513326621
-loo_R086,Total,23,M2-S,6.418415172685522
+loo_R086,Total,23,M2-S,6.1964036725752845
 loo_R086,Total,23,M3-U,6.3247474577718545
 loo_R086,Total,23,M3-T,6.3247474577718545
 loo_R086,Total,24,B0,9.600615650307669
@@ -10160,7 +10160,7 @@ loo_R087,Total,0,M4-T,6.198342194216235
 loo_R087,Total,0,M5-T,5.822151813420497
 loo_R087,Total,0,M2-G1,7.315763971203779
 loo_R087,Total,0,M2-L,5.962550105964509
-loo_R087,Total,0,M2-S,5.991868817617391
+loo_R087,Total,0,M2-S,5.7882617421144555
 loo_R087,Total,0,M3-U,5.899021816649616
 loo_R087,Total,0,M3-T,5.8808416426752075
 loo_R087,Total,1,B0,9.457615413885382
@@ -10244,7 +10244,7 @@ loo_R087,Total,6,M4-T,7.207335032307996
 loo_R087,Total,6,M5-T,6.567869952442593
 loo_R087,Total,6,M2-G1,7.792660690202327
 loo_R087,Total,6,M2-L,5.947218080803494
-loo_R087,Total,6,M2-S,6.205584648376495
+loo_R087,Total,6,M2-S,6.107836462638178
 loo_R087,Total,6,M3-U,6.7090597669628185
 loo_R087,Total,6,M3-T,6.6893286455794385
 loo_R087,Total,7,B0,10.659610922933611
@@ -10272,7 +10272,7 @@ loo_R087,Total,8,M4-T,6.582863329499841
 loo_R087,Total,8,M5-T,6.236735905331906
 loo_R087,Total,8,M2-G1,8.473115437823921
 loo_R087,Total,8,M2-L,6.8586004898978885
-loo_R087,Total,8,M2-S,6.427031669373528
+loo_R087,Total,8,M2-S,6.386131755892836
 loo_R087,Total,8,M3-U,6.210061168351957
 loo_R087,Total,8,M3-T,6.216239801172388
 loo_R087,Total,9,B0,10.202394615152436
@@ -10300,7 +10300,7 @@ loo_R087,Total,10,M4-T,6.4710175806432435
 loo_R087,Total,10,M5-T,6.348627055322143
 loo_R087,Total,10,M2-G1,7.996753597854986
 loo_R087,Total,10,M2-L,6.309726719771395
-loo_R087,Total,10,M2-S,6.26862900327296
+loo_R087,Total,10,M2-S,6.162742829722617
 loo_R087,Total,10,M3-U,6.3764250092149855
 loo_R087,Total,10,M3-T,6.3764250092149855
 loo_R087,Total,11,B0,11.545339513473774
@@ -10398,7 +10398,7 @@ loo_R087,Total,17,M4-T,6.381066881672884
 loo_R087,Total,17,M5-T,5.771463909104579
 loo_R087,Total,17,M2-G1,6.8957961755811095
 loo_R087,Total,17,M2-L,5.605530688876958
-loo_R087,Total,17,M2-S,5.674735715948934
+loo_R087,Total,17,M2-S,5.7052971295417505
 loo_R087,Total,17,M3-U,5.894750574968826
 loo_R087,Total,17,M3-T,5.8813529454795965
 loo_R087,Total,18,B0,10.738795397351929
@@ -10426,7 +10426,7 @@ loo_R087,Total,19,M4-T,6.347236957651312
 loo_R087,Total,19,M5-T,6.1477948164464875
 loo_R087,Total,19,M2-G1,6.733242842387549
 loo_R087,Total,19,M2-L,6.220497844864541
-loo_R087,Total,19,M2-S,6.440243885297129
+loo_R087,Total,19,M2-S,6.430349674930047
 loo_R087,Total,19,M3-U,6.149659728115524
 loo_R087,Total,19,M3-T,6.159623781323487
 loo_R087,Total,20,B0,11.213565511234888
@@ -10454,7 +10454,7 @@ loo_R087,Total,21,M4-T,5.8339336447337535
 loo_R087,Total,21,M5-T,5.485415987182975
 loo_R087,Total,21,M2-G1,6.593656373665838
 loo_R087,Total,21,M2-L,5.948920386950294
-loo_R087,Total,21,M2-S,5.974171040023234
+loo_R087,Total,21,M2-S,6.070164655173208
 loo_R087,Total,21,M3-U,5.479331936816602
 loo_R087,Total,21,M3-T,5.464506931698557
 loo_R087,Total,22,B0,9.985928950543082
@@ -10468,7 +10468,7 @@ loo_R087,Total,22,M4-T,6.12490867780533
 loo_R087,Total,22,M5-T,5.379180759143016
 loo_R087,Total,22,M2-G1,6.145655464536669
 loo_R087,Total,22,M2-L,5.437225514763528
-loo_R087,Total,22,M2-S,5.446107191213036
+loo_R087,Total,22,M2-S,5.407929050372035
 loo_R087,Total,22,M3-U,5.340037547505604
 loo_R087,Total,22,M3-T,5.341745426873495
 loo_R087,Total,23,B0,10.053007470798615
@@ -10482,7 +10482,7 @@ loo_R087,Total,23,M4-T,6.243443116550656
 loo_R087,Total,23,M5-T,6.065156286537151
 loo_R087,Total,23,M2-G1,7.779549307077017
 loo_R087,Total,23,M2-L,6.668318513326621
-loo_R087,Total,23,M2-S,6.418415172685522
+loo_R087,Total,23,M2-S,6.1964036725752845
 loo_R087,Total,23,M3-U,6.3247474577718545
 loo_R087,Total,23,M3-T,6.3247474577718545
 loo_R087,Total,24,B0,9.600615650307669
@@ -10510,7 +10510,7 @@ loo_R102,Total,0,M4-T,6.241606388799095
 loo_R102,Total,0,M5-T,5.808550089275846
 loo_R102,Total,0,M2-G1,7.315763971203779
 loo_R102,Total,0,M2-L,5.962550105964509
-loo_R102,Total,0,M2-S,5.991868817617391
+loo_R102,Total,0,M2-S,5.7882617421144555
 loo_R102,Total,0,M3-U,5.899021816649616
 loo_R102,Total,0,M3-T,5.871185175615596
 loo_R102,Total,1,B0,9.457615413885382
@@ -10594,7 +10594,7 @@ loo_R102,Total,6,M4-T,7.22533497225611
 loo_R102,Total,6,M5-T,6.572410483771732
 loo_R102,Total,6,M2-G1,7.792660690202327
 loo_R102,Total,6,M2-L,5.947218080803494
-loo_R102,Total,6,M2-S,6.205584648376495
+loo_R102,Total,6,M2-S,6.107836462638178
 loo_R102,Total,6,M3-U,6.7090597669628185
 loo_R102,Total,6,M3-T,6.691384723152147
 loo_R102,Total,7,B0,10.659610922933611
@@ -10622,7 +10622,7 @@ loo_R102,Total,8,M4-T,6.600287351220348
 loo_R102,Total,8,M5-T,6.285192149202087
 loo_R102,Total,8,M2-G1,8.473115437823921
 loo_R102,Total,8,M2-L,6.8586004898978885
-loo_R102,Total,8,M2-S,6.427031669373528
+loo_R102,Total,8,M2-S,6.386131755892836
 loo_R102,Total,8,M3-U,6.210061168351957
 loo_R102,Total,8,M3-T,6.217204796338084
 loo_R102,Total,9,B0,10.202394615152436
@@ -10650,7 +10650,7 @@ loo_R102,Total,10,M4-T,6.543951245498332
 loo_R102,Total,10,M5-T,6.3664309723628705
 loo_R102,Total,10,M2-G1,7.996753597854986
 loo_R102,Total,10,M2-L,6.309726719771395
-loo_R102,Total,10,M2-S,6.26862900327296
+loo_R102,Total,10,M2-S,6.162742829722617
 loo_R102,Total,10,M3-U,6.3764250092149855
 loo_R102,Total,10,M3-T,6.3764250092149855
 loo_R102,Total,11,B0,11.545339513473774
@@ -10748,7 +10748,7 @@ loo_R102,Total,17,M4-T,6.554128768492663
 loo_R102,Total,17,M5-T,5.784286822206999
 loo_R102,Total,17,M2-G1,6.8957961755811095
 loo_R102,Total,17,M2-L,5.605530688876958
-loo_R102,Total,17,M2-S,5.674735715948934
+loo_R102,Total,17,M2-S,5.7052971295417505
 loo_R102,Total,17,M3-U,5.894750574968826
 loo_R102,Total,17,M3-T,5.8824591549966
 loo_R102,Total,18,B0,10.738795397351929
@@ -10776,7 +10776,7 @@ loo_R102,Total,19,M4-T,6.350426853797166
 loo_R102,Total,19,M5-T,6.153912438545646
 loo_R102,Total,19,M2-G1,6.733242842387549
 loo_R102,Total,19,M2-L,6.220497844864541
-loo_R102,Total,19,M2-S,6.440243885297129
+loo_R102,Total,19,M2-S,6.430349674930047
 loo_R102,Total,19,M3-U,6.149659728115524
 loo_R102,Total,19,M3-T,6.15830875876115
 loo_R102,Total,20,B0,11.213565511234888
@@ -10804,7 +10804,7 @@ loo_R102,Total,21,M4-T,5.804316491139099
 loo_R102,Total,21,M5-T,5.514365212878409
 loo_R102,Total,21,M2-G1,6.593656373665838
 loo_R102,Total,21,M2-L,5.948920386950294
-loo_R102,Total,21,M2-S,5.974171040023234
+loo_R102,Total,21,M2-S,6.070164655173208
 loo_R102,Total,21,M3-U,5.479331936816602
 loo_R102,Total,21,M3-T,5.464944306410774
 loo_R102,Total,22,B0,9.985928950543082
@@ -10818,7 +10818,7 @@ loo_R102,Total,22,M4-T,6.110608792288286
 loo_R102,Total,22,M5-T,5.370728030744288
 loo_R102,Total,22,M2-G1,6.145655464536669
 loo_R102,Total,22,M2-L,5.437225514763528
-loo_R102,Total,22,M2-S,5.446107191213036
+loo_R102,Total,22,M2-S,5.407929050372035
 loo_R102,Total,22,M3-U,5.340037547505604
 loo_R102,Total,22,M3-T,5.340037547505604
 loo_R102,Total,23,B0,10.053007470798615
@@ -10832,7 +10832,7 @@ loo_R102,Total,23,M4-T,6.262781918516809
 loo_R102,Total,23,M5-T,6.083943219074855
 loo_R102,Total,23,M2-G1,7.779549307077017
 loo_R102,Total,23,M2-L,6.668318513326621
-loo_R102,Total,23,M2-S,6.418415172685522
+loo_R102,Total,23,M2-S,6.1964036725752845
 loo_R102,Total,23,M3-U,6.3247474577718545
 loo_R102,Total,23,M3-T,6.3247474577718545
 loo_R102,Total,24,B0,9.600615650307669
@@ -10860,7 +10860,7 @@ synweight_0.25,Total,0,M4-T,6.229962497285581
 synweight_0.25,Total,0,M5-T,5.814689936311931
 synweight_0.25,Total,0,M2-G1,7.315763971203779
 synweight_0.25,Total,0,M2-L,5.962550105964509
-synweight_0.25,Total,0,M2-S,5.991868817617391
+synweight_0.25,Total,0,M2-S,5.7882617421144555
 synweight_0.25,Total,0,M3-U,5.899021816649616
 synweight_0.25,Total,0,M3-T,5.884617696658362
 synweight_0.25,Total,1,B0,9.457615413885382
@@ -10944,7 +10944,7 @@ synweight_0.25,Total,6,M4-T,7.214607339217573
 synweight_0.25,Total,6,M5-T,6.572555307522609
 synweight_0.25,Total,6,M2-G1,7.792660690202327
 synweight_0.25,Total,6,M2-L,5.947218080803494
-synweight_0.25,Total,6,M2-S,6.205584648376495
+synweight_0.25,Total,6,M2-S,6.107836462638178
 synweight_0.25,Total,6,M3-U,6.7090597669628185
 synweight_0.25,Total,6,M3-T,6.702994946147103
 synweight_0.25,Total,7,B0,10.659610922933611
@@ -10972,7 +10972,7 @@ synweight_0.25,Total,8,M4-T,6.612130263749092
 synweight_0.25,Total,8,M5-T,6.252025804022452
 synweight_0.25,Total,8,M2-G1,8.473115437823921
 synweight_0.25,Total,8,M2-L,6.8586004898978885
-synweight_0.25,Total,8,M2-S,6.427031669373528
+synweight_0.25,Total,8,M2-S,6.386131755892836
 synweight_0.25,Total,8,M3-U,6.210061168351957
 synweight_0.25,Total,8,M3-T,6.213979948535074
 synweight_0.25,Total,9,B0,10.202394615152436
@@ -11000,7 +11000,7 @@ synweight_0.25,Total,10,M4-T,6.545077636791766
 synweight_0.25,Total,10,M5-T,6.366545583455706
 synweight_0.25,Total,10,M2-G1,7.996753597854986
 synweight_0.25,Total,10,M2-L,6.309726719771395
-synweight_0.25,Total,10,M2-S,6.26862900327296
+synweight_0.25,Total,10,M2-S,6.162742829722617
 synweight_0.25,Total,10,M3-U,6.3764250092149855
 synweight_0.25,Total,10,M3-T,6.368912210830395
 synweight_0.25,Total,11,B0,11.545339513473774
@@ -11098,7 +11098,7 @@ synweight_0.25,Total,17,M4-T,6.5050920874799685
 synweight_0.25,Total,17,M5-T,5.777605440610685
 synweight_0.25,Total,17,M2-G1,6.8957961755811095
 synweight_0.25,Total,17,M2-L,5.605530688876958
-synweight_0.25,Total,17,M2-S,5.674735715948934
+synweight_0.25,Total,17,M2-S,5.7052971295417505
 synweight_0.25,Total,17,M3-U,5.886803193312337
 synweight_0.25,Total,17,M3-T,5.879842084143399
 synweight_0.25,Total,18,B0,10.738795397351929
@@ -11126,7 +11126,7 @@ synweight_0.25,Total,19,M4-T,6.340795516603284
 synweight_0.25,Total,19,M5-T,6.153293923545083
 synweight_0.25,Total,19,M2-G1,6.733242842387549
 synweight_0.25,Total,19,M2-L,6.220497844864541
-synweight_0.25,Total,19,M2-S,6.440243885297129
+synweight_0.25,Total,19,M2-S,6.430349674930047
 synweight_0.25,Total,19,M3-U,6.161863130814177
 synweight_0.25,Total,19,M3-T,6.167233187892034
 synweight_0.25,Total,20,B0,11.213565511234888
@@ -11154,7 +11154,7 @@ synweight_0.25,Total,21,M4-T,5.811834502308161
 synweight_0.25,Total,21,M5-T,5.508771597117218
 synweight_0.25,Total,21,M2-G1,6.593656373665838
 synweight_0.25,Total,21,M2-L,5.948920386950294
-synweight_0.25,Total,21,M2-S,5.974171040023234
+synweight_0.25,Total,21,M2-S,6.070164655173208
 synweight_0.25,Total,21,M3-U,5.47439156837085
 synweight_0.25,Total,21,M3-T,5.4665005354712735
 synweight_0.25,Total,22,B0,9.985928950543082
@@ -11168,7 +11168,7 @@ synweight_0.25,Total,22,M4-T,6.100650484308631
 synweight_0.25,Total,22,M5-T,5.377545713945787
 synweight_0.25,Total,22,M2-G1,6.145655464536669
 synweight_0.25,Total,22,M2-L,5.437225514763528
-synweight_0.25,Total,22,M2-S,5.446107191213036
+synweight_0.25,Total,22,M2-S,5.407929050372035
 synweight_0.25,Total,22,M3-U,5.340037547505604
 synweight_0.25,Total,22,M3-T,5.340446500995852
 synweight_0.25,Total,23,B0,10.053007470798615
@@ -11182,7 +11182,7 @@ synweight_0.25,Total,23,M4-T,6.256531113160505
 synweight_0.25,Total,23,M5-T,6.07562861552756
 synweight_0.25,Total,23,M2-G1,7.779549307077017
 synweight_0.25,Total,23,M2-L,6.668318513326621
-synweight_0.25,Total,23,M2-S,6.418415172685522
+synweight_0.25,Total,23,M2-S,6.1964036725752845
 synweight_0.25,Total,23,M3-U,6.3247474577718545
 synweight_0.25,Total,23,M3-T,6.326615237792678
 synweight_0.25,Total,24,B0,9.600615650307669
@@ -11210,7 +11210,7 @@ synweight_1.0,Total,0,M4-T,6.229962497285581
 synweight_1.0,Total,0,M5-T,5.814689936311931
 synweight_1.0,Total,0,M2-G1,7.315763971203779
 synweight_1.0,Total,0,M2-L,5.962550105964509
-synweight_1.0,Total,0,M2-S,5.991868817617391
+synweight_1.0,Total,0,M2-S,5.7882617421144555
 synweight_1.0,Total,0,M3-U,5.899021816649616
 synweight_1.0,Total,0,M3-T,5.899021816649616
 synweight_1.0,Total,1,B0,9.457615413885382
@@ -11294,7 +11294,7 @@ synweight_1.0,Total,6,M4-T,7.214607339217573
 synweight_1.0,Total,6,M5-T,6.572555307522609
 synweight_1.0,Total,6,M2-G1,7.792660690202327
 synweight_1.0,Total,6,M2-L,5.947218080803494
-synweight_1.0,Total,6,M2-S,6.205584648376495
+synweight_1.0,Total,6,M2-S,6.107836462638178
 synweight_1.0,Total,6,M3-U,6.7090597669628185
 synweight_1.0,Total,6,M3-T,6.714903967007113
 synweight_1.0,Total,7,B0,10.659610922933611
@@ -11322,7 +11322,7 @@ synweight_1.0,Total,8,M4-T,6.612130263749092
 synweight_1.0,Total,8,M5-T,6.252025804022452
 synweight_1.0,Total,8,M2-G1,8.473115437823921
 synweight_1.0,Total,8,M2-L,6.8586004898978885
-synweight_1.0,Total,8,M2-S,6.427031669373528
+synweight_1.0,Total,8,M2-S,6.386131755892836
 synweight_1.0,Total,8,M3-U,6.210061168351957
 synweight_1.0,Total,8,M3-T,6.210061168351957
 synweight_1.0,Total,9,B0,10.202394615152436
@@ -11350,7 +11350,7 @@ synweight_1.0,Total,10,M4-T,6.545077636791766
 synweight_1.0,Total,10,M5-T,6.366545583455706
 synweight_1.0,Total,10,M2-G1,7.996753597854986
 synweight_1.0,Total,10,M2-L,6.309726719771395
-synweight_1.0,Total,10,M2-S,6.26862900327296
+synweight_1.0,Total,10,M2-S,6.162742829722617
 synweight_1.0,Total,10,M3-U,6.3764250092149855
 synweight_1.0,Total,10,M3-T,6.3764250092149855
 synweight_1.0,Total,11,B0,11.545339513473774
@@ -11448,7 +11448,7 @@ synweight_1.0,Total,17,M4-T,6.5050920874799685
 synweight_1.0,Total,17,M5-T,5.777605440610685
 synweight_1.0,Total,17,M2-G1,6.8957961755811095
 synweight_1.0,Total,17,M2-L,5.605530688876958
-synweight_1.0,Total,17,M2-S,5.674735715948934
+synweight_1.0,Total,17,M2-S,5.7052971295417505
 synweight_1.0,Total,17,M3-U,5.912036605254905
 synweight_1.0,Total,17,M3-T,5.891373940087621
 synweight_1.0,Total,18,B0,10.738795397351929
@@ -11476,7 +11476,7 @@ synweight_1.0,Total,19,M4-T,6.340795516603284
 synweight_1.0,Total,19,M5-T,6.153293923545083
 synweight_1.0,Total,19,M2-G1,6.733242842387549
 synweight_1.0,Total,19,M2-L,6.220497844864541
-synweight_1.0,Total,19,M2-S,6.440243885297129
+synweight_1.0,Total,19,M2-S,6.430349674930047
 synweight_1.0,Total,19,M3-U,6.148863753516949
 synweight_1.0,Total,19,M3-T,6.149676430611979
 synweight_1.0,Total,20,B0,11.213565511234888
@@ -11504,7 +11504,7 @@ synweight_1.0,Total,21,M4-T,5.811834502308161
 synweight_1.0,Total,21,M5-T,5.508771597117218
 synweight_1.0,Total,21,M2-G1,6.593656373665838
 synweight_1.0,Total,21,M2-L,5.948920386950294
-synweight_1.0,Total,21,M2-S,5.974171040023234
+synweight_1.0,Total,21,M2-S,6.070164655173208
 synweight_1.0,Total,21,M3-U,5.4700509846304985
 synweight_1.0,Total,21,M3-T,5.4706427084614635
 synweight_1.0,Total,22,B0,9.985928950543082
@@ -11518,7 +11518,7 @@ synweight_1.0,Total,22,M4-T,6.100650484308631
 synweight_1.0,Total,22,M5-T,5.377545713945787
 synweight_1.0,Total,22,M2-G1,6.145655464536669
 synweight_1.0,Total,22,M2-L,5.437225514763528
-synweight_1.0,Total,22,M2-S,5.446107191213036
+synweight_1.0,Total,22,M2-S,5.407929050372035
 synweight_1.0,Total,22,M3-U,5.340037547505604
 synweight_1.0,Total,22,M3-T,5.340037547505604
 synweight_1.0,Total,23,B0,10.053007470798615
@@ -11532,7 +11532,7 @@ synweight_1.0,Total,23,M4-T,6.256531113160505
 synweight_1.0,Total,23,M5-T,6.07562861552756
 synweight_1.0,Total,23,M2-G1,7.779549307077017
 synweight_1.0,Total,23,M2-L,6.668318513326621
-synweight_1.0,Total,23,M2-S,6.418415172685522
+synweight_1.0,Total,23,M2-S,6.1964036725752845
 synweight_1.0,Total,23,M3-U,6.3247474577718545
 synweight_1.0,Total,23,M3-T,6.3247474577718545
 synweight_1.0,Total,24,B0,9.600615650307669
@@ -11560,7 +11560,7 @@ no_G6,Total,0,M4-T,7.4164232235579
 no_G6,Total,0,M5-T,6.899652515419414
 no_G6,Total,0,M2-G1,7.315763971203779
 no_G6,Total,0,M2-L,7.5391721221657795
-no_G6,Total,0,M2-S,7.425558089682025
+no_G6,Total,0,M2-S,7.3876119190342955
 no_G6,Total,0,M3-U,7.091955333458076
 no_G6,Total,0,M3-T,7.091955333458076
 no_G6,Total,1,B0,9.457615413885382
@@ -11574,7 +11574,7 @@ no_G6,Total,1,M4-T,6.867496708756393
 no_G6,Total,1,M5-T,7.132978891768637
 no_G6,Total,1,M2-G1,6.852594056515695
 no_G6,Total,1,M2-L,6.7959938101323845
-no_G6,Total,1,M2-S,6.789495865681496
+no_G6,Total,1,M2-S,6.9233011158204665
 no_G6,Total,1,M3-U,7.078785908593682
 no_G6,Total,1,M3-T,7.094470006340508
 no_G6,Total,2,B0,9.69039096635042
@@ -11588,7 +11588,7 @@ no_G6,Total,2,M4-T,6.004312043927266
 no_G6,Total,2,M5-T,5.571929776689932
 no_G6,Total,2,M2-G1,5.809271753081402
 no_G6,Total,2,M2-L,5.899003737155989
-no_G6,Total,2,M2-S,6.536563513135829
+no_G6,Total,2,M2-S,6.055444762553579
 no_G6,Total,2,M3-U,5.509852601333082
 no_G6,Total,2,M3-T,5.4969166409132475
 no_G6,Total,3,B0,10.067674410416696
@@ -11602,7 +11602,7 @@ no_G6,Total,3,M4-T,7.037333343241992
 no_G6,Total,3,M5-T,6.548228049145257
 no_G6,Total,3,M2-G1,6.722660371057747
 no_G6,Total,3,M2-L,6.975641646542821
-no_G6,Total,3,M2-S,6.608124662232833
+no_G6,Total,3,M2-S,6.420051046846647
 no_G6,Total,3,M3-U,6.6669148470803465
 no_G6,Total,3,M3-T,6.650724921969345
 no_G6,Total,4,B0,11.2517052310136
@@ -11616,7 +11616,7 @@ no_G6,Total,4,M4-T,8.87866951018847
 no_G6,Total,4,M5-T,8.611900781399978
 no_G6,Total,4,M2-G1,8.387976439002017
 no_G6,Total,4,M2-L,8.955894280762417
-no_G6,Total,4,M2-S,8.811776149939766
+no_G6,Total,4,M2-S,8.738311536261715
 no_G6,Total,4,M3-U,8.542367617166502
 no_G6,Total,4,M3-T,8.548952359212857
 no_G6,Total,5,B0,9.66456395905203
@@ -11672,7 +11672,7 @@ no_G6,Total,8,M4-T,7.682633653151763
 no_G6,Total,8,M5-T,7.427412194283492
 no_G6,Total,8,M2-G1,8.473115437823921
 no_G6,Total,8,M2-L,7.839470327088658
-no_G6,Total,8,M2-S,8.473115437823921
+no_G6,Total,8,M2-S,8.991021319380478
 no_G6,Total,8,M3-U,7.5743972239401725
 no_G6,Total,8,M3-T,7.5743972239401725
 no_G6,Total,9,B0,10.202394615152436
@@ -11700,7 +11700,7 @@ no_G6,Total,10,M4-T,8.035665564750609
 no_G6,Total,10,M5-T,7.711015528545971
 no_G6,Total,10,M2-G1,7.996753597854986
 no_G6,Total,10,M2-L,7.773243862311938
-no_G6,Total,10,M2-S,7.709158160205243
+no_G6,Total,10,M2-S,7.791498968158376
 no_G6,Total,10,M3-U,7.616938672395338
 no_G6,Total,10,M3-T,7.615128772651145
 no_G6,Total,11,B0,11.545339513473774
@@ -11714,7 +11714,7 @@ no_G6,Total,11,M4-T,8.052771782829957
 no_G6,Total,11,M5-T,7.664180172750364
 no_G6,Total,11,M2-G1,7.288649509167976
 no_G6,Total,11,M2-L,7.726246953225099
-no_G6,Total,11,M2-S,7.729847128726526
+no_G6,Total,11,M2-S,7.591899186293828
 no_G6,Total,11,M3-U,7.737878586191703
 no_G6,Total,11,M3-T,7.737878586191703
 no_G6,Total,12,B0,10.301455543677589
@@ -11812,7 +11812,7 @@ no_G6,Total,18,M4-T,7.1758203121760475
 no_G6,Total,18,M5-T,7.082692320025358
 no_G6,Total,18,M2-G1,7.477763109175622
 no_G6,Total,18,M2-L,7.455501444410782
-no_G6,Total,18,M2-S,7.477763109175622
+no_G6,Total,18,M2-S,7.575475197058499
 no_G6,Total,18,M3-U,7.391901209388261
 no_G6,Total,18,M3-T,7.3578416524395935
 no_G6,Total,19,B0,10.806586297228439
@@ -11868,7 +11868,7 @@ no_G6,Total,22,M4-T,6.608382698341377
 no_G6,Total,22,M5-T,6.469960251202125
 no_G6,Total,22,M2-G1,6.145655464536669
 no_G6,Total,22,M2-L,6.4451714136306695
-no_G6,Total,22,M2-S,6.411643546975207
+no_G6,Total,22,M2-S,6.648507056907147
 no_G6,Total,22,M3-U,6.4271834614131835
 no_G6,Total,22,M3-T,6.454790946808195
 no_G6,Total,23,B0,10.053007470798615
@@ -11952,7 +11952,7 @@ frac_0.5,Total,3,M4-T,6.241125549706868
 frac_0.5,Total,3,M5-T,5.804459339746622
 frac_0.5,Total,3,M2-G1,7.89817030710571
 frac_0.5,Total,3,M2-L,6.909267648690504
-frac_0.5,Total,3,M2-S,6.328205570697764
+frac_0.5,Total,3,M2-S,6.242361514192301
 frac_0.5,Total,3,M3-U,6.098598770924239
 frac_0.5,Total,3,M3-T,6.11189559327871
 frac_0.5,Total,4,B0,11.31380401461768
@@ -12036,7 +12036,7 @@ frac_0.5,Total,9,M4-T,7.249996667796662
 frac_0.5,Total,9,M5-T,6.345504800524313
 frac_0.5,Total,9,M2-G1,6.700878201227283
 frac_0.5,Total,9,M2-L,6.713361745511831
-frac_0.5,Total,9,M2-S,6.571228303641051
+frac_0.5,Total,9,M2-S,6.656845365711909
 frac_0.5,Total,9,M3-U,6.515732364448437
 frac_0.5,Total,9,M3-T,6.494503289815825
 frac_0.5,Total,10,B0,10.226520006071167
@@ -12064,7 +12064,7 @@ frac_0.5,Total,11,M4-T,7.075228314851061
 frac_0.5,Total,11,M5-T,6.353262168604488
 frac_0.5,Total,11,M2-G1,7.6824592692804154
 frac_0.5,Total,11,M2-L,7.149531043190878
-frac_0.5,Total,11,M2-S,6.558132726773018
+frac_0.5,Total,11,M2-S,6.929019496757673
 frac_0.5,Total,11,M3-U,6.949937468098102
 frac_0.5,Total,11,M3-T,6.949937468098102
 frac_0.5,Total,12,B0,10.373504113125612
@@ -12078,7 +12078,7 @@ frac_0.5,Total,12,M4-T,7.115123380852199
 frac_0.5,Total,12,M5-T,6.47242925010667
 frac_0.5,Total,12,M2-G1,7.471886143467032
 frac_0.5,Total,12,M2-L,6.433309744921261
-frac_0.5,Total,12,M2-S,6.582234836522415
+frac_0.5,Total,12,M2-S,6.483284236983369
 frac_0.5,Total,12,M3-U,6.669532827296318
 frac_0.5,Total,12,M3-T,6.522864919119589
 frac_0.5,Total,13,B0,9.14995577910829
@@ -12148,7 +12148,7 @@ frac_0.5,Total,17,M4-T,6.130273213356728
 frac_0.5,Total,17,M5-T,5.84469657695669
 frac_0.5,Total,17,M2-G1,7.0996494990632
 frac_0.5,Total,17,M2-L,6.6142181549324
-frac_0.5,Total,17,M2-S,6.322418520444164
+frac_0.5,Total,17,M2-S,6.411466645833691
 frac_0.5,Total,17,M3-U,6.106778807607979
 frac_0.5,Total,17,M3-T,6.0945411956973
 frac_0.5,Total,18,B0,10.747831084264073
@@ -12162,7 +12162,7 @@ frac_0.5,Total,18,M4-T,6.1261396037072595
 frac_0.5,Total,18,M5-T,5.898092853724969
 frac_0.5,Total,18,M2-G1,7.6525715019337595
 frac_0.5,Total,18,M2-L,6.921332235078039
-frac_0.5,Total,18,M2-S,7.1121223763343435
+frac_0.5,Total,18,M2-S,6.810002860974179
 frac_0.5,Total,18,M3-U,5.839047054775149
 frac_0.5,Total,18,M3-T,5.839364553771487
 frac_0.5,Total,19,B0,10.779687951680277
@@ -12176,7 +12176,7 @@ frac_0.5,Total,19,M4-T,6.615291593926859
 frac_0.5,Total,19,M5-T,6.408150502481818
 frac_0.5,Total,19,M2-G1,7.011075430424872
 frac_0.5,Total,19,M2-L,6.529425448919955
-frac_0.5,Total,19,M2-S,6.886359590426749
+frac_0.5,Total,19,M2-S,6.667649277792165
 frac_0.5,Total,19,M3-U,6.41961302810642
 frac_0.5,Total,19,M3-T,6.418343163933426
 frac_0.5,Total,20,B0,11.298738868416836
@@ -12246,7 +12246,7 @@ frac_0.5,Total,24,M4-T,7.663746788139081
 frac_0.5,Total,24,M5-T,6.562935321737
 frac_0.5,Total,24,M2-G1,8.101247562668235
 frac_0.5,Total,24,M2-L,6.359137931911764
-frac_0.5,Total,24,M2-S,6.635469002795918
+frac_0.5,Total,24,M2-S,6.4524642425520495
 frac_0.5,Total,24,M3-U,7.377344898183298
 frac_0.5,Total,24,M3-T,7.377557308959419
 frac_0.75,Total,0,B0,10.385232844018944
@@ -12260,7 +12260,7 @@ frac_0.75,Total,0,M4-T,6.114193296934602
 frac_0.75,Total,0,M5-T,5.759078681503389
 frac_0.75,Total,0,M2-G1,7.318001238887415
 frac_0.75,Total,0,M2-L,6.054446802927745
-frac_0.75,Total,0,M2-S,6.223859844699964
+frac_0.75,Total,0,M2-S,5.942655405443581
 frac_0.75,Total,0,M3-U,6.013386020919695
 frac_0.75,Total,0,M3-T,6.006198663598899
 frac_0.75,Total,1,B0,9.400770333681207
@@ -12274,7 +12274,7 @@ frac_0.75,Total,1,M4-T,5.9140007793746445
 frac_0.75,Total,1,M5-T,5.739162012218211
 frac_0.75,Total,1,M2-G1,6.819785810603181
 frac_0.75,Total,1,M2-L,5.781154203736267
-frac_0.75,Total,1,M2-S,5.738517454599387
+frac_0.75,Total,1,M2-S,5.847731415011932
 frac_0.75,Total,1,M3-U,5.84707486509318
 frac_0.75,Total,1,M3-T,5.85189541998658
 frac_0.75,Total,2,B0,9.684268215747755
@@ -12302,7 +12302,7 @@ frac_0.75,Total,3,M4-T,6.6181304415506945
 frac_0.75,Total,3,M5-T,5.679644691465248
 frac_0.75,Total,3,M2-G1,6.80246695888549
 frac_0.75,Total,3,M2-L,6.1477087783808795
-frac_0.75,Total,3,M2-S,6.639346058008333
+frac_0.75,Total,3,M2-S,5.865842062361424
 frac_0.75,Total,3,M3-U,5.845019015185526
 frac_0.75,Total,3,M3-T,5.845019015185526
 frac_0.75,Total,4,B0,11.2524427423603
@@ -12330,7 +12330,7 @@ frac_0.75,Total,5,M4-T,5.531196124379567
 frac_0.75,Total,5,M5-T,5.221331403804908
 frac_0.75,Total,5,M2-G1,6.570643807578892
 frac_0.75,Total,5,M2-L,5.756663172326692
-frac_0.75,Total,5,M2-S,5.710655651845831
+frac_0.75,Total,5,M2-S,5.6767667129085435
 frac_0.75,Total,5,M3-U,5.474552303579556
 frac_0.75,Total,5,M3-T,5.446046183623936
 frac_0.75,Total,6,B0,10.961198138123589
@@ -12372,7 +12372,7 @@ frac_0.75,Total,8,M4-T,6.45398768999797
 frac_0.75,Total,8,M5-T,6.1256232633305485
 frac_0.75,Total,8,M2-G1,8.779879745453997
 frac_0.75,Total,8,M2-L,6.561548603093137
-frac_0.75,Total,8,M2-S,6.54614445194188
+frac_0.75,Total,8,M2-S,6.41699674646874
 frac_0.75,Total,8,M3-U,6.219165534284083
 frac_0.75,Total,8,M3-T,6.227439624132339
 frac_0.75,Total,9,B0,10.184271957327613
@@ -12400,7 +12400,7 @@ frac_0.75,Total,10,M4-T,6.873982387367239
 frac_0.75,Total,10,M5-T,6.550071846310391
 frac_0.75,Total,10,M2-G1,8.01538857459574
 frac_0.75,Total,10,M2-L,6.4201659466085585
-frac_0.75,Total,10,M2-S,6.344617182442923
+frac_0.75,Total,10,M2-S,6.5137514187358425
 frac_0.75,Total,10,M3-U,6.805662434672021
 frac_0.75,Total,10,M3-T,6.7597749140448276
 frac_0.75,Total,11,B0,11.562063697723714
@@ -12428,7 +12428,7 @@ frac_0.75,Total,12,M4-T,6.640296861017718
 frac_0.75,Total,12,M5-T,6.070261124310965
 frac_0.75,Total,12,M2-G1,7.010748858982635
 frac_0.75,Total,12,M2-L,6.12306121675141
-frac_0.75,Total,12,M2-S,6.166916209479587
+frac_0.75,Total,12,M2-S,6.2648895109001
 frac_0.75,Total,12,M3-U,7.13058510617891
 frac_0.75,Total,12,M3-T,7.130091518116639
 frac_0.75,Total,13,B0,9.158946559243603
@@ -12442,7 +12442,7 @@ frac_0.75,Total,13,M4-T,6.121233672442781
 frac_0.75,Total,13,M5-T,5.771236048230427
 frac_0.75,Total,13,M2-G1,6.911686786427502
 frac_0.75,Total,13,M2-L,6.212751081840018
-frac_0.75,Total,13,M2-S,5.89133510671635
+frac_0.75,Total,13,M2-S,6.103930138304686
 frac_0.75,Total,13,M3-U,5.895562204897983
 frac_0.75,Total,13,M3-T,5.879685569755995
 frac_0.75,Total,14,B0,9.637841480740391
@@ -12456,7 +12456,7 @@ frac_0.75,Total,14,M4-T,6.161136161098463
 frac_0.75,Total,14,M5-T,5.336679737956324
 frac_0.75,Total,14,M2-G1,6.219285115720032
 frac_0.75,Total,14,M2-L,5.523003757952441
-frac_0.75,Total,14,M2-S,5.668166907175873
+frac_0.75,Total,14,M2-S,6.1646362541212385
 frac_0.75,Total,14,M3-U,5.315162137526924
 frac_0.75,Total,14,M3-T,5.315666892040574
 frac_0.75,Total,15,B0,9.527095177088428
@@ -12470,7 +12470,7 @@ frac_0.75,Total,15,M4-T,6.468863785746113
 frac_0.75,Total,15,M5-T,5.729112313193199
 frac_0.75,Total,15,M2-G1,6.502089495677929
 frac_0.75,Total,15,M2-L,6.37990638512576
-frac_0.75,Total,15,M2-S,6.0233153101649295
+frac_0.75,Total,15,M2-S,6.172009153737827
 frac_0.75,Total,15,M3-U,5.87502908948482
 frac_0.75,Total,15,M3-T,5.852200064236548
 frac_0.75,Total,16,B0,10.291114055975836
@@ -12568,7 +12568,7 @@ frac_0.75,Total,22,M4-T,6.1667934218683484
 frac_0.75,Total,22,M5-T,5.5210285385605
 frac_0.75,Total,22,M2-G1,6.243132335532742
 frac_0.75,Total,22,M2-L,6.165697740572428
-frac_0.75,Total,22,M2-S,5.724343054327252
+frac_0.75,Total,22,M2-S,5.578263815478695
 frac_0.75,Total,22,M3-U,5.396999122633886
 frac_0.75,Total,22,M3-T,5.40801360855577
 frac_0.75,Total,23,B0,10.069750860006982
@@ -12582,7 +12582,7 @@ frac_0.75,Total,23,M4-T,6.720600902350648
 frac_0.75,Total,23,M5-T,6.502159217327261
 frac_0.75,Total,23,M2-G1,7.887097940377273
 frac_0.75,Total,23,M2-L,6.736034915987637
-frac_0.75,Total,23,M2-S,6.479900542011512
+frac_0.75,Total,23,M2-S,6.626618172993421
 frac_0.75,Total,23,M3-U,6.801552155560737
 frac_0.75,Total,23,M3-T,6.769249064667989
 frac_0.75,Total,24,B0,9.623582922784466

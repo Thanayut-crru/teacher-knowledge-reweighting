@@ -1,6 +1,6 @@
 """Render manuscript_data.docx to PDF with Word, then put the original figure files back into the PDF.
 
-usage: python -I make_pdf.py [output.pdf]
+usage: python -I make_pdf.py [output.pdf] [input.docx]
 
 Word's PDF export downsamples pictures to about 200 ppi whatever the document's image settings
 (doNotAutoCompressPictures is set, and w14:defaultImageDpi of 0, 330, 600, and 32767 made no difference;
@@ -20,7 +20,7 @@ import pymupdf
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-DOCX = HERE.parent / "manuscript_data.docx"
+DOCX = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HERE.parent / "manuscript_data.docx"
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent / "manuscript_data.pdf"
 MIN_FIGURE_WIDTH = 500  # pixels in Word's PDF; the logo is 156 pixels wide
 

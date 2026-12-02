@@ -471,12 +471,13 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--template", type=Path, default=TEMPLATE)
+    parser.add_argument("--out-dir", type=Path, default=OUT, help="folder for the two .docx files")
     args = parser.parse_args()
 
     MARKS.update(yellow=0, turquoise=0)
     builder = Builder(args.template)
     counts = builder.build(SRC)
-    output = OUT / "manuscript_data.docx"
+    output = args.out_dir / "manuscript_data.docx"
     builder.save(output)
     print(f"wrote {output.name}: tables {counts['tables']}, figures {counts['figures']}, "
           f"references {counts['references']}")
@@ -493,7 +494,7 @@ def main():
         print("  WARNING: author-year citation or 'Fig.' left in text:", leftover)
 
     MARKS.update(yellow=0, turquoise=0)
-    letter = OUT / "cover_letter_data.docx"
+    letter = args.out_dir / "cover_letter_data.docx"
     build_letter(LETTER, letter)
     print(f"wrote {letter.name}: still to fill: {MARKS['yellow']} yellow, {MARKS['turquoise']} turquoise")
 
