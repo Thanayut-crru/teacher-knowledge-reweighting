@@ -242,7 +242,7 @@ Code: MIT (`LICENSE`). Manuscript text, figures, and aggregated results: CC BY 4
 - **เตรียม repo สำหรับ Zenodo (7 ธ.ค. 2569):** ผู้วิจัยตัดสินว่าไม่ต้องรอคำตัดสินจริยธรรมก่อนขึ้น Zenodo
   - **ตรวจความเป็นส่วนตัว:** ไม่มีไฟล์รายนักเรียนหรือรายครูในไฟล์ที่ติดตามและในประวัติ git ทั้ง 10 commit อีเมลใน commit เป็นอีเมลมหาวิทยาลัย
   - **เพิ่ม:** `LICENSE` (MIT สำหรับโค้ด), `CITATION.cff` (ผู้แต่ง 5 คน รูปแบบเดียวกับ repo `low-response-label-audit` ซึ่ง Zenodo อ่านเป็นข้อมูลของ record), `requirements.txt` (รุ่นที่ใช้จริง) และส่วนภาษาอังกฤษที่หัว README
-  - **เอาออกจาก repo:** ร่าง draft1–6 และ `manuscript/submission_CAEAI/` (ไฟล์ยังอยู่ในเครื่อง แต่ยังอยู่ในประวัติ git ที่จะ push ขึ้น GitHub; snapshot ที่ Zenodo เก็บจะไม่มี)
+  - **เอาออกจาก repo:** ร่าง draft1–6 และ `manuscript/submission_CAEAI/` ไฟล์ยังอยู่ในเครื่อง และลบออกจากประวัติ git ทุก commit แล้วด้วย `git filter-branch` ก่อน push ครั้งแรก (tree ของ commit ล่าสุดเหมือนเดิม; ประวัติเดิมสำรองไว้ใน `refs/original/` ในเครื่อง ซึ่งไม่ถูก push เมื่อ push เฉพาะ `main`)
   - **คงไว้:** แม่แบบ MDPI ใน `DATA_MDPI/src/template/` เพราะ build_mdpi.py ต้องใช้ ระบุใน README ว่าเป็นของ MDPI
   - **ยังรอ:** ผู้วิจัยสร้าง repo `Thanayut-crru/teacher-knowledge-reweighting` (Public) และเปิดสวิตช์ใน Zenodo แล้วผม push และ tag v1.0.0 ผู้วิจัยกด Publish release แล้วผมอ่าน DOI จาก Zenodo มาใส่ต้นฉบับ
 - **06 `analysis\06_explain.py` → `results\06_explain`:**
