@@ -1,7 +1,48 @@
-# ArKaMath: งานวิจัยรอบใหม่
+# Reweighting or Augmenting? Code, analysis plan, and aggregated results
 
-> **About this repository.** Code, analysis plan, aggregated results, and manuscript sources for "Reweighting or Augmenting? Two Routes for Bringing Teacher Knowledge into Data for Predicting Mathematics Achievement". The scripts in `analysis/` run in numbered order (`python -I`), and `manuscript/src` and `DATA_MDPI/src` build the manuscripts from `results/`. **Individual-level data are not included:** the student records (scores and background factors) are existing records of 11 schools, used with the directors' permission, and include ethnic origin, which is sensitive personal data under Thailand's Personal Data Protection Act; the teachers' individual survey responses await the ethics committee's decision. Files with one row per student or per teacher are therefore listed in `.gitignore`, so the scripts cannot be re-run from this repository alone. The log below is in Thai.
->
+This repository accompanies the article "Reweighting or Augmenting? Two Routes for Bringing Teacher Knowledge into Data for Predicting Mathematics Achievement" (submitted to *Data*, MDPI). It contains the analysis scripts, the analysis plan with its dated amendments, the aggregated results with run logs, the figures, and the sources from which the manuscript is built.
+
+## Contents
+
+| Path | Contents |
+|---|---|
+| `analysis/` | Analysis scripts, run in numbered order with `python -I`; each writes `results/<script>/` and `results/<script>_run.log` |
+| `results/` | Aggregated outputs of the scripts; `results/_archive_*` keep the outputs replaced by later corrections, for traceability |
+| `ANALYSIS_PLAN.md` | Analysis plan and its amendments, with dates and reasons (in Thai) |
+| `DATA_MDPI/src/` | Manuscript, cover letter, and Questionnaire S1 builders for *Data*; `manuscript_data.md` is the manuscript source |
+| `DATA_MDPI/` | Built manuscript (`.docx`, `.pdf`), cover letter, and Questionnaire S1 (the teacher survey in Thai with an English translation) |
+| `manuscript/src/` | `values.py`, which reads every number cited in the manuscript from `results/` and checks the claims in the text, and the tables and figures shared by the builders |
+
+## Scripts
+
+| Script | Purpose |
+|---|---|
+| `01_check_item_files.py` | Checks the item-level score sheets against the score workbook; test reliability and agreement between tests |
+| `02_build_dataset.py` | Builds the analysis dataset (421 students) and applies the exclusions |
+| `03_teacher_weights.py` | Computes the factor-group weights from the teacher survey, with bootstrap and leave-one-out intervals |
+| `04_models.py` | Main comparison: 5 × 5 repeated nested cross-validation of all models (B0, B1, M1, M2, M3, M4, M5) |
+| `05_sensitivity.py` | Sensitivity analyses (other teacher weight sets, leaving out each teacher, training-set size, and other scenarios) with corrected resampled t-tests |
+| `06_explain.py` | Grouped SHAP and permutation importance; agreement between teachers' and model-derived importance |
+| `07_figures_tables.py` | Figures and tables |
+| `08_weight_null.py` | Teachers' weights compared with random weight vectors |
+| `09_label_permutation.py` | Exact permutation test over the 5,040 assignments of the weights to the groups |
+| `10_unit_outcomes.py` | The main comparison repeated with the fourth unit test and the first three as separate outcomes |
+| `11_route_increment.py` | Increment attributable to the teachers' weights within each route, and the column multipliers of the reweighted elastic net |
+
+The software versions are listed in `requirements.txt`. `DATA_MDPI/src/make_pdf.py` exports the PDF with Microsoft Word (Windows). The MDPI template in `DATA_MDPI/src/template/` belongs to MDPI and is included only to build the manuscript; it is not covered by the licences below.
+
+## Data not included
+
+Individual-level data are not in this repository. The student data (test scores and background factors) are existing records of 11 schools, used with the written permission of the school directors; they include ethnic origin, which is sensitive personal data under Thailand's Personal Data Protection Act. The teachers' individual survey responses are not public. Files with one row per student or per teacher are listed in `.gitignore`. The scripts and the manuscript builders read these files, so they cannot be re-run from this repository alone; the aggregated outputs and run logs show what each run produced.
+
+## Licence and citation
+
+Code: MIT (`LICENSE`). Manuscript text, figures, and aggregated results: CC BY 4.0. Please cite the article; citation metadata are in `CITATION.cff`.
+
+---
+
+# บันทึกการทำงาน (ภาษาไทย)
+
 > **เกี่ยวกับ repo นี้:** มีโค้ด แผนวิเคราะห์ ผลที่เป็นค่าสรุป และต้นฉบับบทความ ไม่มีข้อมูลรายคน คือข้อมูลนักเรียนที่เป็นของโรงเรียนและคำตอบรายครู รายการไฟล์ที่ไม่อัปโหลดอยู่ใน `.gitignore`
 
 เริ่ม 6 พ.ย. 2569 แทนงานเดิมใน `D:\ka\paperQ1` (ของเดิมเก็บไว้ครบ ไม่ได้ลบหรือย้าย)
@@ -191,6 +232,19 @@
     - ตอน 2 สั่งให้รวม 100 พอดีแต่ฟอร์มไม่ตรวจผลรวม
     - ตอน 3 คำชี้แจงบรรยายมาตราสองฝั่ง (= และ 3/5/7/9) แต่ตารางให้แต่ละกลุ่มมีแถวของตัวเอง ช่องเป็น = และ 1–8
   - **ข้อควรรู้:** คำนำของฟอร์มบอกว่าคำตอบบันทึกเป็นไฟล์ในเครื่องผู้ตอบแล้วส่งให้ผู้วิจัย ซึ่งไม่ตรงกับการทำงานของ Google Forms
+- **รหัส X9 สถานภาพครอบครัว (7 ธ.ค. 2569):** ผู้วิจัยให้ไฟล์ `RAW_DATA\07-5 แบบเก็บข้อมูลการวิจัย.pdf` (แบบเก็บข้อมูลรายนักเรียนของโครงการ)
+  - **ที่มาของรหัส:** ข้อ 2.3 มี 7 ตัวเลือก ตัวแปรแจกแจงอื่นทุกตัวใน codebook ลงรหัสตามลำดับในแบบฟอร์มนี้ จึงอ่านได้ว่า 1 = พ่อแม่อยู่ด้วยกัน, 2 = แยกกันอยู่, 3 = หย่าร้าง, 4 = พ่อเสียชีวิต/สาบสูญ
+  - **ข้อไม่ตรงกัน:** codebook เขียน X9 ว่า "1–8" แต่แบบฟอร์มมี 7 ตัวเลือก ในข้อมูลมีเฉพาะรหัส 1–4
+  - **ตาราง 2:** ใส่ชื่อหมวดเป็นสีฟ้า (รอยืนยัน) ระบุว่าอีก 3 หมวดไม่พบในข้อมูล และ X10 แก้ "parents" เป็น "father or mother" ตามแบบฟอร์ม และระบุว่าไม่มีนักเรียนอยู่ลำพัง
+  - **ยืนยันแล้ว:** ผู้วิจัยยืนยันรหัส 1–4 ตามลำดับในแบบฟอร์ม เอาสีฟ้าในตาราง 2 ออก
+  - **สิ่งที่ยังเหลือ:** สีเหลือง 6 จุดในต้นฉบับ และสีฟ้า 12 ช่วง
+  - **ต้นฉบับ 3.3:** ผู้วิจัยแจ้งว่าแบบฟอร์มนี้ใช้คัดลอกจากข้อมูลเดิมเท่านั้น จึงเพิ่มประโยคว่าตัวแปรถูกคัดลอกจากทะเบียนลงแบบเก็บข้อมูลรายนักเรียน และไม่ได้เก็บข้อมูลใหม่จากนักเรียนหรือครอบครัว
+- **เตรียม repo สำหรับ Zenodo (7 ธ.ค. 2569):** ผู้วิจัยตัดสินว่าไม่ต้องรอคำตัดสินจริยธรรมก่อนขึ้น Zenodo
+  - **ตรวจความเป็นส่วนตัว:** ไม่มีไฟล์รายนักเรียนหรือรายครูในไฟล์ที่ติดตามและในประวัติ git ทั้ง 10 commit อีเมลใน commit เป็นอีเมลมหาวิทยาลัย
+  - **เพิ่ม:** `LICENSE` (MIT สำหรับโค้ด), `CITATION.cff` (ผู้แต่ง 5 คน รูปแบบเดียวกับ repo `low-response-label-audit` ซึ่ง Zenodo อ่านเป็นข้อมูลของ record), `requirements.txt` (รุ่นที่ใช้จริง) และส่วนภาษาอังกฤษที่หัว README
+  - **เอาออกจาก repo:** ร่าง draft1–6 และ `manuscript/submission_CAEAI/` (ไฟล์ยังอยู่ในเครื่อง แต่ยังอยู่ในประวัติ git ที่จะ push ขึ้น GitHub; snapshot ที่ Zenodo เก็บจะไม่มี)
+  - **คงไว้:** แม่แบบ MDPI ใน `DATA_MDPI/src/template/` เพราะ build_mdpi.py ต้องใช้ ระบุใน README ว่าเป็นของ MDPI
+  - **ยังรอ:** ผู้วิจัยสร้าง repo `Thanayut-crru/teacher-knowledge-reweighting` (Public) และเปิดสวิตช์ใน Zenodo แล้วผม push และ tag v1.0.0 ผู้วิจัยกด Publish release แล้วผมอ่าน DOI จาก Zenodo มาใส่ต้นฉบับ
 - **06 `analysis\06_explain.py` → `results\06_explain`:**
   - SHAP รายกลุ่มของ M1 สำหรับคะแนนรวม: G1 56.7, G6 27.0, G4 5.6, G3 4.8, G7 3.7, G5 1.6, G2 0.6 (%)
   - permutation importance: G1 72, G6 25 ที่เหลือใกล้ 0

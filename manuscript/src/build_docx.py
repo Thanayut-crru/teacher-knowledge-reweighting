@@ -86,8 +86,11 @@ TABLES = {
              "X13: 1 = none, 2 = generator or solar, 3 = grid; X14: bottled or vending-machine water, tap water, well "
              "water, rain or mountain-stream water, nominal; X16: six modes from walking to motorcycle taxi, nominal"],
             ["G5 Family structure", "Family status (X9); person the student lives with (X10)",
-             "Both nominal. X9: [[category labels]]; X10: parents, relatives, alone, guardian or employer, dormitory "
-             "or foundation"],
+             "Both nominal. X9: 1 = parents living together, 2 = parents living apart, 3 = parents divorced, "
+             "4 = father deceased or missing (three further categories on the data collection form, mother "
+             "deceased or missing, both parents deceased or missing, and abandoned by a parent, did not occur); "
+             "X10: father or mother, relatives, alone, guardian or employer, dormitory or foundation (no student "
+             "lived alone)"],
             ["G6 Ethnicity and language", "Ethnic group (X17); after-school Chinese lessons (X18)",
              "X17: Akha, Lahu, Chinese Haw, Tai Yai, other (Hmong, Lisu, and Mien merged into other), nominal; "
              "X18: 1 = yes, 2 = no"],

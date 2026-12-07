@@ -1,0 +1,18 @@
+# Versions used for the reported results (Python 3.12.10, Windows 11)
+
+# analysis/
+numpy==2.5.2
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.0
+xgboost==3.4.1
+joblib==1.6.0
+threadpoolctl==3.6.0
+openpyxl==3.1.5
+matplotlib==3.11.1
+
+# manuscript builders (manuscript/src, DATA_MDPI/src)
+python-docx==1.2.0
+lxml==6.1.2
+pymupdf==1.28.2
+pillow==12.3.0

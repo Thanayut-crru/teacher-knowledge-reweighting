@@ -11,6 +11,10 @@ results/**/synthetic_provenance.csv
 results/**/core_teacher_shares.csv
 results/**/core_leave_one_out.csv
 
+# superseded drafts and the earlier journal submission (sources stay in manuscript/src)
+manuscript/Arkamath_teacher_knowledge_draft*.docx
+manuscript/submission_CAEAI/
+
 # build and editor files
 __pycache__/
 *.pyc
