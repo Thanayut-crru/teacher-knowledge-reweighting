@@ -1,148 +1,205 @@
 """Build Questionnaire S1 (teacher survey, Thai original with English translation) for the Data submission.
 
-usage: python -I make_questionnaire_s1.py [path/to/teacher_survey.xlsx]
+usage: python -I make_questionnaire_s1.py [survey_form.json] [teacher_survey.xlsx]
 
-The original Google Form is not in the project folder, so the wording of every item is taken from the
-column headings of the form's response export (RAW_DATA/ความคิดเห็นครู/teacher_survey_2026-11-05.xlsx),
-which Google Forms writes verbatim. The script checks that each heading matches the Thai text below
-before writing its translation, so a translation cannot drift from the form. Response options are the
-answers that respondents gave. Not in the export, and therefore left in yellow for the authors to
-complete from the original form: the form's title and introduction, the information given before the
-consent question, the instructions of each section, the description and example task shown for each Bloom
-level, answer options that no respondent chose, and the labels of the pairwise-comparison scale.
-Writes ../Questionnaire_S1.docx. No response is copied into the document.
+Source: survey_form.json, the complete structure of the Google Form as published (form title and
+description, sections and their instructions, every item, its options, whether it was required, grid rows
+and columns), extracted on 7 Dec 2026 by extract_form.py from https://forms.gle/9VkEa78xYNyBrucf7. Every
+Thai text in the form must have an English translation in EN below, or the script stops, so nothing in the
+form is left out. If the response export is present (RAW_DATA, not in the repository), the script also
+checks that its column headings match the items of the form. Writes ../Questionnaire_S1.docx; no response
+is copied into it. (Version of 2 Dec 2026, built from the response export alone, replaced on 7 Dec 2026.)
 """
-import re
+import json
 import sys
 from pathlib import Path
 
 import pandas as pd
 from docx import Document
-from docx.enum.text import WD_COLOR_INDEX
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Cm, Pt
+from docx.shared import Cm, Pt, RGBColor
 
 HERE = Path(__file__).resolve().parent
-SURVEY = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[1] / "RAW_DATA" / "ความคิดเห็นครู" / "teacher_survey_2026-11-05.xlsx"
+FORM = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "survey_form.json"
+EXPORT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parents[1] / "RAW_DATA" / "ความคิดเห็นครู" / "teacher_survey_2026-11-05.xlsx"
 OUT = HERE.parent / "Questionnaire_S1.docx"
 FONT = "Tahoma"  # covers Thai and Latin script
 
-SECTION1 = [  # (column, item, Thai as in the form, English, response format)
-    (1, "Consent", "ท่านยินยอมเข้าร่วมตอบแบบสำรวจนี้หรือไม่", "Do you agree to take part in this survey?",
-     "Single choice: ยินยอม (I agree); [[other option(s), e.g. ไม่ยินยอม (I do not agree)]]"),
-    (2, "1.1", "1.1 ท่านเป็นครูคณิตศาสตร์ ป.6 ของนักเรียนที่ร่วมโครงการวิจัย ArKaMath หรือไม่",
-     "Are you a Grade 6 mathematics teacher of the students taking part in the ArKaMath research project?",
-     "Single choice: ใช่ (Yes); ไม่ใช่ (No); ไม่แน่ใจ (Not sure)"),
-    (3, "1.2", "1.2 ประสบการณ์สอนคณิตศาสตร์ ป.6 (ปี)", "Experience teaching Grade 6 mathematics (years)",
-     "Short text answer"),
-    (4, "1.3", "1.3 ขนาดของโรงเรียนที่ท่านสอน", "Size of the school where you teach",
-     "Single choice: เล็ก (Small); กลาง (Medium); ใหญ่ (Large)"),
-    (5, "1.4", "1.4 นักเรียนในห้องที่ท่านสอนเป็นนักเรียนกลุ่มชาติพันธุ์ประมาณเท่าใด",
-     "About what share of the students in the class you teach belong to ethnic groups?",
-     "Single choice: น้อยกว่าครึ่ง (Less than half); ครึ่งหนึ่งขึ้นไป (Half or more); เกือบทั้งหมด (Almost all)"),
-    (6, "1.5", "1.5 ท่านสื่อสารด้วยภาษาแม่ของนักเรียนส่วนใหญ่ในห้องได้หรือไม่",
-     "Can you communicate in the home language of most students in your class?",
-     "Single choice: ได้ดี (Well); ได้บ้าง (Somewhat); ไม่ได้ (No); นักเรียนส่วนใหญ่ใช้ภาษาไทยเป็นภาษาแม่ "
-     "(Most students' home language is Thai)"),
-    (7, "1.6", "1.6 ความเห็นของท่านในแบบสำรวจนี้มาจากแหล่งใด (เลือกได้หลายข้อ)",
-     "Where do the views you give in this survey come from? (more than one answer allowed)",
-     "Multiple choice: คะแนนสอบ (Test scores); การสังเกตในชั้นเรียน (Classroom observation); ผลงานนักเรียน "
-     "(Students' work); การพูดคุยกับผู้ปกครอง (Talking with parents); การเยี่ยมบ้าน (Home visits); อื่น ๆ (Other)"),
-    (8, "1.7", "1.7 ท่านเคยเห็นผลการวิเคราะห์ด้วย AI หรือสถิติ ว่าปัจจัยใดสัมพันธ์กับคะแนนของนักเรียนในโครงการนี้หรือไม่ "
-               "(เช่น กราฟ SHAP หน้าสรุปของ ArKaMath หรือบทคัดย่อของงานวิจัยนี้)",
-     "Have you seen results of AI or statistical analyses showing which factors are associated with the scores of "
-     "students in this project (for example, SHAP graphs, the ArKaMath summary page, or the abstract of this research)?",
-     "Single choice: เคย (Yes); ยังไม่เคย (Not yet); ไม่แน่ใจ (Not sure)"),
-    (9, "1.8", "1.8 ท่านเป็นผู้วิจัยหรือผู้ช่วยวิจัยในโครงการนี้หรือไม่",
-     "Are you a researcher or research assistant in this project?", "Single choice: ใช่ (Yes); ไม่ใช่ (No)"),
-]
-GROUPS = {  # Thai heading of a section 2 field (group name, then its factors) -> English
-    "ลักษณะบุคคล เพศของนักเรียน": "Personal characteristics: student's sex",
-    "ชาติพันธุ์และภาษา กลุ่มชาติพันธุ์ของนักเรียน, การเรียนภาษาจีนหลังเลิกเรียน":
-        "Ethnicity and language: student's ethnic group, after-school Chinese lessons",
-    "โรงเรียน ขนาดโรงเรียน, ความเพียงพอของ ICT และอินเทอร์เน็ตในโรงเรียน":
-        "School: school size, adequacy of ICT and internet at the school",
-    "โครงสร้างครอบครัว สถานภาพครอบครัว, ผู้ที่นักเรียนอาศัยอยู่ด้วย":
-        "Family structure: family status, person the student lives with",
-    "ที่อยู่อาศัยและการเดินทาง แหล่งไฟฟ้า, แหล่งน้ำดื่ม, วิธีเดินทางไปโรงเรียน":
-        "Housing and travel: source of electricity, source of drinking water, mode of travel to school",
-    "ผลการเรียนเดิม เกรดเฉลี่ย ป.5, เกรดคณิตศาสตร์ ป.5, เกรดภาษาไทย ป.5, คะแนนคัดกรองคณิตศาสตร์และภาษาไทย":
-        "Prior achievement: Grade 5 grade point average, Grade 5 mathematics grade, Grade 5 Thai language grade, "
-        "mathematics and Thai screening scores",
-    "ฐานะครัวเรือน การศึกษาของผู้ปกครอง, รายได้ครัวเรือน, จำนวนสมาชิก, เครื่องใช้ในบ้าน":
-        "Household socioeconomic status: parental education, household income, number of household members, "
-        "household appliances",
+GROUP_EN = {"ลักษณะบุคคล": "Personal characteristics", "ชาติพันธุ์และภาษา": "Ethnicity and language",
+            "โรงเรียน": "School", "โครงสร้างครอบครัว": "Family structure",
+            "ที่อยู่อาศัยและการเดินทาง": "Housing and travel", "ผลการเรียนเดิม": "Prior achievement",
+            "ฐานะครัวเรือน": "Household socioeconomic status"}
+FACTORS_EN = {"เพศของนักเรียน": "student's sex",
+              "กลุ่มชาติพันธุ์ของนักเรียน, การเรียนภาษาจีนหลังเลิกเรียน": "student's ethnic group, after-school Chinese lessons",
+              "ขนาดโรงเรียน, ความเพียงพอของ ICT และอินเทอร์เน็ตในโรงเรียน": "school size, adequacy of ICT and internet at the school",
+              "สถานภาพครอบครัว, ผู้ที่นักเรียนอาศัยอยู่ด้วย": "family status, person the student lives with",
+              "แหล่งไฟฟ้า, แหล่งน้ำดื่ม, วิธีเดินทางไปโรงเรียน": "source of electricity, source of drinking water, mode of travel to school",
+              "เกรดเฉลี่ย ป.5, เกรดคณิตศาสตร์ ป.5, เกรดภาษาไทย ป.5, คะแนนคัดกรองคณิตศาสตร์และภาษาไทย":
+                  "Grade 5 grade point average, Grade 5 mathematics grade, Grade 5 Thai language grade, mathematics and Thai screening scores",
+              "การศึกษาของผู้ปกครอง, รายได้ครัวเรือน, จำนวนสมาชิก, เครื่องใช้ในบ้าน":
+                  "parental education, household income, number of household members, household appliances"}
+EN = {
+    # title and description of the form
+    "แบบสำรวจความเห็นของครูต่อปัจจัยที่สัมพันธ์กับผลการเรียนคณิตศาสตร์รายระดับการคิดของบลูม":
+        "Survey of teachers' views on factors associated with mathematics achievement at each level of thinking in Bloom's taxonomy",
+    "การพัฒนาการเรียนรู้เฉพาะบุคคลด้วยปัญญาประดิษฐ์เชิงอธิบายได้ตามกรอบอนุกรมวิธานของบลูม ในเรื่องจำนวนและการดำเนินการ สำหรับนักเรียนประถมศึกษา":
+        "Personalized learning with explainable artificial intelligence within the framework of Bloom's taxonomy, on numbers "
+        "and operations, for primary school students [title of the research project]",
+    "คำชี้แจง": "Instructions",
+    "แบบสำรวจนี้ถามความเห็นจากประสบการณ์ของท่านว่า ปัจจัยด้านนักเรียน ครอบครัว และโรงเรียน สัมพันธ์กับผลการเรียนคณิตศาสตร์ ป.6 ในแต่ละระดับการคิดมากน้อยเพียงใด ไม่มีคำตอบถูกหรือผิด ใช้เวลาประมาณ 15 นาที":
+        "This survey asks for your views, based on your experience, on how strongly factors related to students, families, "
+        "and schools are associated with Grade 6 mathematics achievement at each level of thinking. There are no right or "
+        "wrong answers. It takes about 15 minutes.",
+    "แบบสำรวจไม่เก็บชื่อของท่านหรือชื่อโรงเรียน คำตอบบันทึกเป็นไฟล์ในเครื่องของท่าน แล้วท่านส่งไฟล์นั้นให้ผู้วิจัย การเข้าร่วมเป็นไปโดยสมัครใจ และหยุดตอบได้ทุกเมื่อ":
+        "The survey does not collect your name or the name of your school. Your answers are saved as a file on your device, "
+        "and you send that file to the researcher. Participation is voluntary, and you may stop answering at any time.",
+    "โปรดตอบจากประสบการณ์ของท่านเอง ก่อนดูผลการวิเคราะห์ใด ๆ ของโครงการ คะแนนในแบบสำรวจนี้หมายถึงความสัมพันธ์ของปัจจัยกับผลการเรียน ไม่ได้หมายถึงความสามารถของนักเรียนกลุ่มใด":
+        "Please answer from your own experience, before looking at any analysis results of the project. The points in this "
+        "survey refer to how strongly a factor is associated with achievement, not to the ability of any group of students.",
+    "เลขรับรองจริยธรรม: รอเลขรับรอง": "Ethics approval number: pending",
+    # consent and section 1
+    "ท่านยินยอมเข้าร่วมตอบแบบสำรวจนี้หรือไม่": "Do you agree to take part in this survey?",
+    "ยินยอม": "I agree", "ไม่ยินยอม": "I do not agree",
+    "ส่วนที่ 1": "Section 1", "ข้อมูลทั่วไป": "General information",
+    "1.1 ท่านเป็นครูคณิตศาสตร์ ป.6 ของนักเรียนที่ร่วมโครงการวิจัย ArKaMath หรือไม่":
+        "1.1 Are you a Grade 6 mathematics teacher of the students taking part in the ArKaMath research project?",
+    "ใช่": "Yes", "ไม่ใช่": "No", "ไม่แน่ใจ": "Not sure",
+    "1.2 ประสบการณ์สอนคณิตศาสตร์ ป.6 (ปี)": "1.2 Experience teaching Grade 6 mathematics (years)",
+    "1.3 ขนาดของโรงเรียนที่ท่านสอน": "1.3 Size of the school where you teach",
+    "เล็ก": "Small", "กลาง": "Medium", "ใหญ่": "Large",
+    "1.4 นักเรียนในห้องที่ท่านสอนเป็นนักเรียนกลุ่มชาติพันธุ์ประมาณเท่าใด":
+        "1.4 About what share of the students in the class you teach belong to ethnic groups?",
+    "ไม่มี": "None", "น้อยกว่าครึ่ง": "Less than half", "ครึ่งหนึ่งขึ้นไป": "Half or more", "เกือบทั้งหมด": "Almost all",
+    "1.5 ท่านสื่อสารด้วยภาษาแม่ของนักเรียนส่วนใหญ่ในห้องได้หรือไม่":
+        "1.5 Can you communicate in the home language of most students in your class?",
+    "ได้ดี": "Well", "ได้บ้าง": "Somewhat", "ไม่ได้": "No",
+    "นักเรียนส่วนใหญ่ใช้ภาษาไทยเป็นภาษาแม่": "Most students' home language is Thai",
+    "1.6 ความเห็นของท่านในแบบสำรวจนี้มาจากแหล่งใด (เลือกได้หลายข้อ)":
+        "1.6 Where do the views you give in this survey come from? (more than one answer allowed)",
+    "คะแนนสอบ": "Test scores", "การสังเกตในชั้นเรียน": "Classroom observation", "ผลงานนักเรียน": "Students' work",
+    "การพูดคุยกับผู้ปกครอง": "Talking with parents", "การเยี่ยมบ้าน": "Home visits", "อื่น ๆ": "Other",
+    "1.7 ท่านเคยเห็นผลการวิเคราะห์ด้วย AI หรือสถิติ ว่าปัจจัยใดสัมพันธ์กับคะแนนของนักเรียนในโครงการนี้หรือไม่ (เช่น กราฟ SHAP หน้าสรุปของ ArKaMath หรือบทคัดย่อของงานวิจัยนี้)":
+        "1.7 Have you seen results of AI or statistical analyses showing which factors are associated with the scores of "
+        "students in this project (for example, SHAP graphs, the ArKaMath summary page, or the abstract of this research)?",
+    "ยังไม่เคย": "Not yet", "เคย": "Yes",
+    "1.8 ท่านเป็นผู้วิจัยหรือผู้ช่วยวิจัยในโครงการนี้หรือไม่": "1.8 Are you a researcher or research assistant in this project?",
+    # section 2
+    "ส่วนที่ 2 แบ่ง 100 คะแนนในแต่ละระดับการคิด": "Section 2. Divide 100 points at each level of thinking",
+    "ในแต่ละระดับการคิด โปรดแบ่ง 100 คะแนนให้ 7 กลุ่มปัจจัย ตามที่ท่านเห็นว่าแต่ละกลุ่มสัมพันธ์กับผลการเรียนในระดับนั้นมากเพียงใด กลุ่มที่สัมพันธ์มากให้คะแนนมาก กลุ่มที่ไม่สัมพันธ์ให้ 0 ได้ ผลรวมต้องเท่ากับ 100 พอดี":
+        "For each level of thinking, please divide 100 points among the seven factor groups according to how strongly you "
+        "think each group is associated with achievement at that level. Give more points to a group that is more strongly "
+        "associated; a group that is not associated may receive 0. The total must be exactly 100.",
+    "แต่ละระดับการคิดอาจได้การแบ่งต่างกันหรือเหมือนกันก็ได้ ตามที่ท่านเห็นจริง":
+        "The division may differ between levels or be the same, as you actually see it.",
+    "2.1 ระดับจำ (Remembering)": "2.1 Remembering",
+    "ระลึกข้อเท็จจริง นิยาม หรือสูตร เช่น บอกความหมายของเศษส่วน หรือบอกสูตรหาร้อยละ":
+        "Recall facts, definitions, or formulas, for example, state the meaning of a fraction or the formula for a percentage.",
+    "2.2 ระดับเข้าใจ (Understanding)": "2.2 Understanding",
+    "อธิบาย แปลความ หรือเปรียบเทียบ เช่น อธิบายว่าทำไม 0.5 เท่ากับ 1/2":
+        "Explain, interpret, or compare, for example, explain why 0.5 equals 1/2.",
+    "2.3 ระดับประยุกต์ใช้ (Applying)": "2.3 Applying",
+    "ใช้วิธีหรือสูตรแก้โจทย์ที่คุ้นเคย เช่น หาร้อยละของจำนวนที่กำหนด":
+        "Use a method or formula to solve a familiar problem, for example, find a percentage of a given number.",
+    "2.4 ระดับวิเคราะห์ (Analysing)": "2.4 Analysing",
+    "แยกส่วนโจทย์ หาความสัมพันธ์ และเลือกวิธี เช่น โจทย์ปัญหาหลายขั้นตอน":
+        "Break a problem into parts, find relationships, and choose a method, for example, a multi-step word problem.",
+    "2.5 ระดับประเมินค่า (Evaluating)": "2.5 Evaluating",
+    "ตัดสินความถูกต้องของคำตอบหรือวิธีคิดพร้อมเหตุผล เช่น ตรวจว่าวิธีของเพื่อนถูกหรือไม่":
+        "Judge with reasons whether an answer or a way of thinking is correct, for example, check whether a classmate's "
+        "method is right.",
+    # section 3
+    "ส่วนที่ 3 เปรียบเทียบกลุ่มปัจจัยทีละคู่ (ภาพรวม)": "Section 3. Compare the factor groups in pairs (overall)",
+    "ในแต่ละคู่ โปรดเลือกว่ากลุ่มใดสัมพันธ์กับผลการเรียนคณิตศาสตร์ ป.6 โดยรวมมากกว่า และมากกว่าเพียงใด เลือกช่องที่อยู่ฝั่งกลุ่มที่ท่านเห็นว่าสัมพันธ์มากกว่า ช่องกลาง (=) คือสัมพันธ์เท่ากัน":
+        "For each pair, please choose which group is more strongly associated with Grade 6 mathematics achievement overall, "
+        "and by how much. Choose a box on the side of the group that you think is more strongly associated; the middle box "
+        "(=) means equally associated.",
+    "3 = มากกว่าเล็กน้อย · 5 = มากกว่าชัดเจน · 7 = มากกว่ามาก · 9 = มากกว่าที่สุด":
+        "3 = slightly more · 5 = clearly more · 7 = much more · 9 = most strongly more",
+    # section 4
+    "ส่วนที่ 4": "Section 4",
+    "ความเห็นเพิ่มเติม (ไม่บังคับ) โปรดอย่าระบุชื่อนักเรียน ชื่อครู หรือชื่อโรงเรียน":
+        "Additional comments (optional). Please do not give the names of students, teachers, or schools.",
+    "4.1 เหตุผลหรือตัวอย่างจากห้องเรียนที่ทำให้ท่านแบ่งคะแนนแบบนี้":
+        "4.1 Reasons or examples from your classroom for dividing the points in this way",
+    "4.2 ปัจจัยอื่นที่ท่านคิดว่าสำคัญ แต่ไม่อยู่ในรายการ": "4.2 Other factors that you think are important but are not in the list",
+    "4.3 ข้อคำถามที่ไม่ชัดเจน": "4.3 Items that were unclear",
 }
-GROUP_NAME = {"ลักษณะบุคคล": "Personal characteristics", "ชาติพันธุ์และภาษา": "Ethnicity and language",
-              "โรงเรียน": "School", "โครงสร้างครอบครัว": "Family structure",
-              "ที่อยู่อาศัยและการเดินทาง": "Housing and travel", "ผลการเรียนเดิม": "Prior achievement",
-              "ฐานะครัวเรือน": "Household socioeconomic status"}
-LEVELS = [("2.1", "Remembering"), ("2.2", "Understanding"), ("2.3", "Applying"), ("2.4", "Analyzing"),
-          ("2.5", "Evaluating")]
-SECTION4 = [(87, "4.1", "4.1 เหตุผลหรือตัวอย่างจากห้องเรียนที่ทำให้ท่านแบ่งคะแนนแบบนี้",
-             "Reasons or examples from your classroom for dividing the points in this way"),
-            (88, "4.2", "4.2 ปัจจัยอื่นที่ท่านคิดว่าสำคัญ แต่ไม่อยู่ในรายการ",
-             "Other factors that you think are important but are not in the list"),
-            (89, "4.3", "4.3 ข้อคำถามที่ไม่ชัดเจน", "Items that were unclear")]
-TOKEN = re.compile(r"(\[\[.*?\]\])")
+TYPE_EN = {"short": "Short answer", "paragraph": "Long answer", "choice": "Single choice", "checkbox": "Checkboxes",
+           "grid": "Grid, one answer per row"}
 
 
-def fonts(run, size=None):
+def norm(s):
+    return " ".join((s or "").split())
+
+
+def en(th):
+    """English for a Thai text of the form; group headings and group lists are composed from their parts."""
+    t = norm(th)
+    if t in EN:
+        return EN[t]
+    for g, ge in GROUP_EN.items():
+        if t == g:
+            return ge
+        for f, fe in FACTORS_EN.items():
+            if t == f"{g} {f}":
+                return f"{ge}: {fe}"
+            if t == f"{g} ({f})":
+                return f"{ge} ({fe})"
+    if " vs " in t:
+        a, b = (norm(x) for x in t.split(" ", 1)[1].split(" vs "))
+        if a in GROUP_EN and b in GROUP_EN:
+            return f"{t.split(' ', 1)[0]} {GROUP_EN[a]} vs {GROUP_EN[b]}"
+    raise SystemExit(f"no English translation for: {t!r}")
+
+
+def fonts(run, size):
     run.font.name = FONT
     rpr = run._r.get_or_add_rPr()
-    rfonts = rpr.find(qn("w:rFonts"))
-    if rfonts is None:
-        rfonts = OxmlElement("w:rFonts")
-        rpr.insert(0, rfonts)
-    for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
-        rfonts.set(qn(attr), FONT)
-    if size:
-        run.font.size = Pt(size)
-        szcs = OxmlElement("w:szCs")
-        szcs.set(qn("w:val"), str(int(size * 2)))
-        rpr.append(szcs)
+    rf = rpr.find(qn("w:rFonts"))
+    if rf is None:
+        rf = OxmlElement("w:rFonts")
+        rpr.insert(0, rf)
+    for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+        rf.set(qn(a), FONT)
+    run.font.size = Pt(size)
+    szcs = OxmlElement("w:szCs")
+    szcs.set(qn("w:val"), str(int(size * 2)))
+    rpr.append(szcs)
 
 
-def write(par, text, size=None, bold=False, italic=False):
-    """Text with [[...]] parts in yellow (to be completed by the authors)."""
-    for part in TOKEN.split(text):
-        if not part:
-            continue
-        yellow = part.startswith("[[")
-        run = par.add_run(part[2:-2] if yellow else part)
-        run.bold, run.italic = bold or None, italic or None
-        if yellow:
-            run.font.highlight_color = WD_COLOR_INDEX.YELLOW
-        fonts(run, size)
+def write(par, text, size=9, bold=False, italic=False, grey=False):
+    run = par.add_run(text)
+    run.bold, run.italic = bold or None, italic or None
+    if grey:
+        run.font.color.rgb = RGBColor(0x55, 0x55, 0x55)
+    fonts(run, size)
 
 
-def heading(doc, text, size=11):
+def para(doc, text, size=10, bold=False, italic=False, before=0, after=4):
     p = doc.add_paragraph()
-    p.paragraph_format.space_before, p.paragraph_format.space_after = Pt(10), Pt(4)
-    p.paragraph_format.keep_with_next = True
-    write(p, text, size, bold=True)
-
-
-def para(doc, text, size=10, italic=False):
-    p = doc.add_paragraph()
-    p.paragraph_format.space_after = Pt(4)
-    write(p, text, size, italic=italic)
+    p.paragraph_format.space_before, p.paragraph_format.space_after = Pt(before), Pt(after)
+    if bold:
+        p.paragraph_format.keep_with_next = True
+    write(p, text, size, bold, italic)
     return p
 
 
-def table(doc, header, rows, widths):
+def table(doc, header, rows, widths, size=9):
     t = doc.add_table(rows=1, cols=len(header))
     t.style = "Table Grid"
     t.autofit = False
     for i, h in enumerate(header):
         t.rows[0].cells[i].text = ""
-        write(t.rows[0].cells[i].paragraphs[0], h, 9, bold=True)
+        write(t.rows[0].cells[i].paragraphs[0], h, size, bold=True)
     for r in rows:
         cells = t.add_row().cells
         for i, v in enumerate(r):
             cells[i].text = ""
-            write(cells[i].paragraphs[0], v, 9)
+            lines = v if isinstance(v, list) else [v]
+            for j, line in enumerate(lines):
+                p = cells[i].paragraphs[0] if j == 0 else cells[i].add_paragraph()
+                write(p, line, size)
     hdr = OxmlElement("w:tblHeader")
     hdr.set(qn("w:val"), "true")
     t.rows[0]._tr.get_or_add_trPr().append(hdr)
@@ -152,33 +209,57 @@ def table(doc, header, rows, widths):
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
 
-def check(columns, i, thai):
-    if " ".join(str(columns[i]).split()) != " ".join(thai.split()):
-        raise SystemExit(f"column {i} of the export does not match the expected item:\n  {columns[i]!r}\n  {thai!r}")
+def two_col(doc, lines):
+    """Thai text and its translation, one row per line of the form."""
+    table(doc, ["Thai (original)", "English translation"], [[norm(x), en(x)] for x in lines if norm(x)], [8.5, 8.5])
+
+
+def options(field):
+    return "; ".join(f"{norm(o)} ({en(o)})" for o in field["options"])
+
+
+def fmt(item):
+    req = all(f.get("required") for f in item.get("fields", [])) if item.get("fields") else False
+    base = TYPE_EN[item["type"]] + (" (required)" if req else " (optional)")
+    if item["type"] in ("choice", "checkbox"):
+        return [base + ":", options(item["fields"][0])]
+    return base
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    cols = list(pd.read_excel(SURVEY, sheet_name=0, nrows=0).columns)
-    if len(cols) != 90:
-        raise SystemExit(f"expected 90 columns, found {len(cols)}")
-    for i, _, thai, _, _ in SECTION1:
-        check(cols, i, thai)
-    block = cols[10:17]
-    for b in range(5):  # five blocks with the same seven fields, numbered " 2" to " 5" after the first
-        for j, h in enumerate(cols[10 + 7 * b:17 + 7 * b]):
-            base = h if b == 0 else h.rsplit(" ", 1)[0]
-            if base != block[j] or base not in GROUPS:
-                raise SystemExit(f"section 2 field {h!r} is not in the expected order")
-    pairs = []
-    for k in range(21):
-        a, b = cols[45 + 2 * k], cols[46 + 2 * k]
-        m_a, m_b = re.match(r"(3\.\d+)\s+(.+?)\s+vs\s+(.+?)\s+\[(.+)\]$", a), re.match(r"(3\.\d+).*\[(.+)\]$", b)
-        if not m_a or not m_b or m_a.group(1) != m_b.group(1) or m_a.group(4) != m_a.group(2) or m_b.group(2) != m_a.group(3):
-            raise SystemExit(f"pairwise item {k + 1} has an unexpected form: {a!r} / {b!r}")
-        pairs.append((m_a.group(1), m_a.group(2), m_a.group(3)))
-    for i, _, thai, _ in SECTION4:
-        check(cols, i, thai)
+    form = json.loads(FORM.read_text(encoding="utf-8"))
+    items = form["items"]
+    sections, current = [], {"head": None, "items": []}
+    for it in items:
+        if it["type"] == "section":
+            sections.append(current)
+            current = {"head": it, "items": []}
+        else:
+            current["items"].append(it)
+    sections.append(current)
+    intro, s1, s2, s3, s4 = sections
+    if len(sections) != 5 or len(intro["items"]) != 1:
+        raise SystemExit("unexpected form structure")
+
+    if EXPORT.exists():  # the export's headings must be the form's items, in order
+        cols = [norm(c) for c in pd.read_excel(EXPORT, sheet_name=0, nrows=0).columns]
+        expect = [norm(intro["items"][0]["title"])] + [norm(i["title"]) for i in s1["items"]]
+        level, seen = 0, {}
+        for it in s2["items"]:
+            if it["type"] == "text":
+                level += 1
+                continue
+            t = norm(it["title"])
+            expect.append(t if level == 1 else f"{t} {level}")
+        for it in s3["items"]:
+            expect += [f"{norm(it['title'])} [{norm(f['row_label'])}]" for f in it["fields"]]
+        expect += [norm(i["title"]) for i in s4["items"]]
+        got = cols[1:]
+        bad = [(a, b) for a, b in zip(expect, got) if a != b]
+        if len(expect) != len(got) or bad:
+            raise SystemExit(f"export headings differ from the form: {len(expect)} vs {len(got)}; first: {bad[:2]}")
+        print(f"the {len(got)} item columns of the response export match the form")
 
     doc = Document()
     sec = doc.sections[0]
@@ -189,55 +270,73 @@ def main():
     props.author = props.last_modified_by = props.comments = props.keywords = ""
     props.title = "Questionnaire S1"
 
-    p = doc.add_paragraph()
-    write(p, "Questionnaire S1. Survey of teachers on the importance of seven groups of student factors", 13, bold=True)
-    para(doc, "Supplementary material to: Reweighting or Augmenting? Two Routes for Bringing Teacher Knowledge into "
-              "Data for Predicting Mathematics Achievement. *Data*".replace("*", ""), 10, italic=True)
-    para(doc, "[[Note for the authors, to be deleted before submission: the original Google Form was not in the project "
-              "folder, so the wording below is taken from the column headings of the form's response export "
-              "(teacher_survey_2026-11-05.xlsx), which reproduce each item verbatim, and the response options are the "
-              "answers that respondents gave. Please complete the yellow parts from the original form, or replace this "
-              "document with a printout of the form and its translation.]]", 9)
-    para(doc, "The survey was administered in Thai as a Google Form between 29 October and 5 November 2026. Each item "
-              "is given in the original Thai, followed by an English translation. Grade 6 refers to the sixth year of "
-              "Thai primary school (ป.6); Grade 5 is ป.5.")
-    para(doc, "[[Title and introduction of the form, and the information given to teachers before the consent question.]]")
+    para(doc, "Questionnaire S1. Survey of teachers on the importance of seven groups of student factors", 13, bold=True)
+    para(doc, "Supplementary material to: Reweighting or Augmenting? Two Routes for Bringing Teacher Knowledge into Data "
+              "for Predicting Mathematics Achievement. Data", 9, italic=True)
+    para(doc, "The survey was administered in Thai as a Google Form between 29 October and 5 November 2026. This document "
+              "reproduces the form in full: its title and introduction, the heading and instructions of each section, every "
+              "item, and every response option, in the original Thai followed by an English translation. Grade 6 (ป.6) "
+              "is the sixth year of Thai primary school, and Grade 5 (ป.5) the fifth.", 10)
 
-    heading(doc, "Consent and Section 1. About the respondent")
-    para(doc, "[[Instructions of Section 1, if any.]]")
+    para(doc, "Title and introduction of the form", 11, bold=True, before=8)
+    two_col(doc, [form["form_title"]] + form["form_description"].split("\n"))
+
+    para(doc, "Consent", 11, bold=True, before=8)
+    c = intro["items"][0]
     table(doc, ["Item", "Thai (original)", "English translation", "Response format"],
-          [[item, thai, en, fmt] for _, item, thai, en, fmt in SECTION1], [1.6, 5.6, 5.0, 4.8])
+          [["Consent", norm(c["title"]), en(c["title"]), fmt(c)]], [1.6, 5.4, 5.2, 4.8])
 
-    heading(doc, "Section 2. Allocation of 100 points among the seven factor groups at each Bloom level")
-    para(doc, "Teachers divided 100 points among the seven factor groups according to how strongly each group is "
-              "associated with Grade 6 mathematics achievement at the level concerned. The same seven fields, in the "
-              "fixed order below, were repeated for each of the five levels; each field was a short-answer box, and "
-              "the form did not check that the points summed to 100.")
-    para(doc, "[[Instructions of Section 2, verbatim in Thai.]]")
-    table(doc, ["Order", "Field (Thai, original)", "English translation"],
-          [[str(j + 1), g, GROUPS[g]] for j, g in enumerate(block)], [1.4, 8.0, 7.6])
-    table(doc, ["Item", "Bloom level", "Description and example task shown in the form"],
-          [[n, lv, f"[[Thai description and example task for {lv}, with translation.]]"] for n, lv in LEVELS],
-          [1.4, 3.2, 12.4])
+    for s, label in ((s1, "Section 1"), (s4, "Section 4")):
+        if s is s4:
+            continue
+        para(doc, f"{en(s['head']['title'])}. {en(s['head']['description'])}", 11, bold=True, before=8)
+        two_col(doc, [s["head"]["title"], s["head"]["description"]])
+        table(doc, ["Item", "Thai (original)", "English translation", "Response format"],
+              [[norm(i["title"]).split(" ", 1)[0], norm(i["title"]), en(i["title"]), fmt(i)] for i in s["items"]],
+              [1.2, 5.6, 5.4, 4.8])
 
-    heading(doc, "Section 3. Pairwise comparisons of the factor groups (overall)")
-    para(doc, "Each of the 21 pairs of groups was presented as a grid with one row for each group of the pair, and "
-              "respondents marked a point on a scale in each row. The recorded answers are the numbers 1 to 8 and the "
-              "sign \"=\". [[Scale points and their labels as shown in the form, and the instructions of Section 3.]]")
-    table(doc, ["Item", "Pair (Thai, original)", "English translation"],
-          [[n, f"{a} vs {b}", f"{GROUP_NAME[a]} vs {GROUP_NAME[b]}"] for n, a, b in pairs], [1.4, 8.0, 7.6])
+    para(doc, en(s2["head"]["title"]), 11, bold=True, before=8)
+    two_col(doc, [s2["head"]["title"]] + s2["head"]["description"].split("\n"))
+    levels = [i for i in s2["items"] if i["type"] == "text"]
+    fields = []
+    for it in s2["items"]:
+        if it["type"] == "text":
+            fields.append([])
+        else:
+            fields[-1].append(it)
+    if any([norm(f["title"]) for f in fs] != [norm(f["title"]) for f in fields[0]] for fs in fields):
+        raise SystemExit("the seven fields differ between levels")
+    para(doc, "Each level of thinking was introduced by its heading and description, followed by the same seven "
+              "short-answer fields, one per factor group, in the order shown below; every field required an answer, "
+              "and the form did not check that the points summed to 100.", 10)
+    table(doc, ["Level (Thai)", "Description (Thai)", "Level and description (English)"],
+          [[norm(lv["title"]), norm(lv["description"]), [en(lv["title"]), en(lv["description"])]] for lv in levels],
+          [3.4, 6.6, 7.0])
+    table(doc, ["Order", "Field (Thai, original)", "English translation", "Response format"],
+          [[str(j + 1), norm(f["title"]), en(f["title"]), fmt(f)] for j, f in enumerate(fields[0])], [1.3, 6.0, 6.2, 3.5])
 
-    heading(doc, "Section 4. Open questions")
-    para(doc, "[[Instructions of Section 4, if any.]]")
+    para(doc, en(s3["head"]["title"]), 11, bold=True, before=8)
+    two_col(doc, [s3["head"]["title"]] + s3["head"]["description"].split("\n"))
+    cols3 = s3["items"][0]["fields"][0]["options"]
+    if any(f["options"] != cols3 for it in s3["items"] for f in it["fields"]):
+        raise SystemExit("the grids of section 3 do not share one set of columns")
+    para(doc, "Each pair was presented as a grid with one row for each group of the pair and the columns "
+              f"{', '.join(cols3)}; an answer was required in both rows.", 10)
+    table(doc, ["Item", "Pair (Thai, original)", "English translation", "Response format"],
+          [[norm(i["title"]).split(" ", 1)[0], norm(i["title"]).split(" ", 1)[1], en(i["title"]).split(" ", 1)[1], fmt(i)]
+           for i in s3["items"]], [1.2, 6.2, 6.4, 3.2])
+
+    para(doc, f"{en(s4['head']['title'])}. {en(s4['head']['description']).split('.')[0]}", 11, bold=True, before=8)
+    two_col(doc, [s4["head"]["title"], s4["head"]["description"]])
     table(doc, ["Item", "Thai (original)", "English translation", "Response format"],
-          [[item, thai, en, "Long text answer [[confirm]]"] for _, item, thai, en in SECTION4], [1.4, 6.0, 5.8, 3.8])
+          [[norm(i["title"]).split(" ", 1)[0], norm(i["title"]), en(i["title"]), fmt(i)] for i in s4["items"]],
+          [1.2, 5.6, 5.4, 4.8])
 
     doc.save(OUT)
-    yellow = sum(1 for p in doc.paragraphs for r in p.runs if r.font.highlight_color == WD_COLOR_INDEX.YELLOW) + \
-        sum(1 for t in doc.tables for row in t.rows for c in row.cells for p in c.paragraphs for r in p.runs
-            if r.font.highlight_color == WD_COLOR_INDEX.YELLOW)
-    print(f"wrote {OUT.name}: {len(SECTION1)} items in consent and section 1, 7 fields x 5 levels in section 2, "
-          f"{len(pairs)} pairs in section 3, {len(SECTION4)} open questions; yellow parts to complete: {yellow}")
+    n = 1 + len(s1["items"]) + sum(len(f) for f in fields) + len(s3["items"]) + len(s4["items"])
+    print(f"wrote {OUT.name}: consent, {len(s1['items'])} items in section 1, {len(levels)} levels x {len(fields[0])} "
+          f"fields in section 2, {len(s3['items'])} pairs in section 3, {len(s4['items'])} items in section 4 "
+          f"({n} items in all, every Thai text translated)")
 
 
 if __name__ == "__main__":
