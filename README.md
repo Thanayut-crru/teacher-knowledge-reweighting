@@ -244,7 +244,9 @@ Code: MIT (`LICENSE`). Manuscript text, figures, and aggregated results: CC BY 4
   - **เพิ่ม:** `LICENSE` (MIT สำหรับโค้ด), `CITATION.cff` (ผู้แต่ง 5 คน รูปแบบเดียวกับ repo `low-response-label-audit` ซึ่ง Zenodo อ่านเป็นข้อมูลของ record), `requirements.txt` (รุ่นที่ใช้จริง) และส่วนภาษาอังกฤษที่หัว README
   - **เอาออกจาก repo:** ร่าง draft1–6 และ `manuscript/submission_CAEAI/` ไฟล์ยังอยู่ในเครื่อง และลบออกจากประวัติ git ทุก commit แล้วด้วย `git filter-branch` ก่อน push ครั้งแรก (tree ของ commit ล่าสุดเหมือนเดิม; ประวัติเดิมสำรองไว้ใน `refs/original/` ในเครื่อง ซึ่งไม่ถูก push เมื่อ push เฉพาะ `main`)
   - **คงไว้:** แม่แบบ MDPI ใน `DATA_MDPI/src/template/` เพราะ build_mdpi.py ต้องใช้ ระบุใน README ว่าเป็นของ MDPI
-  - **ยังรอ:** ผู้วิจัยสร้าง repo `Thanayut-crru/teacher-knowledge-reweighting` (Public) และเปิดสวิตช์ใน Zenodo แล้วผม push และ tag v1.0.0 ผู้วิจัยกด Publish release แล้วผมอ่าน DOI จาก Zenodo มาใส่ต้นฉบับ
+  - **สร้าง repo แล้ว (7 ธ.ค. 2569):** ผู้วิจัยให้ผมสร้าง `Thanayut-crru/teacher-knowledge-reweighting` (Public) ผ่าน GitHub API ด้วยล็อกอินที่บันทึกใน Git Credential Manager แล้ว push `main` และ tag v1.0.0 บน GitHub มี 222 ไฟล์ ไม่มีไฟล์รายคนหรือร่างเก่า
+  - **เอา Claude ออกจาก Contributors (7–8 ธ.ค. 2569):** ผู้วิจัยขอ จึงลบบรรทัด `Co-Authored-By: Claude` ออกจากข้อความทั้ง 12 commit (`git filter-branch --msg-filter`, tree ไม่เปลี่ยน) ย้าย tag v1.0.0 แล้ว force-push ก่อนมี release; commit ต่อจากนี้ไม่ใส่บรรทัดนี้ แถบ Contributors ของ GitHub ยังแสดง Claude จาก cache จึง push commit นี้เพื่อให้คำนวณใหม่
+  - **ยังรอ:** ผู้วิจัยเปิดสวิตช์ repo ใน Zenodo แล้วสร้าง release v1.0.0 จากนั้นผมอ่าน DOI จาก Zenodo มาใส่ต้นฉบับ (ก3, ก4) และจดหมาย (L2)
 - **06 `analysis\06_explain.py` → `results\06_explain`:**
   - SHAP รายกลุ่มของ M1 สำหรับคะแนนรวม: G1 56.7, G6 27.0, G4 5.6, G3 4.8, G7 3.7, G5 1.6, G2 0.6 (%)
   - permutation importance: G1 72, G6 25 ที่เหลือใกล้ 0
