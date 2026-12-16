@@ -1,0 +1,85 @@
+cells other than 1 or blank: 4
+    ('Pre', 2, 51, 23, "'1='")
+    ('Pre', 2, 167, 23, "'1='")
+    ('Pre', 2, 283, 23, "'1='")
+    ('Pre', 2, 399, 23, "'1='")
+
+per test: cached Bloom totals equal item sums (share of cells), mean p, KR-20 total, KR-20 per level
+Test  Cached_totals_match  Mean_p  KR20_total  KR20_Re  KR20_Un  KR20_Ap  KR20_An  KR20_Ev
+Pre1                  1.0   0.354      -0.395   -1.365   -1.230   -1.165   -1.550   -3.853
+Pre2                  1.0   0.317      -2.669   -1.672   -1.834   -2.480   -2.737   -4.041
+Pre3                  1.0   0.318      -0.857   -1.235   -1.617   -1.277   -1.556   -1.812
+Pre4                  1.0   0.306      -0.221   -0.676   -0.653   -1.035   -0.854   -1.817
+Pos1                  1.0   0.705       0.541   -0.373   -0.476   -0.902   -1.054   -2.255
+Pos2                  1.0   0.604       0.382   -1.741   -1.208   -0.916   -1.215   -3.358
+Pos3                  1.0   0.563       0.134   -1.627   -1.810   -1.931   -2.161   -3.261
+Pos4                  1.0   0.353       0.570    0.024    0.240    0.120   -0.022   -0.292
+KR-20 over all 100 items: post 0.794, pre -0.477
+  post KR-20 per Bloom level over 20 items: {'Re': np.float64(0.361), 'Un': np.float64(0.354), 'Ap': np.float64(0.348), 'An': np.float64(0.182), 'Ev': np.float64(-0.233)}
+  pre KR-20 per Bloom level over 20 items: {'Re': np.float64(-0.835), 'Un': np.float64(-1.064), 'Ap': np.float64(-0.773), 'An': np.float64(-1.194), 'Ev': np.float64(-1.974)}
+
+same student, two tests: share of identical item answers at the same row, correlation of totals, and the three best row shifts
+Test_a Test_b  Identical_items  Expected_if_independent  r_totals    Shift1    Shift2    Shift3
+  Pre1   Pre2            0.562                    0.566    -0.007 -35:0.576 -36:0.574 -14:0.573
+  Pre1   Pre3            0.559                    0.561     0.031 +23:0.571 +24:0.570 +40:0.570
+  Pre1   Pre4            0.563                    0.566     0.012 +24:0.581 +23:0.580 +29:0.578
+  Pre1   Pos1            0.612                    0.466     0.084  +0:0.612 -15:0.475  +2:0.474
+  Pre1   Pos2            0.646                    0.486     0.069  +0:0.646  -9:0.495 -12:0.495
+  Pre1   Pos3            0.644                    0.494     0.064  +0:0.644  +2:0.503  -1:0.501
+  Pre1   Pos4            0.629                    0.566     0.237  +0:0.629 -13:0.579 +38:0.577
+  Pre2   Pre3            0.580                    0.574     0.027 +39:0.609  -7:0.590 -18:0.584
+  Pre2   Pre4            0.584                    0.579     0.039 +13:0.601  -6:0.594  -1:0.594
+  Pre2   Pos1            0.433                    0.437    -0.008  -3:0.446 +36:0.445  -1:0.444
+  Pre2   Pos2            0.465                    0.466    -0.013 -39:0.478  -3:0.477 +36:0.476
+  Pre2   Pos3            0.481                    0.481    -0.033 +14:0.493 -32:0.490 +37:0.489
+  Pre2   Pos4            0.561                    0.562     0.003  +6:0.571 -11:0.571  -7:0.570
+  Pre3   Pre4            0.590                    0.577     0.175  +2:0.599  +6:0.597 +13:0.596
+  Pre3   Pos1            0.440                    0.434     0.051 -40:0.442  +4:0.442  +0:0.440
+  Pre3   Pos2            0.469                    0.465     0.060  +4:0.474  +9:0.474 -40:0.473
+  Pre3   Pos3            0.483                    0.480     0.065  +4:0.487 -36:0.487 -24:0.486
+  Pre3   Pos4            0.553                    0.558     0.007 -35:0.569 +21:0.567 +12:0.566
+  Pre4   Pos1            0.428                    0.431    -0.017 -12:0.441 +34:0.439 +19:0.438
+  Pre4   Pos2            0.460                    0.464     0.012 +23:0.473 -23:0.473 +19:0.472
+  Pre4   Pos3            0.477                    0.480     0.020 +19:0.490 -29:0.490 +22:0.489
+  Pre4   Pos4            0.560                    0.563     0.055 +35:0.572 -40:0.571 -36:0.571
+  Pos1   Pos2            0.889                    0.559     0.956  +0:0.889  -2:0.586  +4:0.584
+  Pos1   Pos3            0.850                    0.532     0.910  +0:0.850  -2:0.556  -6:0.556
+  Pos1   Pos4            0.485                    0.455     0.310  +0:0.485  +1:0.465  +3:0.463
+  Pos2   Pos3            0.865                    0.523     0.925  +0:0.865  -4:0.552  +2:0.547
+  Pos2   Pos4            0.505                    0.479     0.280  +0:0.505  +4:0.488  -1:0.488
+  Pos3   Pos4            0.516                    0.488     0.246  +0:0.516 -34:0.498  -7:0.498
+
+within-block check: variance of 5-item Bloom totals, observed vs expected if items were independent
+Test  Var_block_total  Var_if_independent_items  Ratio
+Pre1            0.469                     1.055  0.444
+Pre2            0.367                     1.058  0.347
+Pre3            0.488                     1.063  0.459
+Pre4            0.592                     1.030  0.575
+Pos1            0.538                     0.945  0.569
+Pos2            0.524                     1.157  0.453
+Pos3            0.449                     1.196  0.376
+Pos4            1.132                     1.095  1.034
+  (ratio < 1 means answers within a block are negatively related, which is why KR-20 is negative)
+
+workbook vs item sheets (same student number): share of equal Bloom totals, r of test totals
+Test  Equal_Bloom_totals  r_totals  Best_shift  Equal_at_best_shift
+Pre1               1.000     1.000           0                  1.0
+Pre2               1.000     1.000           0                  1.0
+Pre3               1.000     1.000           0                  1.0
+Pre4               1.000     1.000           0                  1.0
+Pos1               0.406    -0.045          30                  1.0
+Pos2               1.000     1.000           0                  1.0
+Pos3               1.000     1.000           0                  1.0
+Pos4               1.000     1.000           0                  1.0
+
+data2 rows matched to one workbook student on 24 factor values: 421 of 421
+data2 vs item sheets (same student): means and correlations
+Test  Mean_items  Mean_data2  r_totals  r_mean_over_levels
+Pre1       0.354       0.348     0.078               0.021
+Pre2       0.318       0.315     0.016               0.013
+Pre3       0.319       0.319     0.083               0.027
+Pre4       0.306       0.304     0.025               0.008
+Pos1       0.706       0.707     0.393               0.175
+Pos2       0.605       0.604     0.373               0.127
+Pos3       0.564       0.568     0.348               0.147
+Pos4       0.354       0.352     0.292               0.079

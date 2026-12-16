@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the article below."
+title: "Reweighting or Augmenting? Two Routes for Bringing Teacher Knowledge into Data: code, analysis plan, and aggregated results"
+type: software
+license: MIT
+repository-code: "https://github.com/Thanayut-crru/teacher-knowledge-reweighting"
+version: "1.0.0"
+keywords:
+  - informed machine learning
+  - expert knowledge
+  - feature weighting
+  - synthetic data augmentation
+  - nearest-neighbour prediction
+  - mathematics achievement
+authors:
+  - family-names: "Meteerattanakoon"
+    given-names: "Pipat"
+    affiliation: "Faculty of Science and Technology, Chiang Rai Rajabhat University"
+  - family-names: "Changruenngam"
+    given-names: "Thanayut"
+    affiliation: "Faculty of Science and Technology, Chiang Rai Rajabhat University"
+  - family-names: "Prommai"
+    given-names: "Tanaphong"
+    affiliation: "School of Science, University of Phayao"
+  - family-names: "Binprathan"
+    given-names: "Aree"
+    affiliation: "Faculty of Social Sciences, Chiang Rai Rajabhat University"
+  - family-names: "Suantai"
+    given-names: "Suthep"
+    affiliation: "Faculty of Science, Chiang Mai University"
+preferred-citation:
+  type: article
+  title: "Reweighting or Augmenting? Two Routes for Bringing Teacher Knowledge into Data for Predicting Mathematics Achievement"
+  authors:
+    - family-names: "Meteerattanakoon"
+      given-names: "Pipat"
+    - family-names: "Changruenngam"
+      given-names: "Thanayut"
+    - family-names: "Prommai"
+      given-names: "Tanaphong"
+    - family-names: "Binprathan"
+      given-names: "Aree"
+    - family-names: "Suantai"
+      given-names: "Suthep"
+  status: submitted

@@ -1,0 +1,22 @@
+post-test chapter 1: workbook rows that differ from the item sheet 382 of 432; workbook row n+30 equals item-sheet row n for all n: True
+students: 421 | excluded: 11 | post chapters used: 1-4
+             mean    std   min   max
+PreP_Re     0.410  0.080  0.25  0.60
+PreP_Un     0.331  0.073  0.15  0.55
+PreP_Ap     0.316  0.079  0.15  0.55
+PreP_An     0.296  0.069  0.10  0.50
+PreP_Ev     0.269  0.058  0.10  0.45
+PreP_Total  0.324  0.038  0.21  0.45
+PosP_Re     0.585  0.128  0.30  0.90
+PosP_Un     0.598  0.124  0.35  0.95
+PosP_Ap     0.573  0.130  0.30  0.95
+PosP_An     0.545  0.118  0.30  0.95
+PosP_Ev     0.484  0.098  0.30  0.75
+PosP_Total  0.557  0.102  0.35  0.83
+
+correlation of post-test chapter totals (same student):
+      Pos1  Pos2  Pos3  Pos4
+Pos1  1.00  0.96  0.91  0.31
+Pos2  0.96  1.00  0.93  0.28
+Pos3  0.91  0.93  1.00  0.25
+Pos4  0.31  0.28  0.25  1.00
